@@ -2,7 +2,7 @@
 
 **Owner:** Pratik Renuse, growth marketing leader, TEDx speaker and startup mentor, based in Pune, India (pratikrenuse.com).
 **Purpose:** everything Claude knows about the "Pratik Renuse" project in one place, so ChatGPT, Gemini, Claude or any other AI can pick up the full context. This covers the (now stopped) 100 Days of Building products, his personal brand and career, his agents and automation stack, GMAT prep, Pune Vipassana Samiti (PVS) work, and every rule and preference for working with him. Bueno and 24/7 Spain have their own separate backup (see Part D3).
-**Last refreshed:** 22 November 2026. Refreshed weekly by a scheduled task (Sundays).
+**Last refreshed:** 29 November 2026. Refreshed weekly by a scheduled task (Sundays).
 **Where this lives:** the master file is Pratik Renuse/AI Context Backup/Pratik-Renuse-AI-Context-Backup.md in the 100days repo, and the same content is mirrored in Notion at https://app.notion.com/p/411ec28c2b74811eb4b0ffb5e46b584d ("Pratik Renuse AI Context Backup (for ChatGPT and other LLMs)").
 
 ## How to read this backup
@@ -123,14 +123,16 @@ Non-negotiables:
 - Serverless functions live in root /api/ with unique filenames. Day 01 is the reference.
 - Deliver final, ready-to-deploy files. Do not ask Pratik to edit code himself.
 
-### Memory file: project/preferences.md (updated 2026-11-19)
+### Memory file: project/preferences.md (updated 2026-11-27)
 description: How Pratik wants Claude to deliver drafts (emails, WhatsApp messages) and to treat files in his connected folders, read before any drafting or file task
 - [stated] When asked for an email or WhatsApp message, give ONLY the message itself, in a single copyable block. No intro, no commentary before or after ("this is written in X voice", tips, notes). He has said this many times. This includes no language labels ("English", "मराठी"), no separators, and no closing notes explaining what was changed or assumed (e.g. "I took X to mean Y", "I removed Z"). Just the copy-paste text, nothing else.
 - [stated] Never change or delete anything that already exists in the folders he has given Claude access to. Create new files instead, in a new subfolder, and leave the originals untouched even if they look wrong.
 - [stated] Wants all replies and drafts written the way he speaks, in plain human language, not robotic or salesy; a taste.md voice file in his Pratik Renuse project folder (now Documents/GitHub/100days/Pratik Renuse/taste.md, see [[project-folder-location]]) captures this; a fuller profile built from his Wispr Flow meeting transcripts lives at Pratik Renuse/Voice Profile/voice-profile.md, apply it to all emails and WhatsApp drafts
+- [stated] HARD RULE, repeated many times: everything written for him (emails, pages, newsletters, previews, chat replies) must sound like a real human talking, never robotic, templated or report-like. No label-style lines or listy fragments.
 - [stated] When replying to questions (e.g. from a client), answer only what was asked; don't add unrequested plans or extra material
 - [stated] No AI-sounding or LinkedIn-jargon phrases in messages (e.g. "Exciting time to be at X", "That's a great mix", "Thanks for reaching out"). Messages must sound like one Indian professional casually talking to another: simple, natural, human.
 - [stated] Never schedule any meeting after 7 PM IST (his time); meetings must end by 7 PM. Applies to all scheduling, including ADPList mentor bookings.
+- [stated] HARD RULE: before booking any meeting (including ADPList mentor sessions), always check his Google Calendar first and never double-book. Never back-to-back meetings: keep at least a 30-minute gap before and after every other meeting.
 - [stated] Write short, crisp but complete conversational sentences, never fragments or noun piles; no emojis (only PVS broadcast exception), no em dashes; hook by attacking a belief the reader holds
 - [stated] Never alter his draft wording without permission; "No comments" means clean text only; "double-check" means verify every line and report only real discrepancies
 - [stated] Don't add a subject line to a draft email unless asked; no inline HTML; for text he'll paste elsewhere use bold headings, not markdown heading levels
@@ -142,10 +144,15 @@ description: How Pratik wants Claude to deliver drafts (emails, WhatsApp message
 - [stated] Public-facing email is pratik.y.renuse@gmail.com; pratik@pratikrenuse.com only when he asks
 - [stated] On market questions wants concrete probabilities and a clear forecast, not diplomatic summaries
 - [stated] Prefers direct product links over search instructions; verified facts over speed
-- [stated] Never edit, create, move or delete anything in his Google Calendar; read only.
+- [stated] ADPList mentor review testimonials must be just three short lines, never longer.
+- [stated] Always add every meeting Claude books (including ADPList mentor sessions) to his Google Calendar so he knows about it, and add any booked session that is missing there. Never delete anything (calendar events or otherwise) without asking him first.
 - [stated] Dislikes Claude setting up unnecessary cloud scheduled tasks; wants screen time nudges delivered inside his Mac app (native Mac notifications), not via cloud scheduled tasks
 - [stated] HARD RULE: never commit, push or publish anything to GitHub (or deploy) directly, in any session. Only save files to his Mac; Pratik always does the commit and push himself in GitHub Desktop.
 - [stated] The pratikrenuse.com home page is critical: never change it in the repo directly; first show him a preview version in chat, and only implement on the home page after he says "okay"
+- [stated] Documents/GitHub must contain only his three project repos: 100days (pratikrenuse.com), Bueno and Tristee. Never create new folders directly in Documents/GitHub or Documents; anything for pratikrenuse.com (e.g. Coaching Clips) goes inside the 100days folder.
+- [stated] Wants work handled end to end: do it right away instead of scheduling it for later when it can run now, and never make him say or trigger anything to finish a step.
+- [stated] After every ADPList mentor call, wants the review testimonial (from the Wispr Flow recording) emailed to him within about 10 minutes of the call ending, so he can post it immediately; sent from pratik@spanishpropertyinsights.com, the same sender always used
+- [stated] Does not want any more ADPList sessions with Neill Furmston
 
 ### Memory file: project/ways-of-working.md (updated 2026-11-07)
 #### Communication and session cadence
@@ -207,12 +214,13 @@ How to apply: For any visual/motion deliverable for Pratik, aim for cinematic re
 
 Second round of feedback (Jul 2026): craft alone is not enough. He rejected literal diagram illustrations of quotes ("easy copy of existing visuals") and demanded originality and wit for virality. What passed: concepts where the video commits the quote instead of illustrating it (typed "DONE IS BETTER THAN PERFEC" shipped with the T missing + SHIPPED stamp), causal twists (walls the line is forced over ARE the staircase; same jagged "hard" chunk paid early vs returning bigger later). Rule: the twist must land in time, and the mechanism must BE the argument. Always pitch final-frame stills for approval BEFORE rendering full videos; he approves via multi-select.
 
-### Memory file: project/areas/project-folder-location.md (updated 2026-10-12)
+### Memory file: project/areas/project-folder-location.md (updated 2026-11-23)
 - [stated] On 12 Oct 2026 the Pratik Renuse project folder moved from /Users/pratikrenuse/Documents/Claude/Projects/Pratik Renuse to /Users/pratikrenuse/Documents/GitHub/100days/Pratik Renuse, same as Bueno moved earlier
 - [stated] Wants one repository (100days) for everything, not new repos or folders each time; never recreate the old Documents/Claude/Projects/Pratik Renuse path
 - [stated] The GMAT folder (ThinkVidya course videos) was left out of the move
 - [stated] The Pratik Renuse folder is listed in the repo's .vercelignore so it stays in git but is never deployed to pratikrenuse.com
 - [stated] Knows the 100days repo is public on GitHub and chose to push the folder anyway
+- [stated] Documents/GitHub must hold only his three repos: 100days (pratikrenuse.com), Bueno and Tristee; never create new folders directly in Documents/GitHub. Anything that belongs to pratikrenuse (e.g. Coaching Clips) goes inside 100days (Nov 2026)
 
 ## A2. Builds, systems and workstreams
 
@@ -389,7 +397,7 @@ Deliverables built (GMAT-relevant scope): per-DVD notes, a Vedic-for-GMAT study 
 - [stated] Has run Google paid search for 10 years; used it to build three companies from zero
 - [stated] Wants match replies written in human, direct language addressed to the person, not salesy headers like "why I'm a fit", and focused on past record rather than unrequested plans
 
-### Memory file: project/areas/europe-job-search.md (updated 2026-11-18)
+### Memory file: project/areas/europe-job-search.md (updated 2026-11-24)
 description: Pratik's goal of getting a job in Europe again and his weekly ADPList mentorship plan to upskill toward it. aliases: europe job, career in europe, adplist mentorship
 - [stated] Wants to upskill and grow his career with the intention of getting a job again in Europe
 - [stated] Wants a weekly ADPList mentor session booked automatically; focus areas: landing a Europe role, growth marketing craft, leadership / Head-of roles
@@ -406,6 +414,9 @@ description: Pratik's goal of getting a job in Europe again and his weekly ADPLi
 - [stated] After each ADPList session, wants a draft mentor review (from the Wispr Flow transcript) emailed only to himself, so he can edit and send it
 - [stated] ADPList mentors can be from any country (EU, US, India, Australia, etc.), not only Europe
 - [stated] Don't book too many ADPList sessions at once; after rate limiting, wait 4 to 5 days before retrying so his profile isn't blocked
+- [stated] (Nov 2026) Wants upcoming ADPList mentors to lean B2B: wants to learn B2B marketing and apply it for himself and, if needed, for Bueno or other companies
+- [stated] Never book a repeat ADPList meeting with the same mentor: one meeting per person (no exceptions, including Mohamed El Hannaoui)
+- [stated] For upcoming ADPList bookings: every required booking question on the mentor's booking page must be answered (e.g. what to discuss, background in a sentence, where you heard of them), and his profile must look complete, so mentors don't treat the booking as a scam; he does not want to fill these in himself
 
 ### Memory file: project/areas/dant-chikitsak.md (updated 2026-10-24)
 - [stated] Dr. Srishti Rathore's dental clinic inside Ericare Hospital, DLF Hyde Park, Mullanpur Garibdass, New Chandigarh
@@ -473,12 +484,17 @@ description: Pratik's speaking page for event organisers on pratikrenuse.com, ke
 - [stated] the current focus of the speaking page is AI: teaching and speaking about AI, with earlier events like TEDx used for the wow factor
 - [stated] (Nov 2026) the speaking hub is ready and lives at /speaking, renamed from /talks and replacing the old speaking page; wants coherent pages, no unnecessary extra pages
 
-### Memory file: project/areas/programmatic-seo.md (added 15 Nov 2026, updated 2026-11-13)
+### Memory file: project/areas/programmatic-seo.md (added 15 Nov 2026, updated 2026-11-23)
 description: Plan to replicate the 247spanish.es programmatic SEO setup (Bueno project) on pratikrenuse.com, and the folder rule for that work. aliases: pSEO, 247spanish, 247spanish.es, organic traffic pages
 - [stated] In the Bueno Claude project, a programmatic SEO setup was built for the site 247spanish.es: some 10,000 to 20,000 pages created, already ranking, getting strong organic traffic every week
 - [stated] (Nov 2026) wants the same Google/organic traffic setup done for pratikrenuse.com
 - [stated] (12 Nov 2026) connected his whole Documents/GitHub folder (100days and Bueno) so the Bueno setup can be read; work must stay in the dedicated Pratik Renuse folder only, nothing done or mixed up in the Bueno folder or any other folder, because Claude does not know their history
 - [stated] (13 Nov 2026) order of work: 1) build all core site pages properly from existing content (Consulting, Advising, Coaching, Teaching, Speaking); 2) only then do the 247spain-style programmatic SEO (1,000 to 10,000+ pages); sitemap work was deferred until then
+- [stated] (23 Nov 2026) wants SEO and AEO for pratikrenuse.com started now, including connecting Google Search Console and Bing Webmaster Tools; target audience for the site is public speaking buyers: event organisers, founders, CMOs and professionals
+- [stated] (23 Nov 2026) cannot wait months (e.g. until May) for results; wants traffic starting within a week, as with 247spain, which he says started within a week and now gets 100 to 200 visitors a week
+- [stated] (23 Nov 2026) main goal is broader than speaking: founders and marketing heads should find him whenever they search on ChatGPT, Claude, Google or anywhere, by building domain expertise with a lot of content; the old 100 Days tools (Jensen Tracker etc.) are not relevant and should be removed completely; nothing on the site may break
+- [stated] (23 Nov 2026) wants at least 500 to 1,000 page URLs on the site; Google Search Console is already set up for pratikrenuse.com as a domain property
+- [stated] (23 Nov 2026) most of his real content (public speaking, case studies, startups he consulted, mentoring, coaching) lives in his Notion; site pages must be built from that, played as playbooks or "what I've done", not generic questions and answers
 
 ### Memory file: project/areas/srishtirathor-site.md (added 15 Nov 2026, updated 2026-11-13)
 description: Site Pratik is making for a friend at srishtirathor.com, a separate project on his own Vercel and GitHub accounts, to be built in its own Claude project. aliases: srishtirathor.com, friend's site, srishti rathor site
@@ -486,7 +502,7 @@ description: Site Pratik is making for a friend at srishtirathor.com, a separate
 - [stated] wants it as another Vercel project on his same Vercel account (does not want to make another Vercel account); GitHub account stays the same
 - [stated] decided to go ahead; will develop the site in a new, separate Claude project (not this one), starting once he has purchased the domain
 
-### Memory file: project/areas/motivation-video-email.md (added 15 Nov 2026, updated 2026-11-21)
+### Memory file: project/areas/motivation-video-email.md (added 15 Nov 2026, updated 2026-11-22)
 description: Daily Fuel, Pratik's daily motivation video email (pratikrenuse.com/daily-fuel), sent to him, Sidhant and Priyanka; inspired by a Raj Shamani short. aliases: daily motivation video, motivating video email, motivation tool, daily fuel
 - [stated] Wants a new tool that emails him one super motivating YouTube video every day (sparked by a Raj Shamani short where Travis Kalanick talks about bearing more pain than others)
 - [stated] Now Daily Fuel: 50 short branded clips (sacrifice, hard work, success; includes Shah Rukh Khan) hosted on pratikrenuse.com so they play on his site, not YouTube; one email a day at 6:30 AM IST from 21 Nov 2026
@@ -494,6 +510,7 @@ description: Daily Fuel, Pratik's daily motivation video email (pratikrenuse.com
 - [stated] Wants at least 100 clips eventually so it runs about 3 months
 - [stated] Sender must clearly be Pratik (his name), never a generic "Daily Fuel" sender or an odd To address, so Sidhant and Priyanka know it's from him and don't mark it as spam; he doesn't want test emails, just the real ones
 - [stated] Email copy rules: the other two in BCC; personal "we/us" tone for just the three of them, not corporate; never a greeting like "morning, you two"; a different short intro line each day
+- [stated] Planning a second daily email series, for himself and probably Priyanka: in-depth profiles of the top 100 solopreneurs (earnings, journey, failures, what they're building now, views on the future); wants the content written first, then launch
 
 ### Memory file: project/topics/screen-time.md (added 22 Nov 2026, updated 2026-11-18)
 description: How Pratik wants his screen time judged and reported (tiers, daily email); check before judging screen time or building the time log
@@ -504,9 +521,45 @@ description: How Pratik wants his screen time judged and reported (tiers, daily 
 - [stated] Wants the email to show context switches, longest focus, what was opened most and top time sinks.
 - [stated] Wants the email less text and highly visual: beautiful, pleasant charts he can understand at a glance.
 
+### Memory file: project/areas/ai-consulting.md (added 29 Nov 2026, updated 2026-11-26)
+description: Pratik's goal to make money from AI skills via an AI consulting agency, and his planned daily newsletter-fed AI tool brainstorm (Idealista pattern). aliases: ai agency, ai consulting agency, newsletter brainstorm, ai tool ideas
+- [stated] Wants to start making money with his AI skills, e.g. an AI consulting agency or charging clients, using things he builds as showcases (Nov 2026)
+- [stated] Wants 4-5 good newsletters subscribed and analysed daily into a brainstorm of which AI tools to build, delivered by email or ideally in Claude; must be very low cost; kept separate from his other newsletters
+- [stated] Model for it: the Bueno Idealista pipeline, where Idealista's daily email goes to a Resend inbox, Claude analyses the top news and writes the newsletter, and Resend sends it to him and John; he says it works brilliantly
+
+### Memory file: project/areas/freshmango-session.md (added 29 Nov 2026, updated 2026-11-23)
+description: Pratik's Mango Session workshop on AI and growth for the Freshmango founder network (Antonio Adler), booked for 4 Feb 2027. aliases: mango session, freshmango, freshmango workshop
+- [stated] Part of the Freshmango mentor network; hosting a Mango Session (online founder workshop) on AI and growth, booked for Thursday 4 February 2027, 18:00 EET (17:00 CET); owes Antonio Adler (Head of GTM) bio, photo and key points for the event page, ideally by mid-January
+- [stated] Wants the session to be 60 minutes, hands-on and tangible, built around one specific system founders walk out with; the audience is advanced founders already well beyond using ChatGPT to write, so generic AI content is out
+
+### Memory file: project/areas/notion-video-clips.md (added 29 Nov 2026, updated 2026-11-24)
+description: Plan to turn Pratik's coaching, mentoring and talk recordings stored in Notion into branded short clips, in the Daily Fuel style. aliases: coaching videos, coaching clips, video clips from notion
+- [stated] (23 Nov 2026) wants the many coaching (and other) video recordings in his Notion gone through, understood and edited into short clips the same way as the 50 Daily Fuel videos ([[motivation-video-email]]), with agents working in parallel and processing scheduled in continuous batches
+- [stated] (23 Nov 2026) says his coaching recordings are not private for this use: clips may show coachees' faces with first name only, nothing else about them; also wants more coaching content added to the site
+- [stated] (23 Nov 2026) wants as many transcripts and clips as possible from all recordings, with more parallel agents; he will later select which go on the site. Testimonials kept separate from coaching material. Folder belongs inside 100days (Pratik Renuse/Coaching Clips), not directly in Documents/GitHub.
+- [stated] (24 Nov 2026) had all coaching library and clip scheduled workers paused because they used too many tokens; switch them back on only when he asks
+- [stated] (24 Nov 2026) redirected the project to testimonial clips only for now, grouped by section (coaching, mentoring, consulting, etc.); does not want to spend extra money on paid compute for it
+- [stated] (24 Nov 2026) set a hard stop of 7:20 pm that day for all clip work, wanted at least 50 testimonial clips by then, and said all clip schedulers must be killed and never start on their own again until he asks
+
+### Memory file: project/areas/solopreneur-email-series.md (added 29 Nov 2026, updated 2026-11-23)
+description: Pratik's planned daily email series profiling top solopreneurs, for himself and Priyanka; content first, launch later. aliases: solopreneur series, solopreneur emails, top 100 solopreneurs
+- [stated] wants a second daily email series (alongside [[motivation-video-email]]) about solopreneurs, for himself and probably Priyanka: top 100 solopreneurs, their earnings, journeys, failures, what they build now and their views on the future
+- [stated] wants the content researched in depth and built first, then the series launched
+- [stated] decided format: one founder a day, emailed only to him and Priyanka (he removed a third address) at 7:00 am IST, plus a Day 1, Day 2 page on his site like Daily Fuel
+- [stated] the email must be insights, not the full story: what they are doing now, how they earn so much now, how they built the product, how they did marketing, how they got users, plus one single wisdom line; add graphs and visuals; the full story lives on the site
+- [stated] wants the 50-solopreneur research turned into scrollytelling pages in the style of The Ken's Intermission TVS episode (images, animation, illustration), with branding kept like his existing site
+- [stated] decided one page per founder at pratikrenuse.com/solopreneur/day-1, day-2 and so on, each linked from that day's email, not one combined page; Day 1 page built first as a test and previewed before publishing (Nov 2026)
+- [stated] call the series "Solopreneurs", never "solo founders"; wants the pages full of images, with a real photo of the founder as the first thing on the page
+
+### Memory file: project/areas/sidhant-germany-admissions.md (added 29 Nov 2026, updated 2026-11-24)
+description: Sidhant's master's applications Pratik is handling: WHU, Mannheim, ESMT ("ASMT"), Frankfurt School, also HEC Paris and "NBU" Netherlands; APS. aliases: sidhant germany, germany admissions, aps
+- [stated] Pratik is applying for Sidhant's admission to universities in Germany (Nov 2026); shortlist is WHU, Mannheim, "ASMT" and a Frankfurt university for finance; linked to [[gmat-vedic-project]]
+- [stated] Sidhant has already taken the dMAT (APS requirement) and scored 72% (as of 24 Nov 2026)
+- [stated] Also considering HEC Paris and "NBU" in the Netherlands (Nov 2026)
+
 ## A3. Vipassana, personal and account-level files
 
-### Memory file: project/areas/pvs.md (updated 2026-11-21)
+### Memory file: project/areas/pvs.md (updated 2026-11-28)
 description: Pune Vipassana Samiti, where Pratik is Secretary: centres, capacity ceilings, server terms, office team, and the wording and format rules for PVS emails, broadcasts and notices. Read before any PVS draft.
 #### Role and naming
 - [stated] Pratik is Secretary of PVS, coordinating across centres. Always "PVS"; if he types or dictates "PBS" he means PVS
@@ -535,7 +588,7 @@ description: Pune Vipassana Samiti, where Pratik is Secretary: centres, capacity
 - [stated] Routing: "Pregnant women, applicants with health problems that need special care, and applicants above 65 years of age are requested to apply only to Dhamma Punna (Swargate City Center)." Marathi/Hindi versions softer, framed as a centre constraint
 - [stated] Mahad 10-day courses alternate Hindi-English and Hindi-Marathi
 - [stated] Mahad centre takes male students only; its course dates usually match Dhamma Punna's; waitlisted applicants can reply to the email and PVS transfers their application to Mahad internally. If he dictates "Mahar" he means Mahad
-- [stated] Waitlist email (Nov 2026): three options: 1) last-minute cancellation list (reply to email), 2) Mahad (male only, reply for internal transfer, no link), 3) other Maharashtra centres: Dhamma Siddhapuri (Solapur), Dhamma Sugandha (Sangli), Dhamma Udak (Dapoli), Dhamma Vasumati (Baramati), Dhamma Pathara (Parner). Say "Confirmation is usually given promptly."; never "instant", "short notice" or a time. "Please reconfirm by clicking on the button below and not by email."
+- [stated] Waitlist email (Nov 2026): three options: 1) last-minute cancellation list (reply to email), 2) Mahad (male only, reply for internal transfer, no link), 3) other Maharashtra centres: Dhamma Siddhapuri (Solapur), Dhamma Sugandha (Sangli), Dhamma Udak (Dapoli), Dhamma Vasumati (Baramati), Dhamma Pathara (Parner). Say "Confirmation is usually given promptly."; never "instant", "short notice" or a time. In option 3, highlight Dhamma Pathara, Parner, Ahilyanagar first (about 100 km from Pune), then the other centres. "Please reconfirm by clicking on the button below and not by email."
 - [stated] Teenager age: 15 complete to 19 complete on course start date, always state the reference date and birthdate window (start minus 19 years plus one day, to start minus 15 years)
 #### Formats
 - [stated] Formal emails: plain English, no Hindi terms, no section headers, warm, collective framing; trustees get "Regards and metta" / "Pratik Renuse, Secretary"; Teachers and VRI get "With Metta, Pratik"; team messages open "Hello all," (no "hope you are doing well"), bold centre names, sign "Metta, Pratik"; community announcements "Be Happy" or "Thank you"
@@ -693,6 +746,10 @@ description: How Pratik tracks and records his time (calendar use, screen time);
 - [stated] Uses his Google Calendar to record what he has done and where time went, not to plan; does very little planning there, and the log is not accurate, so don't rely on it entirely
 - [stated] Considers his Mac screen time the most accurate record of his time
 - [stated] Has not installed the phone screen time tracker yet and doesn't use his phone much
+
+### Memory file: project/topics/health.md (added 29 Nov 2026, updated 2026-11-27)
+description: Health notes
+- [stated] has had a recurring anal fissure for 4-5 years, flaring every few months; doctors disagree (some advise surgery, some say it is lifelong); suspects a pile mass may be involved
 
 # PART B. CLAUDE PROJECT "Pratik Renuse": INSTRUCTIONS AND DOCS
 
@@ -3118,11 +3175,11 @@ In the Vercel project → **Settings → Domains** → add `pratikrenuse.com`, t
 
 # PART D. SYSTEMS, SCHEDULED TASKS, CONNECTED TOOLS AND FOLDER MAP
 
-## D1. Scheduled tasks on Pratik's Claude account (as of 22 Nov 2026)
+## D1. Scheduled tasks on Pratik's Claude account (as of 29 Nov 2026)
 
-- Weekly ADPList mentor booking: enabled; Monday and Thursday 10:45 IST. Keeps two live mentor requests per week, window 12:00 to 19:00 IST (must end by 7 PM), weekdays only; Europe-role, growth-craft and leadership themes rotate; fixed generic booking note; never mentions 100 Days, Pune or a Bueno ARR figure. The Nov 2 and Nov 9 pause has ended; it ran again on 19 Nov 2026.
-- Resume ADPList bookings slowly (added 18 Nov 2026): one-off, fires Mon 23 Nov 2026 11:15 IST. After ADPList rate limiting, books at most 3 sessions per day, several minutes apart, stopping at the first rate-limit error. Plan for 7 to 18 Dec, one new mentor per weekday, 12 PM to 7 PM IST, career-growth topic, learning-focused note (Adrian Pratama, Jiri Mocicka, Dave Thackeray, Atit Mehta, Komal Puri, Michael Henning, Xenia Sapanidi, Saurabh Srivastava, plus mentors to find for 15 and 16 Dec). Rebooks declined days, checks Neill Furmston's duplicate listings, adds each booking to Google Calendar, schedules a review-draft email 1 hour after each start, and messages Pratik the schedule. Nothing from 21 Dec for 3 weeks.
-- Review draft: <mentor> session (added 17 Nov 2026): ten one-off tasks, one per booked ADPList session, each firing about an hour after the session: Neill Furmston (23 Nov), Erwan Gauthier (24 Nov), Bengi Erguven (25 Nov), Giuliano A. (26 Nov), Magdalena Olszewska (27 Nov), Mudit Srivastava (30 Nov), Vivek Goel (1 Dec), Claudia Pace (2 Dec), Paul Pushparaj (3 Dec), Niall O'Kelly (4 Dec). Each checks the session was not declined or cancelled, reads the Wispr Flow transcript, drafts a warm 3 to 5 sentence ADPList review plus key takeaways and action items, and emails it via Resend from "Mentor Notes <pratik@spanishpropertyinsights.com>" to pratik.y.renuse@gmail.com only. Retries twice at 60 minutes if no transcript yet.
+- Weekly ADPList mentor booking: enabled; Monday and Thursday 10:45 IST (prompt updated 27 Nov 2026). Goal: at least one mentor-confirmed session each active week, with two live requests to two different mentors and at most two bookings per week. Window 12:00 to 19:00 IST, the session must end by 7 PM; calendar first: reads Google Calendar and ADPList for the day and keeps a 30-minute gap around every other event; weekdays only; Europe-role, growth-craft and leadership themes rotate; fixed generic booking note; never mentions 100 Days, Pune or a Bueno ARR figure; never rebooks Neill Furmston. Adds every booking to Google Calendar, never deletes anything without asking, and creates a "Review draft" task 5 minutes after each session ends. Last ran 26 Nov 2026.
+- Resume ADPList bookings slowly (added 18 Nov 2026): one-off, fired Mon 23 Nov 2026 11:15 IST (no longer listed). After ADPList rate limiting, books at most 3 sessions per day, several minutes apart, stopping at the first rate-limit error. Plan for 7 to 18 Dec, one new mentor per weekday, 12 PM to 7 PM IST, career-growth topic, learning-focused note (Adrian Pratama, Jiri Mocicka, Dave Thackeray, Atit Mehta, Komal Puri, Michael Henning, Xenia Sapanidi, Saurabh Srivastava, plus mentors to find for 15 and 16 Dec). Rebooks declined days, checks Neill Furmston's duplicate listings, adds each booking to Google Calendar, schedules a review-draft email 1 hour after each start, and messages Pratik the schedule. Nothing from 21 Dec for 3 weeks.
+- Review draft: <mentor> session (added 17 Nov 2026): one-off tasks, one per booked ADPList session. No longer listed (already fired): Neill Furmston (23 Nov), Erwan Gauthier (24 Nov), Magdalena Olszewska (27 Nov). Still pending as of 29 Nov 2026 (fire times IST): Mudit Srivastava (Mon 30 Nov, 13:30), Bengi Erguven (moved to Mon 30 Nov, 14:05), Neill Furmston (Mon 30 Nov, 15:05, added 27 Nov), David Thackeray (Tue 1 Dec, 13:35, added 27 Nov), Vivek Goel (Tue 1 Dec, 16:00), Andres Ruiz (Tue 1 Dec, 16:05, added 27 Nov), Giuliano A. (moved to Wed 2 Dec, 16:05), Claudia Pace (Wed 2 Dec, 17:35), Paul Pushparaj (moved to Thu 3 Dec, 12:35), Niall O'Kelly (moved to Fri 4 Dec, 18:05). The three tasks added 27 Nov fire 5 minutes after the call ends and retry every 3 minutes up to 8 times; the Neill Furmston one writes exactly three lines. Each checks the session was not declined or cancelled, reads the Wispr Flow transcript, drafts a warm 3 to 5 sentence ADPList review plus key takeaways and action items, and emails it via Resend from "Mentor Notes <pratik@spanishpropertyinsights.com>" to pratik.y.renuse@gmail.com only. Retries twice at 60 minutes if no transcript yet.
 - Weekly Bueno AI backup refresh: enabled; Sunday 11:14 IST. Refreshes the Notion page "Bueno AI Context Backup (for ChatGPT and other LLMs)" under Work / Consulting / Bueno.
 - Weekly Pratik Renuse AI backup refresh: enabled; Sunday 11:44 IST. Refreshes this backup, both the Notion page tree and the master doc in the folder.
 - Futures Brain weekly: disabled. Weekly maintenance of the Futures Brain folder (sources, theses, players, changelog) and then up to 5 LinkedIn posts plus HeyGen scripts into Content Engine/Ready to Ship. Folder rules and the full playbook live in Futures Brain/Weekly Playbook.md (Part C).
@@ -3133,6 +3190,8 @@ In the Vercel project → **Settings → Domains** → add `pratikrenuse.com`, t
 - Screen Time weekly pattern analysis (added 11 Nov 2026): disabled. Monday 08:41 IST email "Your week: ..." via Resend with patterns, best and danger hours, focus breakers and three experiments.
 - Bueno Newsletter: fortnightly Monday send (added 10 Nov 2026): enabled; Mondays 08:00 IST, acts only on send days (every 14 days from 23 Nov 2026). Picks three idealista stories, writes EN/NO/SV, renders via newsletter_render in Supabase, sends via Resend from "Bueno Newsletter", marks the edition sent and pushes a notification.
 - Bueno Newsletter fortnightly edition (added 10 Nov 2026): disabled. Earlier Monday-build, Tuesday-send version of the same newsletter (builds a new guide PDF, region spotlight and reader question).
+- Reminder: turn on Facebook for competitor emails (added 24 Nov 2026): enabled; Saturdays 10:07 IST. Sends Pratik a push notification and an email (from "Bueno Competitor Ads <pratik@spanishpropertyinsights.com>" to pratik.y.renuse@gmail.com only) asking him to allow Facebook in the Claude desktop app browser before the competitor run. Last ran 28 Nov 2026.
+- Competitor ad emails: build next week (added 24 Nov 2026, updated 28 Nov 2026): enabled; Saturdays 10:37 IST. Checks that Facebook loads in the built-in browser on his Mac (retries every 15 minutes for up to 3 hours and notifies him if blocked), follows the Bueno project playbook claude/Competitor_Watch_Daily.md, researches competitor ads in the Meta Ad Library, writes 7 daily editions (theme rotation led by banking, 5 to 7 key insights, spend table, ad cards, competitors only), queues them in Resend for 06:40 UTC each day to Pratik with John, Felix and Petter in cc, and logs them in Supabase (project zwdkmqzlrhwihijgqgzl, tables competitor_emails and competitor_ads). Last ran 28 Nov 2026.
 
 ## D2. Connected tools on Claude
 
@@ -3148,7 +3207,7 @@ Key IDs (not secrets): Vercel project "100days" prj_jQn0nH9NWXCPfDu4wJn87E31dmGp
 
 ## D4. Folder map: /Users/pratikrenuse/Documents/GitHub/100days/Pratik Renuse
 
-The project folder lives inside the public 100days GitHub repo and is excluded from deploys by .vercelignore. About 1,250 files. Top level:
+The project folder lives inside the public 100days GitHub repo and is excluded from deploys by .vercelignore. More than 2,000 files (Coaching Clips alone holds about 1,370). Top level:
 
 - CLAUDE.md: standing build context (Part C, C1). taste.md: voice file (C2). design-reference.html, CLEAR_UI_Reference.md: same as the project docs in Part B.
 - Voice Profile/voice-profile.md: full writing voice profile from Wispr Flow transcripts (C3).
@@ -3171,3 +3230,7 @@ The project folder lives inside the public 100days GitHub repo and is excluded f
 - AI Context Backup/: this backup.
 - Screen Time/ (new, Nov 2026): the internal screen-time tracker. README.md, install.sh, mac/ (Swift sources: Tracker, Windows, Nudges, Limits, LocalStore, Api, main; app icons), android/ (manifest and resources), backend/ (index.ts, schema.sql), dashboard/index.html, build/ (Screen Time.app, ScreenTime.apk). A .secrets/ subfolder holds signing and device secrets (not copied into this backup).
 - Claude outputs/ (new): files Claude produced for him, for example the Kalyan one-day course male and female lists (PDF, 12 Nov 2026).
+- Coaching Clips/ (new, Nov 2026, about 1,370 files): the coaching, mentoring and testimonial clip project built from his Notion recordings (see notion-video-clips in A2). Runbooks: _library/LIBRARY_RUNBOOK.md, _pipeline/RUNBOOK.md and _pipeline/TESTIMONIAL_RUNBOOK.md. The clip workers are paused until he asks.
+- Coaching Clips Old/ (new, Nov 2026): an earlier version of the clip pipeline, with its own _library/LIBRARY_RUNBOOK.md and _pipeline/RUNBOOK.md.
+- seo/ (new, Nov 2026): SEO and AEO work for pratikrenuse.com (see programmatic-seo in A2): WRITER_SPEC.md, VIDEO_PLAN.md and video/RUNBOOK.md.
+- Claude outputs/ now also holds solopreneur-preview/ (founder photos and REVIEW.md for the Solopreneurs Day 1 page).
