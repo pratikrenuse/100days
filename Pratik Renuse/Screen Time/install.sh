@@ -21,6 +21,31 @@ TOKEN="$(tr -d '[:space:]' < "$HERE/.secrets/device-key.txt")"
 SERVER="https://spymrfgkwfjrcealulfh.supabase.co/functions/v1/screentime"
 ONLY="${1:-all}"
 
+# ------------------------------------------------------------------ Clips for the video nudges
+# The Daily Fuel videos (100days/daily-fuel) plus any new clips in Screen Time/clips go to the app's own folder.
+# Run "install.sh clips" after adding new clips: it copies them without rebuilding the app.
+copy_clips() {
+  CLIPS="$HOME/Library/Application Support/ScreenTime/Clips"
+  mkdir -p "$CLIPS"
+  N=0
+  for SRC in "$HERE/../../daily-fuel/videos" "$HERE/clips"; do
+    [ -d "$SRC" ] || continue
+    for F in "$SRC"/*.mp4 "$SRC"/*.mov "$SRC"/*.m4v; do
+      [ -f "$F" ] || continue
+      B="$(basename "$F")"
+      if [ ! -f "$CLIPS/$B" ] || [ "$F" -nt "$CLIPS/$B" ]; then cp -c "$F" "$CLIPS/$B" 2>/dev/null || cp "$F" "$CLIPS/$B"; fi
+      N=$((N + 1))
+    done
+  done
+  [ -f "$HERE/../../daily-fuel/fuel.json" ] && cp "$HERE/../../daily-fuel/fuel.json" "$CLIPS/fuel.json"
+  [ -f "$HERE/clips/clips.json" ] && cp "$HERE/clips/clips.json" "$CLIPS/clips.json"
+  echo "Clips ready: $N videos in $CLIPS"
+}
+if [ "$ONLY" = "all" ] || [ "$ONLY" = "mac" ] || [ "$ONLY" = "clips" ]; then
+  step "Copying the clips for the video nudges"
+  copy_clips
+fi
+
 # ------------------------------------------------------------------ Mac app
 if [ "$ONLY" = "all" ] || [ "$ONLY" = "mac" ]; then
   step "1 of 2: Building the Mac app"
@@ -44,6 +69,7 @@ if [ "$ONLY" = "all" ] || [ "$ONLY" = "mac" ]; then
     "$HERE"/mac/Sources/*.swift \
     -framework AppKit -framework WebKit -framework CoreLocation -framework CoreWLAN \
     -framework UserNotifications -framework ServiceManagement -framework ApplicationServices \
+    -framework AVFoundation -framework AVKit \
     -lsqlite3 || fail "The Mac app did not compile. Send me the log and I will fix it."
   codesign --force --deep --sign - "$APP" || fail "Could not sign the Mac app."
 

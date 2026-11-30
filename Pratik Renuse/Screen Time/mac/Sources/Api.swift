@@ -3,10 +3,15 @@ import Foundation
 /// Uploads sessions and fetches limits from the Screen Time backend.
 final class Api {
     static let shared = Api()
-    static let version = "1.0"
+    static let version = "1.1"
     let server = "https://spymrfgkwfjrcealulfh.supabase.co/functions/v1/screentime"
     private var syncing = false
     private(set) var status: [String: Any]?
+    /// Time sinks and the build queue, read straight from the database with this Mac's device key.
+    private(set) var feed: [String: Any]?
+    private let restBase = "https://spymrfgkwfjrcealulfh.supabase.co/rest/v1/rpc/"
+    /// Public key for the project's REST address. It opens nothing by itself: every call checks the device key.
+    private let publishableKey = "sb_publishable_tzsQDCVSnjtw8fS5gSqFcA_sfpVWx6Y"
     private(set) var lastSync: Date?
     private(set) var lastError: String?
     private lazy var macName: String = Host.current().localizedName ?? "Mac"
@@ -65,6 +70,7 @@ final class Api {
             case .success:
                 LocalStore.shared.markClean(sessions)
                 LocalStore.shared.markNudgesSent(nudges.compactMap { $0["uid"] as? String })
+                self.sendVideos()
                 LocalStore.shared.prune(before: Date().addingTimeInterval(-3 * 86400))
                 self.lastSync = Date()
                 self.lastError = nil
@@ -77,6 +83,35 @@ final class Api {
         }
     }
 
+    private func rpc(_ name: String, _ body: [String: Any], done: @escaping (Any?) -> Void) {
+        guard !token.isEmpty, let url = URL(string: restBase + name) else { return done(nil) }
+        var req = URLRequest(url: url, timeoutInterval: 30)
+        req.httpMethod = "POST"
+        req.setValue(publishableKey, forHTTPHeaderField: "apikey")
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: body)
+        URLSession.shared.dataTask(with: req) { data, resp, _ in
+            let ok = ((resp as? HTTPURLResponse)?.statusCode ?? 0) < 300
+            let obj = ok ? data.flatMap { try? JSONSerialization.jsonObject(with: $0, options: [.fragmentsAllowed]) } : nil
+            DispatchQueue.main.async { done(obj) }
+        }.resume()
+    }
+
+    func refreshFeed() {
+        rpc("st_device_feed", ["token": token]) { r in
+            if let f = r as? [String: Any] { self.feed = f }
+        }
+    }
+
+    /// Uploads video nudges and their outcomes; each is sent again whenever its outcome changes.
+    private func sendVideos() {
+        let rows = LocalStore.shared.unsentVideos()
+        guard !rows.isEmpty else { return }
+        rpc("st_device_videos", ["token": token, "device": deviceId, "rows": rows]) { r in
+            if r != nil { LocalStore.shared.markNudgesSent(rows.compactMap { $0["uid"] as? String }) }
+        }
+    }
+
     func refreshStatus(_ done: (() -> Void)? = nil) {
         guard !token.isEmpty else { done?(); return }
         let q = "&device=" + (deviceId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")
@@ -84,6 +119,7 @@ final class Api {
             if case .success(let s) = r { self.status = s }
             done?()
         }
+        refreshFeed()
     }
 
     func report(_ done: @escaping ([String: Any]?) -> Void) {

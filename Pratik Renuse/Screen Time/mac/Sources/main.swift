@@ -159,6 +159,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
 
         menu.addItem(.separator())
         menu.addItem(action("Open dashboard", #selector(openDashboard), key: "d"))
+        menu.addItem(action("Play a clip now", #selector(playClip), key: ""))
         Api.shared.refreshStatus()
     }
 
@@ -191,6 +192,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
     }
 
     @objc private func openDashboard() { DashboardWindow.shared.show() }
+    @objc private func playClip() {
+        // Played on purpose, so it skips the call check and the 8 minute gap, and is logged as "manual".
+        VideoNudge.shared.show(target: "manual", item: Tracker.shared.current?.domain ?? Tracker.shared.current?.appName ?? "Mac", usedMinutes: 0, force: true)
+    }
     @objc private func openSetup() {
         SetupWindow.shared.show()
     }

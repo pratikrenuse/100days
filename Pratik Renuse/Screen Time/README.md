@@ -27,3 +27,13 @@ The Mac app has no Quit option and refuses Cmd+Q. A keep-alive agent (`~/Library
 To remove it for good, run in Terminal:
 `launchctl bootout gui/$(id -u)/com.pratikrenuse.screentime && rm ~/Library/LaunchAgents/com.pratikrenuse.screentime.plist`
 then delete Screen Time from Applications.
+
+## Video nudges (added 30 Nov 2026)
+
+- 3 minutes on the Facebook feed or Reels, or on any time sink found in the last 7 days, plays one clip, then again every 10 minutes. Ads Manager and the Ad Library never count.
+- The 20 minute rule (feeds, video, shopping, LinkedIn) and the 30 minute wasted step also play a clip, but only while a time waster is in front. While you work, they stay a plain notification.
+- No clip during or within 3 minutes of a Meet, Zoom, Teams or FaceTime call, and at most one clip every 8 minutes.
+- Clips live in `~/Library/Application Support/ScreenTime/Clips`. `install.sh` copies the Daily Fuel videos (`100days/daily-fuel/videos`) and anything in `Screen Time/clips` (with an optional `clips.json` of {file, headline, who}). Run `install.sh clips` to add new clips without rebuilding. No clip repeats until every clip has played.
+- After the clip, a "Build next" card shows one step from the build queue (`st_build_queue` in the database, ranked by money then progress). "Start building" copies a ready prompt and opens Claude.
+- Every clip and its outcome (back, snooze, build, closed, seconds until you were back on real work) is saved to `st_nudges` through the database call `st_device_videos`, checked against the device key. Time sinks and the build queue come from `st_device_feed`.
+- The daily time-log email reads `st_patterns(user, day)` for its Patterns card: biggest leak, doorways, Facebook streak, Claude drift, building, danger hours, video results, and on Sundays the week.

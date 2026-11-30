@@ -67,6 +67,10 @@ final class LocalStore {
         """)
         exec("CREATE INDEX IF NOT EXISTS sessions_start ON sessions(start)")
         exec("CREATE TABLE IF NOT EXISTS nudges (uid TEXT PRIMARY KEY, at REAL, target TEXT, kind TEXT, used INTEGER, sent INTEGER NOT NULL DEFAULT 0)")
+        // Video nudges also record which clip played and what happened next. Adding a column twice fails harmlessly.
+        for col in ["clip TEXT", "outcome TEXT", "back_after_s INTEGER", "item TEXT", "build_id INTEGER"] {
+            exec("ALTER TABLE nudges ADD COLUMN \(col)")
+        }
     }
 
     private func exec(_ sql: String) {
@@ -191,19 +195,51 @@ final class LocalStore {
         }
     }
 
-    func unsentNudges() -> [[String: Any]] {
+    /// Saves a video nudge, or updates it once its outcome is known. Either way it is uploaded again on the next sync.
+    func saveVideoNudge(_ n: VideoNudgeRecord) {
+        queue.sync {
+            var st: OpaquePointer?
+            let sql = "INSERT OR REPLACE INTO nudges (uid, at, target, kind, used, sent, clip, outcome, back_after_s, item, build_id) VALUES (?,?,?,'video',?,0,?,?,?,?,?)"
+            guard sqlite3_prepare_v2(db, sql, -1, &st, nil) == SQLITE_OK else { return }
+            bind(st, 1, n.uid)
+            sqlite3_bind_double(st, 2, n.at.timeIntervalSince1970)
+            bind(st, 3, n.target)
+            sqlite3_bind_int(st, 4, Int32(n.usedMinutes))
+            bind(st, 5, n.clip)
+            bind(st, 6, n.outcome)
+            if let b = n.backAfter { sqlite3_bind_int(st, 7, Int32(b)) } else { sqlite3_bind_null(st, 7) }
+            bind(st, 8, n.item)
+            if let b = n.buildId { sqlite3_bind_int(st, 9, Int32(b)) } else { sqlite3_bind_null(st, 9) }
+            sqlite3_step(st)
+            sqlite3_finalize(st)
+        }
+    }
+
+    /// Unlocks and limit events go through the backend; video nudges go through their own database call.
+    func unsentNudges() -> [[String: Any]] { unsent(videos: false) }
+    func unsentVideos() -> [[String: Any]] { unsent(videos: true) }
+
+    private func unsent(videos: Bool) -> [[String: Any]] {
         queue.sync { () -> [[String: Any]] in
             var out: [[String: Any]] = []
             var st: OpaquePointer?
-            guard sqlite3_prepare_v2(db, "SELECT uid, at, target, kind, used FROM nudges WHERE sent = 0 LIMIT 200", -1, &st, nil) == SQLITE_OK else { return out }
+            let op = videos ? "=" : "<>"
+            let sql = "SELECT uid, at, target, kind, used, clip, outcome, back_after_s, item, build_id FROM nudges WHERE sent = 0 AND kind \(op) 'video' LIMIT 200"
+            guard sqlite3_prepare_v2(db, sql, -1, &st, nil) == SQLITE_OK else { return out }
             while sqlite3_step(st) == SQLITE_ROW {
-                out.append([
+                var d: [String: Any] = [
                     "uid": text(st, 0) ?? "",
                     "at": ISO.string(Date(timeIntervalSince1970: sqlite3_column_double(st, 1))),
                     "target": text(st, 2) ?? "",
                     "kind": text(st, 3) ?? "",
                     "used_minutes": Int(sqlite3_column_int(st, 4)),
-                ])
+                ]
+                if let v = text(st, 5) { d["clip"] = v }
+                if let v = text(st, 6) { d["outcome"] = v }
+                if sqlite3_column_type(st, 7) != SQLITE_NULL { d["back_after_s"] = Int(sqlite3_column_int(st, 7)) }
+                if let v = text(st, 8) { d["item"] = v }
+                if sqlite3_column_type(st, 9) != SQLITE_NULL { d["build_id"] = Int(sqlite3_column_int(st, 9)) }
+                out.append(d)
             }
             sqlite3_finalize(st)
             return out
