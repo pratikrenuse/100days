@@ -645,7 +645,7 @@
     @keyframes logos{to{transform:translateX(-50%)}}
 
     .sec-lead{font-size:1.05rem;color:var(--ink3);margin:-0.5rem 0 2.5rem}
-    .sc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:2.25rem}
+    .sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.25rem}
     .sc{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--surface);padding:1.5rem 1.5rem 1.6rem;border:1px solid transparent;transition:border-color .25s,background .25s,transform .35s cubic-bezier(.16,1,.3,1)}
     .sc:hover{border-color:var(--gold-mid);background:var(--bg);transform:translateY(-4px)}
     .sc-ill{height:96px;margin:-.25rem 0 .75rem}
@@ -689,7 +689,47 @@
     @media (max-width:960px){.hero-right{height:62vw!important;max-height:620px!important;min-height:320px!important}.hero-photo{object-position:center 38%!important}}
     @media (max-width:560px){#dmap .pin text{font-size:2px}.map-wrap{margin:0 -0.5rem}}
     @media (max-width:560px){.hero-right{height:105vw!important;max-height:none!important}.hero-photo{object-position:center 45%!important}}
-    @media (max-width:560px){.sc-link{letter-spacing:.08em;font-size:.62rem}.sc:last-child{grid-column:span 2}.sc-grid{grid-template-columns:1fr 1fr;gap:.75rem}.sc{padding:1.1rem}.sc-ill{height:64px}.sc-val b{font-size:1.8rem}.sc h3{font-size:1.15rem}.mh-badge span{font-size:.75rem}.hero-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.hero-proof b{font-size:1.5rem}.hero-proof span{font-size:.8rem}}
+    @media (max-width:560px){.sc-link{letter-spacing:.08em;font-size:.62rem}.sc-grid{grid-template-columns:1fr 1fr;gap:.75rem}.sc{padding:1.1rem}.sc-ill{height:64px}.sc-val b{font-size:1.8rem}.sc h3{font-size:1.15rem}.mh-badge span{font-size:.75rem}.hero-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.hero-proof b{font-size:1.5rem}.hero-proof span{font-size:.8rem}}
+
+  /* ===== Dec 2026 refresh ===== */
+  /* hero art: sunrise + enso + ripple */
+  .hero-left>*:not(.hx):not(.hero-horizon){position:relative;z-index:1}
+  .hx{position:absolute;pointer-events:none;z-index:0;line-height:0;width:min(100%,600px);aspect-ratio:2/1;left:-1.5rem;bottom:calc(100% - .5rem)}
+  .hx svg{width:100%;height:100%;display:block;overflow:visible}
+  .hx-sun{opacity:0;transform-box:fill-box;transform-origin:center;animation:hxRise 3.6s cubic-bezier(.2,.7,.2,1) .2s forwards,hxBreathe 12s ease-in-out 3.8s infinite}
+  .hx-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:hxDraw 3.2s cubic-bezier(.65,0,.35,1) 1s forwards}
+  .hx-m1{animation:hxDrift 40s ease-in-out infinite alternate}.hx-m2{animation:hxDrift 52s ease-in-out infinite alternate-reverse}
+  .hx-r{transform-box:fill-box;transform-origin:center;opacity:0;animation:hxRipple 8.8s cubic-bezier(.2,.6,.3,1) calc(3.6s + var(--d)) infinite}
+  @keyframes hxRise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  @keyframes hxBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  @keyframes hxDraw{to{stroke-dashoffset:0}}
+  @keyframes hxDrift{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+  @keyframes hxRipple{0%{transform:scale(.05);opacity:0}10%{opacity:.6}100%{transform:scale(1);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.hx *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}.hx-r{opacity:.3!important}}
+  @media(max-width:960px){.hx{display:none}}
+  /* nav dropdown */
+  .has-dd{position:relative}
+  .dd-top::after{content:'';display:inline-block;width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:.55rem}
+  .dd{list-style:none;position:absolute;left:-1rem;top:100%;min-width:260px;background:var(--bg);border:1px solid var(--border);box-shadow:0 18px 40px rgba(26,21,18,.08);padding:.5rem 0;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s;z-index:200}
+  .has-dd:hover .dd,.has-dd:focus-within .dd{opacity:1;visibility:visible;transform:none}
+  .nav-links .dd a{display:flex!important;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 1.25rem!important;letter-spacing:0!important;text-transform:none!important}
+  .dd-t{font-family:var(--serif);font-size:1rem;color:var(--ink)}
+  .dd-f{font-size:.78rem;color:var(--ink4)}
+  .nav-links .dd a:hover{background:var(--surface)}
+  .nav-links .dd a:hover .dd-t{color:var(--gold)}
+  @media(max-width:960px){.dd{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 0 1rem;min-width:0;background:none}.dd-top::after{display:none}}
+  a.case{text-decoration:none;color:inherit;cursor:pointer}
+.sc-for{font-size:.82rem;font-weight:500;color:var(--gold);margin:0 0 .3rem;display:flex;align-items:center;gap:.5rem}.sc-for::before{content:"";width:14px;height:1px;background:var(--gold-mid)}
+  .atmo-hint{font-size:.92rem;color:var(--ink4);margin-top:.25rem;font-style:italic;font-family:var(--serif);transition:opacity .6s}
+  .atmo-h{transition:opacity .7s}
+  .atmo-fig{cursor:pointer;outline:none}
+  .atmo-fig .fbody{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 8s ease-in-out infinite}
+  .atmo-fig .fhalo{transform-box:fill-box;transform-origin:50% 50%;animation:halo 8s ease-in-out infinite}
+  #atmoCoreC{transform-box:fill-box;transform-origin:50% 50%;animation:core 8s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(1)}45%{transform:scale(1.045,1.06)}}
+  @keyframes halo{0%,100%{transform:scale(.8);opacity:0}45%{transform:scale(1.25);opacity:.55}}
+  @keyframes core{0%,100%{transform:scale(1);opacity:.85}45%{transform:scale(1.12);opacity:1}}
+  @media(prefers-reduced-motion:reduce){.atmo-fig .fbody,.atmo-fig .fhalo,#atmoCoreC{animation:none}}
 </style>
 <link rel="canonical" href="https://www.pratikrenuse.com/">
 <meta property="og:type" content="website">
@@ -705,11 +745,7 @@
 <nav>
   <a href="#" class="nav-logo">Pratik <span>Renuse</span></a>
   <ul class="nav-links" id="nav-links">
-    <li><a href="/consulting/">Consulting</a></li>
-    <li><a href="/advising/">Advising</a></li>
-    <li><a href="/coaching/">Coaching</a></li>
-    <li><a href="/teaching/">Teaching</a></li>
-    <li><a href="/speaking/">Speaking</a></li>
+    <li class="has-dd"><a href="#services" class="dd-top" aria-haspopup="true">How I help</a><ul class="dd"><li><a href="/consulting/"><span class="dd-t">Consulting</span><span class="dd-f">For companies</span></a></li><li><a href="/advising/"><span class="dd-t">Mentoring</span><span class="dd-f">For founders</span></a></li><li><a href="#services"><span class="dd-t">Investing</span><span class="dd-f">For startups</span></a></li><li><a href="/speaking/"><span class="dd-t">Speaking</span><span class="dd-f">For events</span></a></li><li><a href="/coaching/"><span class="dd-t">Coaching</span><span class="dd-f">For graduates</span></a></li><li><a href="/teaching/"><span class="dd-t">Teaching</span><span class="dd-f">For universities</span></a></li></ul></li>
     <li><a href="#about">About</a></li>
     <li class="nav-mobile-only"><a href="#contact">Contact</a></li>
   </ul>
@@ -722,21 +758,20 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left">
-        <a class="mh-badge r" href="/consulting/"><img src="/images/logos/marketerhire.png" alt="MarketerHire"><span>Top 1% of marketers worldwide</span></a>
+    <div class="hx" aria-hidden="true"><svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="hxSun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#DDB760" stop-opacity=".5"/><stop offset=".45" stop-color="#EAD39A" stop-opacity=".22"/><stop offset="1" stop-color="#F2E6C2" stop-opacity="0"/></radialGradient>
+<filter id="hxBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+<mask id="hxM"><path class="hx-draw" pathLength="1" d="M79.5 -127.2 L85.4 -123.4 L91.2 -119.4 L96.8 -115.1 L102.1 -110.5 L107.3 -105.7 L112.2 -100.7 L116.9 -95.4 L121.3 -89.9 L125.5 -84.2 L129.4 -78.3 L133.0 -72.2 L136.3 -65.9 L139.4 -59.5 L142.1 -52.9 L144.5 -46.3 L146.6 -39.5 L148.4 -32.6 L149.9 -25.6 L151.0 -18.6 L151.8 -11.5 L152.2 -4.4 L152.4 2.7 L152.1 9.9 L151.6 17.0 L150.7 24.1 L149.4 31.1 L147.9 38.1 L146.0 45.0 L143.8 51.8 L141.2 58.5 L138.4 65.1 L135.2 71.5 L131.7 77.7 L127.9 83.8 L123.9 89.7 L119.6 95.4 L115.0 100.9 L110.1 106.2 L105.0 111.3 L99.7 116.0 L94.1 120.6 L88.4 124.8 L82.4 128.8 L76.3 132.5 L70.0 135.9 L63.5 139.0 L56.9 141.8 L50.2 144.2 L43.4 146.4 L36.5 148.2 L29.5 149.7 L22.5 150.8 L15.4 151.6 L8.2 152.1 L1.1 152.2 L-6.0 152.1 L-13.1 151.5 L-20.2 150.6 L-27.2 149.4 L-34.1 147.9 L-41.0 146.0 L-47.8 143.9 L-54.4 141.4 L-60.9 138.6 L-67.3 135.5 L-73.5 132.1 L-79.5 128.4 L-85.4 124.4 L-91.1 120.2 L-96.5 115.7 L-101.7 111.0 L-106.7 106.0 L-111.5 100.8 L-116.0 95.4 L-120.2 89.8 L-124.2 84.0 L-127.9 78.0 L-131.3 71.9 L-134.4 65.6 L-137.2 59.2 L-139.7 52.7 L-141.9 46.0 L-143.8 39.3 L-145.4 32.5 L-146.6 25.6 L-147.5 18.7 L-148.1 11.8 L-148.4 4.8 L-148.4 -2.1 L-148.0 -9.1 L-147.3 -16.0 L-146.3 -22.8 L-145.0 -29.6 L-143.4 -36.4 L-141.4 -43.0 L-139.2 -49.6 L-136.6 -56.0 L-133.8 -62.3 L-130.7 -68.5 L-127.3 -74.5 L-123.6 -80.3 L-119.6 -86.0 L-115.4 -91.4 L-111.0 -96.7 L-106.3 -101.8 L-101.4 -106.6 L-96.3 -111.2 L-90.9 -115.6 L-85.4 -119.7 L-79.7 -123.5 L-73.8 -127.1 L-67.8 -130.4 L-61.6 -133.5 L-55.3 -136.2 L-48.9 -138.6 L-42.3 -140.8 L-35.7 -142.6 L-29.0 -144.2 L-22.2 -145.4 L-15.4 -146.3" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/></mask></defs>
+<g class="hx-sun"><circle cx="300" cy="140" r="170" fill="url(#hxSun)"/><circle cx="300" cy="140" r="26" fill="#D8AE52" opacity=".3" filter="url(#hxBlur)"/></g>
+<g transform="translate(300 140) scale(.62)"><path d="M79.6 -127.5 L85.7 -123.9 L91.6 -120.0 L97.3 -115.7 L102.8 -111.2 L108.0 -106.5 L113.1 -101.5 L117.9 -96.2 L122.4 -90.7 L126.7 -85.0 L130.7 -79.1 L134.5 -73.0 L137.9 -66.7 L141.1 -60.2 L143.9 -53.6 L146.4 -46.9 L148.6 -40.0 L150.5 -33.0 L152.0 -26.0 L153.2 -18.9 L154.1 -11.7 L154.6 -4.5 L154.8 2.8 L154.6 10.0 L154.1 17.3 L153.2 24.5 L152.0 31.7 L150.4 38.8 L148.5 45.8 L146.3 52.7 L143.7 59.5 L140.8 66.2 L137.6 72.8 L134.1 79.2 L130.3 85.4 L126.2 91.4 L121.8 97.2 L117.1 102.8 L112.2 108.2 L107.0 113.3 L101.6 118.2 L95.9 122.8 L90.0 127.2 L84.0 131.2 L77.7 135.0 L71.3 138.4 L64.7 141.6 L58.0 144.4 L51.1 146.9 L44.2 149.0 L37.2 150.9 L30.0 152.4 L22.9 153.5 L15.6 154.3 L8.4 154.8 L1.1 154.9 L-6.1 154.7 L-13.3 154.1 L-20.5 153.2 L-27.7 151.9 L-34.7 150.3 L-41.7 148.4 L-48.5 146.2 L-55.3 143.6 L-61.9 140.7 L-68.3 137.5 L-74.6 134.0 L-80.7 130.3 L-86.6 126.2 L-92.4 121.9 L-97.9 117.3 L-103.1 112.5 L-108.2 107.4 L-112.9 102.1 L-117.5 96.6 L-121.7 90.9 L-125.7 85.0 L-129.4 78.9 L-132.8 72.7 L-135.9 66.3 L-138.7 59.8 L-141.2 53.2 L-143.3 46.5 L-145.2 39.7 L-146.7 32.8 L-147.9 25.9 L-148.8 18.9 L-149.4 11.9 L-149.6 4.9 L-149.5 -2.1 L-149.1 -9.1 L-148.3 -16.1 L-147.3 -23.0 L-145.9 -29.8 L-144.2 -36.6 L-142.2 -43.3 L-139.9 -49.8 L-137.3 -56.3 L-134.4 -62.6 L-131.2 -68.7 L-127.7 -74.7 L-124.0 -80.6 L-120.0 -86.2 L-115.7 -91.7 L-111.2 -96.9 L-106.5 -102.0 L-101.6 -106.8 L-96.5 -111.4 L-91.1 -115.8 L-85.6 -119.9 L-79.9 -123.8 L-74.0 -127.4 L-67.9 -130.7 L-61.7 -133.7 L-55.4 -136.5 L-49.0 -138.9 L-42.4 -141.1 L-35.8 -142.9 L-29.0 -144.5 L-22.3 -145.7 L-15.4 -146.6 L-15.3 -146.0 L-22.2 -145.1 L-28.9 -143.9 L-35.6 -142.3 L-42.2 -140.5 L-48.8 -138.4 L-55.2 -135.9 L-61.5 -133.2 L-67.7 -130.2 L-73.7 -126.9 L-79.6 -123.3 L-85.2 -119.4 L-90.8 -115.3 L-96.1 -111.0 L-101.2 -106.4 L-106.1 -101.6 L-110.7 -96.5 L-115.1 -91.2 L-119.3 -85.7 L-123.1 -80.0 L-126.8 -74.2 L-130.1 -68.2 L-133.2 -62.0 L-136.0 -55.7 L-138.4 -49.3 L-140.6 -42.8 L-142.5 -36.1 L-144.1 -29.4 L-145.3 -22.7 L-146.3 -15.8 L-146.9 -9.0 L-147.2 -2.1 L-147.2 4.8 L-146.9 11.7 L-146.3 18.6 L-145.3 25.4 L-144.0 32.2 L-142.4 38.9 L-140.5 45.6 L-138.3 52.1 L-135.7 58.5 L-132.9 64.9 L-129.8 71.1 L-126.4 77.1 L-122.7 83.0 L-118.7 88.7 L-114.5 94.2 L-110.0 99.5 L-105.3 104.6 L-100.4 109.5 L-95.2 114.1 L-89.8 118.5 L-84.2 122.6 L-78.4 126.5 L-72.4 130.1 L-66.3 133.4 L-60.0 136.4 L-53.6 139.1 L-47.0 141.6 L-40.3 143.7 L-33.6 145.5 L-26.7 146.9 L-19.8 148.1 L-12.9 148.9 L-5.9 149.4 L1.1 149.6 L8.1 149.4 L15.1 148.9 L22.0 148.1 L29.0 147.0 L35.8 145.5 L42.6 143.7 L49.3 141.6 L55.9 139.2 L62.4 136.4 L68.7 133.4 L74.9 130.0 L80.9 126.4 L86.7 122.5 L92.4 118.3 L97.8 113.9 L103.1 109.2 L108.1 104.2 L112.8 99.1 L117.4 93.7 L121.6 88.1 L125.6 82.3 L129.3 76.3 L132.7 70.2 L135.9 63.9 L138.7 57.5 L141.2 50.9 L143.4 44.2 L145.3 37.5 L146.9 30.6 L148.2 23.7 L149.1 16.7 L149.7 9.7 L150.0 2.7 L149.9 -4.3 L149.5 -11.3 L148.8 -18.3 L147.7 -25.3 L146.3 -32.1 L144.7 -38.9 L142.6 -45.7 L140.3 -52.3 L137.7 -58.8 L134.8 -65.1 L131.5 -71.4 L128.0 -77.4 L124.3 -83.3 L120.2 -89.1 L115.9 -94.6 L111.3 -99.9 L106.5 -105.0 L101.5 -109.8 L96.2 -114.5 L90.8 -118.9 L85.1 -123.0 L79.3 -127.0 Z" fill="#8C6A18" opacity=".8" mask="url(#hxM)"/></g>
+<g filter="url(#hxBlur)"><g class="hx-m1"><ellipse cx="190" cy="250" rx="240" ry="14" fill="#FBF8F1"/></g><g class="hx-m2"><ellipse cx="430" cy="270" rx="230" ry="12" fill="#FCFAF5"/></g></g>
+<g fill="none" stroke="#9A7B22" stroke-width=".9"><ellipse class="hx-r" cx="300" cy="262" rx="210" ry="16" style="--d:0.0s"/><ellipse class="hx-r" cx="300" cy="262" rx="210" ry="16" style="--d:2.2s"/><ellipse class="hx-r" cx="300" cy="262" rx="210" ry="16" style="--d:4.4s"/><ellipse class="hx-r" cx="300" cy="262" rx="210" ry="16" style="--d:6.6000000000000005s"/></g>
+</svg></div>
     <h1 class="name r rd1">Pratik<span>Renuse</span></h1>
     <p class="hero-desc r rd2">
       <strong>I help founders scale from zero to multi-million ARR.</strong>
-      Across Europe, the USA, and Asia, I have built three startups from zero, led the #1 STEM Kickstarter, and mentored 100+ founders through Techstars, EBRD, and Seedstars.
+      Three startups built from zero, across Europe, the USA and Asia.
     </p>
-    <div class="hero-btns r rd2">
-      <a href="#contact" class="btn-dark">Start a conversation</a>
-      <a href="#services" class="btn-ghost">See what I do</a>
-    </div>
-    <div class="hero-proof r rd2">
-      <div><b data-count="3">3</b><span>startups built from zero</span></div>
-      <div><b>9.7<small>/10</small></b><span>average rating from founders</span></div>
-      <div><b data-count="3">3</b><span>TEDx talks</span></div>
-    </div>
     <div class="hero-horizon" aria-hidden="true"><svg viewBox="0 0 700 90" xmlns="http://www.w3.org/2000/svg"><defs><filter id="hSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs><g filter="url(#hSoft)" fill="#FCFAF5"><ellipse cx="120" cy="74" rx="150" ry="20"/><ellipse cx="430" cy="80" rx="200" ry="22"/><ellipse cx="640" cy="76" rx="120" ry="18"/></g><line x1="0" y1="80" x2="700" y2="80" stroke="#9A7B22" stroke-width="1" opacity="0.4"/></svg></div>
   </div>
   <div class="hero-right">
@@ -755,16 +790,16 @@
     <div class="lbl"><div class="lbl-line"></div><div class="lbl-text">Selected work</div></div>
     <div class="cases-intro">
       <h2 class="sec-h">Companies built from <span>zero to multi-million</span></h2>
-      <p class="cases-intro-sub">Three engagements where I led growth from day zero. Each is a founding-team role.</p>
+      <p class="cases-intro-sub">Three engagements where I led growth from day zero.</p>
     </div>
   </div>
 
   <div class="cases-grid r">
 
-    <div class="case">
+    <a class="case" href="https://getbueno.com" target="_blank" rel="noopener" aria-label="Bueno website">
       <div class="case-head">
         <div class="case-co">Bueno</div>
-        <div class="case-loc">Based in Spain</div>
+        <div class="case-loc">Spain</div>
       </div>
       <div class="case-headline">Banking built for Europe's foreign property owners.</div>
       <div class="case-body">Built customer acquisition end to end, from positioning and paid channels to partnerships and lifecycle, single-handedly from zero to €300K+ ARR.</div>
@@ -774,13 +809,12 @@
           <div class="case-stat-lbl">Customers from 28 countries</div>
         </div>
       </div>
-      <a href="https://getbueno.com" target="_blank" rel="noopener" class="case-link">getbueno.com</a>
-    </div>
+    </a>
 
-    <div class="case">
+    <a class="case" href="https://infento.com" target="_blank" rel="noopener" aria-label="Infento website">
       <div class="case-head">
         <div class="case-co">Infento</div>
-        <div class="case-loc">Based in the Netherlands</div>
+        <div class="case-loc">Netherlands</div>
       </div>
       <div class="case-headline">From zero to an eight-figure consumer brand.</div>
       <div class="case-body">Built the full online funnel, led the Kickstarter campaign, and ran demand generation across the US and Europe.</div>
@@ -790,13 +824,12 @@
           <div class="case-stat-lbl">Annual DTC revenue</div>
         </div>
       </div>
-      <a href="https://infento.com" target="_blank" rel="noopener" class="case-link">infento.com</a>
-    </div>
+    </a>
 
-    <div class="case">
+    <a class="case" href="https://vertical-unit.com" target="_blank" rel="noopener" aria-label="VU website">
       <div class="case-head">
         <div class="case-co">VU</div>
-        <div class="case-loc">Based in Switzerland</div>
+        <div class="case-loc">Switzerland</div>
       </div>
       <div class="case-headline">The #1 Swiss ski and snowboard brand.</div>
       <div class="case-body">Launched the brand, built the D2C playbook, and earned adoption from Olympians.</div>
@@ -806,8 +839,7 @@
           <div class="case-stat-lbl">Revenue with 4.4x quarter growth</div>
         </div>
       </div>
-      <a href="https://vertical-unit.com" target="_blank" rel="noopener" class="case-link">vertical-unit.com</a>
-    </div>
+    </a>
 
   </div>
 </section>
@@ -819,33 +851,38 @@
 <!-- SERVICES -->
 <section class="sec" id="services">
   <div class="r">
-    <h2 class="sec-h">Five ways I can <span>help you</span></h2>
+    <h2 class="sec-h">Six ways I can <span>help you</span></h2>
   </div>
   <div class="sc-grid r">
     <a href="/consulting/" class="sc">
       <div class="sc-ill" aria-hidden="true"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wash1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312f2b"/><stop offset="0.5" stop-color="#6d6a63" stop-opacity="0.6"/><stop offset="1" stop-color="#6d6a63" stop-opacity="0"/></linearGradient><filter id="paint1" x="-35%" y="-35%" width="170%" height="170%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter><filter id="soft1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4.5"/></filter></defs><ellipse cx="100" cy="58" rx="84" ry="44" fill="#C9A24A" opacity="0.12" filter="url(#soft1)"/><g filter="url(#paint1)"><rect x="34" y="96" width="20" height="28" fill="url(#wash1)"/><rect x="66" y="84" width="20" height="40" fill="url(#wash1)"/><rect x="98" y="70" width="20" height="54" fill="url(#wash1)"/><rect x="130" y="52" width="20" height="72" fill="url(#wash1)"/></g><path d="M28 110 C70 96 102 80 134 62 C146 55 156 50 166 44" fill="none" stroke="#2a2825" stroke-width="3" stroke-linecap="round" filter="url(#paint1)"/><path d="M166 44 L155 45 M166 44 L162 55" fill="none" stroke="#2a2825" stroke-width="3" stroke-linecap="round" filter="url(#paint1)"/><g filter="url(#soft1)"><ellipse cx="92" cy="122" rx="74" ry="9" fill="#FBF7EF" opacity="0.8"/></g></svg></div>
-      <h3>Consulting</h3>
+      <div class="sc-for">For companies</div><h3>Consulting</h3>
       <div class="sc-val"><b data-count="32" data-pre="$" data-suf="M">$32M</b><span>startup revenue generated</span></div>
       <span class="sc-link">See how I consult</span>
     </a><a href="/advising/" class="sc">
       <div class="sc-ill" aria-hidden="true"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wash2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312f2b"/><stop offset="0.5" stop-color="#6d6a63" stop-opacity="0.6"/><stop offset="1" stop-color="#6d6a63" stop-opacity="0"/></linearGradient><filter id="paint2" x="-35%" y="-35%" width="170%" height="170%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter><filter id="soft2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4.5"/></filter></defs><ellipse cx="100" cy="54" rx="86" ry="46" fill="#C9A24A" opacity="0.12" filter="url(#soft2)"/><g filter="url(#soft2)"><path d="M100 36 L22 16 L24 34 Z" fill="#E9C766" opacity="0.22"/><path d="M100 36 L178 16 L176 34 Z" fill="#E9C766" opacity="0.22"/><path d="M100 36 L28 60 L30 74 Z" fill="#E9C766" opacity="0.15"/></g><g filter="url(#paint2)"><path d="M54 122 Q100 104 146 122 Z" fill="url(#wash2)"/></g><g filter="url(#paint2)"><path d="M88 118 L94 40 L106 40 L112 118 Z" fill="#3a3733"/><path d="M89.5 102 L110.5 102 L111.4 114 L88.6 114 Z" fill="#C2622B" opacity="0.85"/><path d="M91 78 L109 78 L109.8 88 L90.2 88 Z" fill="#C2622B" opacity="0.7"/><rect x="85" y="37" width="30" height="4" fill="#2a2825"/><rect x="92" y="26" width="16" height="12" fill="#F3ECDD" stroke="#2a2825" stroke-width="1.3"/><path d="M90 26 L100 16 L110 26 Z" fill="#2a2825"/></g><circle cx="100" cy="33" r="9" fill="#E9C766" opacity="0.6" filter="url(#soft2)"/><circle cx="100" cy="33" r="3.4" fill="#F2DE9A"/><g filter="url(#paint2)"><path d="M150 116 L168 116 L164 122 L154 122 Z" fill="#2a2825"/><path d="M159 116 L159 104 L168 114 Z" fill="#F3ECDD" stroke="#2a2825" stroke-width="0.8"/></g><g filter="url(#soft2)"><ellipse cx="68" cy="124" rx="56" ry="10" fill="#FBF7EF" opacity="0.9"/><ellipse cx="140" cy="126" rx="52" ry="9" fill="#FBF7EF" opacity="0.85"/></g></svg></div>
-      <h3>Advising</h3>
+      <div class="sc-for">For founders</div><h3>Mentoring</h3>
       <div class="sc-val"><b data-count="100" data-pre="" data-suf="+">100+</b><span>founders mentored</span></div>
-      <span class="sc-link">See how I advise</span>
+      <span class="sc-link">See how I mentor</span>
+    </a><a href="#contact" class="sc">
+      <div class="sc-ill" aria-hidden="true"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wash6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312f2b"/><stop offset="0.5" stop-color="#6d6a63" stop-opacity="0.6"/><stop offset="1" stop-color="#6d6a63" stop-opacity="0"/></linearGradient><filter id="paint6" x="-35%" y="-35%" width="170%" height="170%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter><filter id="soft6" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4.5"/></filter></defs><ellipse cx="104" cy="56" rx="84" ry="44" fill="#C9A24A" opacity="0.12" filter="url(#soft6)"/><g filter="url(#paint6)"><ellipse cx="72" cy="118" rx="22" ry="6" fill="#2a2825" opacity="0.85"/><rect x="50" y="104" width="44" height="14" fill="url(#wash6)"/><ellipse cx="72" cy="104" rx="22" ry="6" fill="#3a3732"/><rect x="50" y="92" width="44" height="12" fill="url(#wash6)"/><ellipse cx="72" cy="92" rx="22" ry="6" fill="#4a463f"/><rect x="50" y="80" width="44" height="12" fill="url(#wash6)"/><ellipse cx="72" cy="80" rx="22" ry="6" fill="#5a554c"/></g><path d="M128 122 C127 100 126 82 130 58" fill="none" stroke="#2a2825" stroke-width="3" stroke-linecap="round" filter="url(#paint6)"/><g filter="url(#paint6)"><path d="M129 84 C112 82 102 70 100 58 C116 58 127 68 129 84 Z" fill="#2a2825"/><path d="M130 70 C144 64 156 50 158 36 C142 38 131 52 130 70 Z" fill="#C66A3A"/></g><g filter="url(#paint6)"><path d="M106 124 Q128 112 150 124 Z" fill="url(#wash6)"/></g><g filter="url(#soft6)"><ellipse cx="100" cy="124" rx="76" ry="9" fill="#FBF7EF" opacity="0.8"/></g></svg></div>
+      <div class="sc-for">For startups</div><h3>Investing</h3>
+      <div class="sc-val"><b data-count="15" data-pre="" data-suf="+">15+</b><span>startups backed, including Perplexity and Nothing</span></div>
+      <span class="sc-link">Pitch me your startup</span>
     </a><a href="/speaking/" class="sc">
       <div class="sc-ill" aria-hidden="true"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wash3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312f2b"/><stop offset="0.5" stop-color="#6d6a63" stop-opacity="0.6"/><stop offset="1" stop-color="#6d6a63" stop-opacity="0"/></linearGradient><filter id="paint3" x="-35%" y="-35%" width="170%" height="170%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter><filter id="soft3" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4.5"/></filter></defs><ellipse cx="100" cy="46" rx="74" ry="34" fill="#C9A24A" opacity="0.12" filter="url(#soft3)"/><path d="M100 12 L64 80 L136 80 Z" fill="#E9C766" opacity="0.20" filter="url(#soft3)"/><ellipse cx="100" cy="80" rx="44" ry="8" fill="#E9C766" opacity="0.35"/><line x1="44" y1="80" x2="156" y2="80" stroke="#2a2825" stroke-width="1.4"/><g filter="url(#paint3)"><circle cx="100" cy="56" r="5" fill="#2a2825"/><path d="M95.5 61 Q100 57 104.5 61 L106 80 Q100 82 94 80 Z" fill="#2a2825"/><path d="M104 65 L114 60" stroke="#2a2825" stroke-width="2.4" stroke-linecap="round"/></g><g filter="url(#paint3)"><g fill="#6d6a63" opacity="0.85"><circle cx="50" cy="94" r="4"/><circle cx="70" cy="94" r="4"/><circle cx="90" cy="94" r="4"/><circle cx="110" cy="94" r="4"/><circle cx="130" cy="94" r="4"/><circle cx="150" cy="94" r="4"/></g><g fill="#4a4640"><circle cx="44" cy="108" r="5"/><circle cx="66" cy="108" r="5"/><circle cx="88" cy="108" r="5"/><circle cx="110" cy="108" r="5"/><circle cx="132" cy="108" r="5"/><circle cx="154" cy="108" r="5"/></g><g fill="#2a2825"><circle cx="40" cy="124" r="6"/><circle cx="64" cy="124" r="6"/><circle cx="88" cy="124" r="6"/><circle cx="112" cy="124" r="6"/><circle cx="136" cy="124" r="6"/><circle cx="160" cy="124" r="6"/></g></g></svg></div>
-      <h3>Speaking</h3>
+      <div class="sc-for">For events</div><h3>Speaking</h3>
       <div class="sc-val"><b data-count="50" data-pre="" data-suf="+">50+</b><span>keynotes, 3 on TEDx stages</span></div>
       <span class="sc-link">See my talks</span>
     </a><a href="/coaching/" class="sc">
       <div class="sc-ill" aria-hidden="true"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wash4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312f2b"/><stop offset="0.5" stop-color="#6d6a63" stop-opacity="0.6"/><stop offset="1" stop-color="#6d6a63" stop-opacity="0"/></linearGradient><filter id="paint4" x="-35%" y="-35%" width="170%" height="170%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="44" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter><filter id="soft4" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4.5"/></filter></defs><ellipse cx="100" cy="58" rx="84" ry="44" fill="#C9A24A" opacity="0.12" filter="url(#soft4)"/><g filter="url(#paint4)"><path d="M12 128 L12 122 Q70 96 128 64 Q150 52 186 46 L186 128 Z" fill="url(#wash4)"/></g><line x1="162" y1="46" x2="162" y2="24" stroke="#2a2825" stroke-width="2" stroke-linecap="round"/><path d="M162 26 L180 31 L162 37 Z" fill="#C2622B"/><g filter="url(#paint4)"><circle cx="142" cy="50" r="5.5" fill="#2a2825"/><path d="M137 56 Q142 51 147 56 L149 74 Q142 77 135 74 Z" fill="#2a2825"/><path d="M136 60 L122 74" stroke="#2a2825" stroke-width="2.6" stroke-linecap="round"/></g><g filter="url(#paint4)"><circle cx="104" cy="82" r="5.5" fill="#4a4640"/><path d="M99 88 Q104 83 109 88 L111 106 Q104 109 97 106 Z" fill="#4a4640"/><path d="M109 86 L122 74" stroke="#4a4640" stroke-width="2.6" stroke-linecap="round"/></g><g filter="url(#soft4)"><ellipse cx="64" cy="122" rx="54" ry="10" fill="#FBF7EF" opacity="0.85"/></g></svg></div>
-      <h3>Coaching</h3>
-      <div class="sc-val"><b data-count="1000" data-pre="" data-suf="+">1,000+</b><span>graduates coached</span></div>
+      <div class="sc-for">For graduates</div><h3>Coaching</h3>
+      <div class="sc-val"><b data-count="1000" data-pre="" data-suf="+">1,000+</b><span>graduates coached on their careers</span></div>
       <span class="sc-link">See how I coach</span>
     </a><a href="/teaching/" class="sc">
       <div class="sc-ill" aria-hidden="true"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wash6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312f2b"/><stop offset="0.5" stop-color="#6d6a63" stop-opacity="0.6"/><stop offset="1" stop-color="#6d6a63" stop-opacity="0"/></linearGradient><filter id="paint6" x="-35%" y="-35%" width="170%" height="170%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="63" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter><filter id="soft6" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4.5"/></filter></defs><ellipse cx="100" cy="56" rx="84" ry="42" fill="#C9A24A" opacity="0.12" filter="url(#soft6)"/><line x1="20" y1="118" x2="180" y2="118" stroke="#2a2825" stroke-width="1" opacity="0.4"/><g filter="url(#paint6)"><rect x="118" y="46" width="56" height="42" rx="2" fill="#FBF8F0" stroke="#2a2825" stroke-width="1.6"/></g><path d="M126 88 L122 118 M166 88 L170 118" stroke="#2a2825" stroke-width="2" stroke-linecap="round"/><path d="M126 80 C140 72 150 60 166 52" fill="none" stroke="#C2622B" stroke-width="2.2" stroke-linecap="round" filter="url(#paint6)"/><path d="M166 52 L156 52 M166 52 L163 61" fill="none" stroke="#C2622B" stroke-width="2.2" stroke-linecap="round"/><g filter="url(#paint6)"><circle cx="56" cy="56" r="6" fill="#2a2825"/><path d="M48 63 Q56 57 64 63 L66 116 Q56 119 46 116 Z" fill="#2a2825"/><path d="M64 72 L84 64" stroke="#2a2825" stroke-width="3" stroke-linecap="round"/></g><g filter="url(#paint6)" fill="#4a4640"><circle cx="92" cy="86" r="5"/><path d="M86 92 Q92 87 98 92 L100 116 L84 116 Z"/><circle cx="110" cy="88" r="5"/><path d="M104 94 Q110 89 116 94 L118 116 L102 116 Z"/></g><g filter="url(#soft6)"><ellipse cx="100" cy="122" rx="74" ry="8" fill="#FBF7EF" opacity="0.6"/></g></svg></div>
-      <h3>Teaching</h3>
-      <div class="sc-val"><b data-count="500" data-pre="" data-suf="+">500+</b><span>MBA and undergraduate students</span></div>
+      <div class="sc-for">For universities</div><h3>Teaching</h3>
+      <div class="sc-val"><b data-count="500" data-pre="" data-suf="+">500+</b><span>students at universities and accelerators</span></div>
       <span class="sc-link">See what I teach</span>
     </a>
   </div>
@@ -1115,9 +1152,10 @@
 <section class="atmosphere" id="ethos">
   <div class="atmo-cap r">
     <div class="atmo-eyebrow">Stillness</div>
-    <h2 class="atmo-h">“The quiet mind builds what the busy one cannot.”</h2>
+    <h2 class="atmo-h" id="atmoH">“The quiet mind builds what the busy one cannot.”</h2>
+    <p class="atmo-hint" id="atmoHint">Tap the figure. Take one breath with me.</p>
   </div>
-  <div class="atmo-art" aria-hidden="true">
+  <div class="atmo-art">
     <svg viewBox="0 0 1440 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A lone figure on a sea of soft clouds at sunrise">
       <defs>
         <linearGradient id="atmoSky" x1="0" y1="0" x2="0" y2="1">
@@ -1139,7 +1177,7 @@
       </defs>
       <rect width="1440" height="540" fill="url(#atmoSky)"/>
       <circle cx="720" cy="240" r="440" fill="url(#atmoSun)"/>
-      <circle cx="720" cy="238" r="130" fill="url(#atmoCore)"/>
+      <circle id="atmoCoreC" cx="720" cy="238" r="130" fill="url(#atmoCore)"/>
       <g filter="url(#atmoSoft2)" opacity="0.7">
         <ellipse cx="380" cy="338" rx="320" ry="34" fill="#FBF8F1"/>
         <ellipse cx="1000" cy="330" rx="360" ry="38" fill="#FBF8F1"/>
@@ -1152,10 +1190,11 @@
         <ellipse cx="770" cy="514" rx="310" ry="52"/>
         <ellipse cx="1240" cy="500" rx="250" ry="48"/>
       </g>
-      <g>
+      <g class="atmo-fig" id="atmoFig" tabindex="0" role="button" aria-label="Take one breath">
+        <circle class="fhalo" cx="720" cy="400" r="46" fill="none" stroke="#B8903A" stroke-width="1.2"/>
+        <rect x="660" y="340" width="120" height="100" fill="transparent"/>
         <ellipse cx="720" cy="431" rx="32" ry="5.5" fill="#19140F" opacity="0.16"/>
-        <circle cx="720" cy="373" r="8.5" fill="#19140F"/>
-        <path d="M710,383 Q720,377 730,383 L736,429 Q720,435 704,429 Z" fill="#19140F"/>
+        <g class="fbody"><circle cx="720" cy="373" r="8.5" fill="#19140F"/><path d="M710,383 Q720,377 730,383 L736,429 Q720,435 704,429 Z" fill="#19140F"/></g>
       </g>
     </svg>
   </div>
@@ -1166,10 +1205,6 @@
   <span>© 2026 Pratik Renuse</span>
   <a href="https://www.linkedin.com/in/pratikrenuse/" target="_blank" rel="noopener">Connect on LinkedIn</a>
   <a href="/work/">Case studies</a>
-  <a href="/speaking/talks/">Talks</a>
-  <a href="/answers/">Answers</a>
-  <a href="/playbooks/">Playbooks</a>
-  <a href="/wallpapers/">Free quote wallpapers</a>
   <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a>
 </footer>
 
@@ -1590,5 +1625,17 @@
     requestAnimationFrame(f); }); },{threshold:.6});
   els.forEach(function(el){ io.observe(el); });
 })();</script>
+
+<script>
+(function(){
+  var fig=document.getElementById('atmoFig'),H=document.getElementById('atmoH'),hint=document.getElementById('atmoHint');
+  if(!fig||!H)return;
+  var orig=H.textContent,busy=false;
+  function swap(t){H.style.opacity=0;setTimeout(function(){H.textContent=t;H.style.opacity=1},700)}
+  function breathe(){if(busy)return;busy=true;if(hint)hint.style.opacity=0;var st=['Breathe in.','Hold.','Breathe out slowly.','That is the whole practice.'];st.forEach(function(t,i){setTimeout(function(){swap(t)},i*3200)});setTimeout(function(){swap(orig);if(hint)hint.style.opacity=1;busy=false},st.length*3200+600)}
+  fig.addEventListener('click',breathe);
+  fig.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();breathe()}});
+})();
+</script>
 </body>
 </html>
