@@ -116,6 +116,30 @@ footer{padding:1.25rem;flex-direction:column;align-items:flex-start}
 }
 @media (max-width:480px){:root{font-size:16px}.page h1,.hub-hero h1{font-size:1.8rem}.grid a{padding:1.25rem 1.5rem}}
 </style>
+<style>
+/* Reviews, Dec 2026 */
+.rv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0 1.5rem}
+.rv-grid.one{grid-template-columns:minmax(0,1fr);max-width:44rem}
+.rv-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rv{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:2rem;display:flex;flex-direction:column}
+.rv-mark{font-family:var(--serif);font-size:2.8rem;font-weight:300;line-height:0.9;height:1.6rem;color:var(--gold-mid);opacity:0.6}
+.rv blockquote{margin:0 0 1.4rem;flex:1}
+.rv blockquote p{font-family:var(--serif);font-size:1.02rem;line-height:1.65;color:var(--ink2);max-width:none;margin:0}
+.rv-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1.1rem;border-top:1px solid var(--border)}
+.rv-name{font-size:0.85rem;font-weight:500;color:var(--ink);line-height:1.4}
+.rv-role{font-size:0.82rem;color:var(--ink3);line-height:1.45;margin-top:0.15rem}
+.rv-src{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-top:0.5rem}
+.rv-li{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--border2);color:var(--ink4);text-decoration:none;transition:color .2s,border-color .2s,background .2s}
+.rv-li svg{width:16px;height:16px;fill:currentColor}
+.rv-li:hover{color:#fff;background:#0A66C2;border-color:#0A66C2}
+.rv-note{font-size:0.9rem;color:var(--ink3);max-width:44rem}
+.rv-all{margin:0 0 2rem}
+.rv-all a{display:inline-flex;align-items:center;min-height:44px;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:500;color:var(--gold);text-decoration:none}
+.rv-all a:hover{color:var(--ink)}
+.rv-all a::after{content:'\2192';margin-left:0.5rem}
+.rv-hub .rv-h{font-size:1.7rem;font-weight:400;margin-bottom:0.4rem}
+@media (max-width:960px){.rv-grid,.rv-grid.three{grid-template-columns:minmax(0,1fr)}.rv{padding:1.75rem}}
+</style>
 </head>
 <body>
 <nav class="top" aria-label="Main">
@@ -126,6 +150,10 @@ footer{padding:1.25rem;flex-direction:column;align-items:flex-start}
 <main class="wrap">
 <div class="hub-hero"><div class="lbl">Work</div><h1>What I built, grew and fixed.</h1><p>Real companies, real problems and the work I did on them, from a record Kickstarter to marketing across 28 countries.</p></div>
 <section class="topic"><div class="grid"><a href="/work/infento/">Infento: building a direct to consumer engine from zero<span>Consumer hardware, STEM ride-on construction kits, D2C ecommerce &middot; Netherlands (Amsterdam), selling across Europe and the US &middot; 2017 to 2019</span></a><a href="/work/infento-kickstarter/">Infento on Kickstarter: the most funded STEM project of 2018<span>Crowdfunding, consumer hardware, STEM &middot; Netherlands, with backers worldwide &middot; 2018</span></a><a href="/work/vu/">VU: making a Swiss goggle brand the choice of pro skiers<span>Ski and snowboard goggles, premium D2C ecommerce &middot; Switzerland, selling in English, German and French &middot; 2021 to 2025</span></a><a href="/work/bueno/">Bueno: building fintech marketing alone across 28 countries<span>Fintech for foreign property owners in Spain &middot; Spain, with customers in 28 countries including Norway, Sweden, the UK and Germany &middot; January 2022 to present</span></a><a href="/work/sweek/">Sweek: cutting acquisition cost by more than half for a story app<span>Self-publishing and story reading app &middot; Netherlands (Rotterdam), with campaigns in Europe, Latin America and Southeast Asia &middot; 2017</span></a><a href="/work/font-neuve/">Font Neuve: from no bookings to fully booked during COVID<span>Hospitality, holiday resort &middot; France &middot; June to August 2020, then ad hoc support</span></a><a href="/work/le-patron/">Le Patron: a full funnel for a cycling menswear brand<span>Cycling-inspired menswear, D2C ecommerce &middot; Netherlands, selling mainly in the Netherlands and Belgium &middot; 2016 to 2020</span></a><a href="/work/pcp-personal-city-plan/">PCP: validating a startup idea in 12 weeks, and knowing when to stop<span>Travel and city planning, early-stage validation &middot; Netherlands &middot; May to July 2018</span></a><a href="/work/smpc/">SMPC: a conversion audit and lean plan for a niche B2B service<span>B2B regulatory compliance services for medical device companies &middot; Switzerland &middot; 2021, with a new marketing plan in 2025</span></a><a href="/work/frecious/">Frecious: a tracking and site audit before the agency handover<span>Organic cold pressed drinks, ecommerce &middot; Netherlands &middot; Advisory, before the agency handover</span></a><a href="/work/nest/">Nest: a launch plan for a wellbeing platform for professionals<span>Wellbeing platform and marketplace for high-pressure professionals &middot; India &middot; 2022</span></a><a href="/work/growack/">Growack: marketing for a B2B growth agency and HubSpot partner<span>B2B inbound and growth marketing agency, HubSpot partner &middot; Netherlands (Amsterdam) &middot; 2020</span></a><a href="/work/bayer-executive-event/">Bayer: running a 250K euro global senior executive event<span>Pharmaceuticals and life sciences &middot; Germany &middot; 2017</span></a></div></section>
+<section class="topic rv-hub"><div class="lbl">What people say</div><h2 class="rv-h">What clients and colleagues say</h2>
+<div class="rv-grid three"><figure class="rv"><div class="rv-mark" aria-hidden="true">&ldquo;</div><blockquote><p>Pratik saved our season. I thank him very much for all his help with paid ads during our last season helping to get our holiday houses fully booked after all the annulations because of covid. It has been a pleasure working with him</p></blockquote><figcaption class="rv-foot"><div><div class="rv-name">Wilbert Elferink</div><div class="rv-role">Founder and CEO, Font Neuve</div><div class="rv-src">Client review</div></div></figcaption></figure><figure class="rv"><div class="rv-mark" aria-hidden="true">&ldquo;</div><blockquote><p>Pratik added great value. Due to his thoroughness and hard work we were able to execute the correct measures. His communication is clear and consistent, besides he always had the patience to explain and help me understanding what he was doing. It's a pleasure working with him!</p></blockquote><figcaption class="rv-foot"><div><div class="rv-name">Jet Oesterreicher</div><div class="rv-role">CEO, PCP, Amsterdam</div><div class="rv-src">LinkedIn</div></div></figcaption></figure><figure class="rv"><div class="rv-mark" aria-hidden="true">&ldquo;</div><blockquote><p>Pratik was a top performer at Infento where significant impact was made with his contribution to the company, especially with Kickstarter. I would confidently hire Pratik, anytime for any project.</p></blockquote><figcaption class="rv-foot"><div><div class="rv-name">Rogier Groen</div><div class="rv-role">CMO, Infento</div><div class="rv-src">Colleague review</div></div></figcaption></figure></div>
+<p class="rv-all"><a href="/testimonials/">Read all 48 reviews</a></p>
+</section>
 </main>
 <section id="contact" class="cta">
   <div class="wrap cta-grid">

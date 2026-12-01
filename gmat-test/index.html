@@ -109,6 +109,8 @@ select{background:var(--panel);border:1px solid var(--ink2);padding:6px 8px;bord
 .chart .trend{stroke:var(--s1);stroke-width:2;stroke-dasharray:6 4}
 .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--flag-bg);color:var(--flag);border-left:3px solid var(--flag);padding:10px 16px;z-index:16;max-width:calc(100vw - 32px)}
 .order small{color:var(--ink2)}
+.tbtns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.topics{grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
 .flash{background:var(--flag-bg);color:var(--flag);padding:12px 14px;margin-bottom:18px;border-left:3px solid var(--flag)}
 .veil{position:fixed;inset:0;background:rgba(10,15,25,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
 .dlg{background:var(--panel);color:var(--ink);padding:26px;max-width:26rem;display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--navy)}
@@ -228,6 +230,17 @@ const D_FALLBACK = ['Two-Part Analysis','Graphics Interpretation','Table Analysi
 // Verbal: 9 Critical Reasoning plus 4 passages (two of 4 questions, two of 3) = 23.
 const V_PLAN = ['CR','CR','P','CR','CR','P','CR','CR','CR','P','CR','CR','P'];
 const Q_TOPIC_CAP = 2;   // at most two questions from one topic in a Quant section
+// Quant topic picker: order follows the Quant tracker. Topics not listed here go at the end.
+const TOPIC_ORDER = ['Arithmetic','Percents and Interest Problems','Fractions/Ratios/Decimals','Exponents/Powers','Roots','Algebra','Absolute Values/Modulus','Inequalities','Remainders','Divisibility/Multiples/Factors','Number Properties','Distance/Rate Problems','Mixture Problems','Work/Rate Problems','Word Problems','Statistics and Sets Problems','Overlapping Sets','Coordinate Geometry','Combinations','Probability','Sequences','Functions and Custom Characters','Graphs and Illustrations','Geometry'];
+const TOPICKEY = 'gmat-adaptive-qtopics';
+const normTopic = (t) => String(t||'').trim().toLowerCase();
+function quantTopics(){ const have = {}; BANK.items.forEach(q => { if (q.sec==='Q') have[q.topic] = 1; });
+  const rank = (t) => { const i = TOPIC_ORDER.findIndex(x => normTopic(x)===normTopic(t)); return i < 0 ? 999 : i; };
+  return Object.keys(have).sort((a,b) => rank(a)-rank(b) || a.localeCompare(b)); }
+// Questions a section can draw from. A topic-limited Quant test only uses the chosen topics.
+function poolOf(k){ const b = bankOf(k), tp = (k==='Q' && S.topics && S.topics.length) ? new Set(S.topics.map(normTopic)) : null;
+  return BANK.items.filter(q => q.sec===b && (!tp || tp.has(normTopic(q.topic)))); }
+const topicCap = () => (S.topics && S.topics.length) ? Math.max(Q_TOPIC_CAP, Math.ceil(SECTIONS.Q.n / S.topics.length)) : Q_TOPIC_CAP;
 const STRETCH = 0.35;  // serve questions a little above the current ability estimate
 const STRICT = 0.25;   // score a little below the estimate, so the mock errs on the tough side
 function weightedPick(cands, score, rnd){
@@ -239,7 +252,7 @@ function weightedPick(cands, score, rnd){
 const fresh1 = (c, seen) => { const u = c.filter(q => !seen[q.id]); return u.length ? u : c; };
 // Returns the ids to administer next (one item, or a whole passage / multi-source set).
 function pickNext(k, path, theta, seen, rnd){
-  const used = new Set(path), b = bankOf(k), pool = BANK.items.filter(q => q.sec===b && !used.has(q.id));
+  const used = new Set(path), pool = poolOf(k).filter(q => !used.has(q.id));
   const room = SECTIONS[k].n - path.length;
   const target = theta + STRETCH;
   const fit = (q) => 1/Math.pow(0.15+Math.abs(q.b-target),2);
@@ -259,7 +272,7 @@ function pickNext(k, path, theta, seen, rnd){
     const left = {}; c.forEach(q => left[q.topic] = (left[q.topic]||0) + 1);
     const avg = c.length / Math.max(1, Object.keys(left).length);
     const cnt = {}; path.forEach(id => { const t = ITEM[id].topic; cnt[t] = (cnt[t]||0) + 1; });
-    const c1 = c.filter(q => (cnt[q.topic]||0) < Q_TOPIC_CAP); if (c1.length) c = c1;
+    const cap = topicCap(); const c1 = c.filter(q => (cnt[q.topic]||0) < cap); if (c1.length) c = c1;
     const last = path.length ? ITEM[path[path.length-1]].topic : ''; const c2 = c.filter(q => q.topic !== last); if (c2.length) c = c2;
     // Bigger topics are drawn a little more often, so every topic runs out at about the same time.
     return [weightedPick(c, q => Math.sqrt(left[q.topic]/avg)/Math.pow(0.15+Math.abs(q.b-target),2), rnd).id];
@@ -422,7 +435,10 @@ function tick(){
 }
 
 /* ---------- flow ---------- */
-function startExam(){ if (!QB.ready) return; syncSeen(); S = fresh(); S.candidate = CANDIDATE; S.order = ui.mode==='full' ? 'QVD' : ui.mode; S.phase = 'secintro'; WB.strokes = []; lsSet(WBKEY, []); save(); render(); }
+function chosenTopics(){ const all = quantTopics(); const saved = lsGet(TOPICKEY); if (!Array.isArray(saved)) return all; const set = new Set(saved.map(normTopic)); return all.filter(t => set.has(normTopic(t))); }
+const topicsLimited = () => chosenTopics().length < quantTopics().length;
+const topicCount = (ts) => { const set = new Set(ts.map(normTopic)); return BANK.items.filter(q => q.sec==='Q' && set.has(normTopic(q.topic))).length; };
+function startExam(){ if (!QB.ready) return; if (ui.mode==='Q' && topicsLimited() && topicCount(chosenTopics()) < SECTIONS.Q.n) return; syncSeen(); S = fresh(); S.candidate = CANDIDATE; S.order = ui.mode==='full' ? 'QVD' : ui.mode; S.topics = (ui.mode==='Q' && topicsLimited()) ? chosenTopics() : null; S.phase = 'secintro'; WB.strokes = []; lsSet(WBKEY, []); save(); render(); }
 function administer(){
   const k = secKey(); S.path[k] = S.path[k] || []; S.thetaLog[k] = S.thetaLog[k] || [];
   if (!S.queue.length){ const th = eap(responses(k), 1.5); S.queue = pickNext(k, S.path[k], th, lsGet(SEENKEY) || {}, Math.random); }
@@ -434,7 +450,7 @@ function next(){
   const k = secKey();
   if (S.reviewing){ S.phase='review'; S.reviewing=false; save(); render(); return; }
   S.thetaLog[k].push(Math.round(eap(responses(k))*100)/100);
-  if (S.path[k].length < sec().n && (S.queue.length || BANK.items.some(q => q.sec===bankOf(k) && !S.path[k].includes(q.id)))){ administer(); S.qIdx++; S.phase='q'; }
+  if (S.path[k].length < sec().n && (S.queue.length || poolOf(k).some(q => !S.path[k].includes(q.id)))){ administer(); S.qIdx++; S.phase='q'; }
   else { S.phase='review'; S.reviewBase = {}; items().forEach(q => S.reviewBase[q.id] = JSON.stringify(S.answers[q.id] ?? null)); }
   ui.tab=0; ui.sort=-1; save(); render();
 }
@@ -446,7 +462,7 @@ function endSection(timeout){
 }
 const HISTKEY = 'gmat-adaptive-history';
 function logAttempt(){ const h = lsGet(HISTKEY) || []; const sc = {}; let sum = 0; for (const k of S.order){ sc[k] = estimate(k).scaled; sum += sc[k]; }
-  h.push({at:S.finishedAt, order:S.order, sc, total: S.order.length===3 ? totalScore(sum) : null}); lsSet(HISTKEY, h.slice(-30)); queueSync(sc, S.order.length===3 ? totalScore(sum) : null); }
+  h.push({at:S.finishedAt, order:S.order, topics:S.topics||null, sc, total: S.order.length===3 ? totalScore(sum) : null}); lsSet(HISTKEY, h.slice(-30)); queueSync(sc, S.order.length===3 ? totalScore(sum) : null); }
 /* ---------- cloud backup of finished attempts (local saving stays the primary copy) ---------- */
 const SB_URL = 'https://spymrfgkwfjrcealulfh.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNweW1yZmdrd2ZqcmNlYWx1bGZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2MTc3MjcsImV4cCI6MjA5NTE5MzcyN30.A9-zKEEJJPgXRRPsi4cg3Dn4b7L7bn_OmH9BoPlu7Oo';
@@ -765,7 +781,7 @@ function home(){
   <section><h2>Rules, same as test day</h2><ul class="rules">
    <li>The full exam runs Quant, then Verbal, then Data Insights.</li>
    <li>Each section opens at medium difficulty and adapts after every answer. Right answers bring harder questions, quickly.</li>
-   <li>A question you have been served, in any section and any earlier test, never appears again until you have seen the whole bank for that section. In Quant no more than two questions come from one topic.</li>
+   <li>A question you have been served, in any section and any earlier test, never appears again until you have seen the whole bank for that section. In Quant no more than two questions come from one topic. If you pick only a few topics for a Quant test, that limit rises so the 21 questions spread evenly across them.</li>
    <li>Each section has its own clock. The clock does not pause.</li>
    <li>You must answer a question to move on. You cannot go back until the end of the section.</li>
    <li>You can bookmark any question. After the last question, if time remains, you can review every question and change up to three answers.</li>
@@ -776,14 +792,27 @@ function home(){
   ${storageOK() ? '' : '<div class="flash" role="alert">This browser is blocking saved data (private window or strict settings). The exam will run, but progress will not survive a refresh. Use a normal window.</div>'}
   ${QB.ready ? '' : `<section>${unlockHTML()}</section>`}
   <section><h2>What do you want to sit today?</h2><div class="orders">${modes.map(m=>`<label class="order"><input type="radio" name="mode" value="${m[0]}" ${ui.mode===m[0]?'checked':''}><span><b>${m[1]}</b><br><small>${m[2]}</small></span></label>`).join('')}</div></section>
-  <section><button class="primary big" id="start" ${QB.ready ? '' : 'disabled'}>${ui.mode==='full'?'Start the full exam':'Start '+SECTIONS[ui.mode].short}</button>
+  ${ui.mode==='Q' && QB.ready ? topicPicker() : ''}
+  <section><button class="primary big" id="start" ${QB.ready && !(ui.mode==='Q' && topicsLimited() && topicCount(chosenTopics()) < SECTIONS.Q.n) ? '' : 'disabled'}>${ui.mode==='full'?'Start the full exam':ui.mode==='Q' && QB.ready && topicsLimited() ? `Start Quant on ${chosenTopics().length===1 ? '1 topic' : chosenTopics().length+' topics'}` : 'Start '+SECTIONS[ui.mode].short}</button>
   <p class="hint">Once the questions have loaded the page needs no internet. Every answer and the clock are saved in this browser each second, so if the connection drops, the tab closes or the laptop restarts, reopen this address in the same browser and the exam resumes where it stopped. Your result appears the moment you finish, and it is saved to your results database.</p></section>
-  ${hist.length ? `<section><h2>Past results on this device</h2><div class="scrollx"><table class="dt rt"><thead><tr><th>Date</th><th>Sat</th><th>Total</th><th>Quant</th><th>Verbal</th><th>Data Insights</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${new Date(h.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</td><td>${h.order.length===3?'Full exam':(SECTIONS[h.order] ? SECTIONS[h.order].short : h.order)+' only'}</td><td>${h.total||''}</td>${['Q','V','D'].map(k=>{ const kk = k==='V' ? ['V','C','R'].find(x => h.sc[x]!=null) || 'V' : k; return `<td>${h.sc[kk]!=null?h.sc[kk]+' ('+ord(pct(kk,h.sc[kk]))+')':''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
+  ${hist.length ? `<section><h2>Past results on this device</h2><div class="scrollx"><table class="dt rt"><thead><tr><th>Date</th><th>Sat</th><th>Total</th><th>Quant</th><th>Verbal</th><th>Data Insights</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${new Date(h.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</td><td>${h.order.length===3?'Full exam':(SECTIONS[h.order] ? SECTIONS[h.order].short : h.order)+' only'}${h.topics && h.topics.length ? `<br><small>${h.topics.length===1 ? '1 topic' : h.topics.length+' topics'}: ${esc(h.topics.join(', '))}</small>` : ''}</td><td>${h.total||''}</td>${['Q','V','D'].map(k=>{ const kk = k==='V' ? ['V','C','R'].find(x => h.sc[x]!=null) || 'V' : k; return `<td>${h.sc[kk]!=null?h.sc[kk]+' ('+ord(pct(kk,h.sc[kk]))+')':''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
 </div>`;
+}
+function topicPicker(){
+  const all = quantTopics(), on = new Set(chosenTopics().map(normTopic)), seen = lsGet(SEENKEY) || {};
+  const per = (t) => { const qs = BANK.items.filter(q => q.sec==='Q' && normTopic(q.topic)===normTopic(t)); return [qs.length, qs.filter(q => !seen[q.id]).length]; };
+  const ch = chosenTopics(), n = topicCount(ch), limited = ch.length < all.length;
+  const status = !ch.length ? '<p class="flash" role="alert">Tick at least one topic to start.</p>'
+    : n < SECTIONS.Q.n ? `<p class="flash" role="alert">These topics have ${n} questions between them. A Quant section needs ${SECTIONS.Q.n}, so tick at least one more topic.</p>`
+    : `<p class="hint">${limited ? `${ch.length} of ${all.length} topics chosen, ${n} questions. Every Quant question in this test comes only from these topics.` : `All ${all.length} topics chosen, so this is a normal Quant section.`}</p>`;
+  return `<section><h2>Which Quant topics?</h2><p class="hint">Untick the topics you want to leave out. Your choice is remembered for next time.</p>
+  <div class="tbtns"><button class="ghost" id="tall">Select all topics</button><button class="ghost" id="tnone">Clear all topics</button></div>
+  <div class="orders topics">${all.map(t => { const [tot, un] = per(t); return `<label class="order"><input type="checkbox" class="qtopic" value="${esc(t)}" ${on.has(normTopic(t))?'checked':''}><span><b>${esc(t)}</b><br><small>${tot} questions, ${un} not yet seen</small></span></label>`; }).join('')}</div>
+  <div id="tstatus">${status}</div></section>`;
 }
 function secIntro(){
   const s = sec();
-  return `<div class="page narrow"><p class="eyebrow">${S.order.length===1 ? 'Single section' : 'Section '+(S.secIdx+1)+' of 3'}</p><h1>${s.name}</h1><p class="lead">${s.n} questions, ${s.minutes} minutes.</p><p>${s.blurb}</p>
+  return `<div class="page narrow"><p class="eyebrow">${S.order.length===1 ? 'Single section' : 'Section '+(S.secIdx+1)+' of 3'}</p><h1>${s.name}</h1><p class="lead">${s.n} questions, ${s.minutes} minutes.</p><p>${s.blurb}</p>${secKey()==='Q' && S.topics && S.topics.length ? `<p><b>Topics in this test:</b> ${esc(S.topics.join(', '))}.</p>` : ''}
   <p>The clock starts when you press the button below.</p><button class="primary big" id="begin">Begin ${s.short}</button></div>`;
 }
 function topbar(extra){
@@ -935,6 +964,10 @@ function bind(){
   on('input[name=mode]','change', e => { ui.mode = e.target.value; const y = window.scrollY; render(); window.scrollTo(0,y); });
   on('#backup','click', downloadBackup);
   on('#start','click', startExam);
+  const keepY = () => { const y = window.scrollY; render(); window.scrollTo(0,y); };
+  on('.qtopic','change', () => { lsSet(TOPICKEY, Array.from(document.querySelectorAll('.qtopic:checked')).map(x => x.value)); keepY(); });
+  on('#tall','click', () => { lsSet(TOPICKEY, quantTopics()); keepY(); });
+  on('#tnone','click', () => { lsSet(TOPICKEY, []); keepY(); });
   on('#qbgo','click', openBanks);
   on('#begin','click', beginSection);
   on('#bm','change', e => { S.marks[curQ().id] = e.target.checked; save(); });

@@ -116,6 +116,30 @@ footer{padding:1.25rem;flex-direction:column;align-items:flex-start}
 }
 @media (max-width:480px){:root{font-size:16px}.page h1,.hub-hero h1{font-size:1.8rem}.grid a{padding:1.25rem 1.5rem}}
 </style>
+<style>
+/* Reviews, Dec 2026 */
+.rv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0 1.5rem}
+.rv-grid.one{grid-template-columns:minmax(0,1fr);max-width:44rem}
+.rv-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rv{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:2rem;display:flex;flex-direction:column}
+.rv-mark{font-family:var(--serif);font-size:2.8rem;font-weight:300;line-height:0.9;height:1.6rem;color:var(--gold-mid);opacity:0.6}
+.rv blockquote{margin:0 0 1.4rem;flex:1}
+.rv blockquote p{font-family:var(--serif);font-size:1.02rem;line-height:1.65;color:var(--ink2);max-width:none;margin:0}
+.rv-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1.1rem;border-top:1px solid var(--border)}
+.rv-name{font-size:0.85rem;font-weight:500;color:var(--ink);line-height:1.4}
+.rv-role{font-size:0.82rem;color:var(--ink3);line-height:1.45;margin-top:0.15rem}
+.rv-src{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-top:0.5rem}
+.rv-li{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--border2);color:var(--ink4);text-decoration:none;transition:color .2s,border-color .2s,background .2s}
+.rv-li svg{width:16px;height:16px;fill:currentColor}
+.rv-li:hover{color:#fff;background:#0A66C2;border-color:#0A66C2}
+.rv-note{font-size:0.9rem;color:var(--ink3);max-width:44rem}
+.rv-all{margin:0 0 2rem}
+.rv-all a{display:inline-flex;align-items:center;min-height:44px;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:500;color:var(--gold);text-decoration:none}
+.rv-all a:hover{color:var(--ink)}
+.rv-all a::after{content:'\2192';margin-left:0.5rem}
+.rv-hub .rv-h{font-size:1.7rem;font-weight:400;margin-bottom:0.4rem}
+@media (max-width:960px){.rv-grid,.rv-grid.three{grid-template-columns:minmax(0,1fr)}.rv{padding:1.75rem}}
+</style>
 </head>
 <body>
 <nav class="top" aria-label="Main">
@@ -143,6 +167,10 @@ footer{padding:1.25rem;flex-direction:column;align-items:flex-start}
 <h2>What organisers can borrow</h2>
 <p>Short mentor slots work when founders prepare one question and one document in advance.</p>
 
+
+<h2>What founders said</h2>
+<div class="rv-grid"><figure class="rv"><div class="rv-mark" aria-hidden="true">&ldquo;</div><blockquote><p>Pratik's mentorship was a crucial asset to VoiceKitt during our time at the Techstars accelerator. His feedback was not only insightful but also highly actionable, allowing VoiceKitt to refine our customer strategy, improve communication, and enhance our storytelling capabilities. Pratik's responsiveness set him apart, always ready to lend support when needed.</p></blockquote><figcaption class="rv-foot"><div><div class="rv-name">Alexander Blum</div><div class="rv-role">Co-founder, VoiceKitt (Techstars), now Trade Republic</div><div class="rv-src">LinkedIn</div></div><a class="rv-li" href="https://www.linkedin.com/in/alexanderblum1/" target="_blank" rel="noopener" aria-label="Alexander Blum on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></figcaption></figure><figure class="rv"><div class="rv-mark" aria-hidden="true">&ldquo;</div><blockquote><p>I am thrilled to recommend Pratik as a standout mentor for our startup. His expertise in growth and business development has been a game-changer for us. Pratik has a knack for building effective outreach pipelines, refining our value proposition communication, and providing invaluable fundraising insights. His support goes beyond scheduled sessions, demonstrating a genuine commitment to our success.</p></blockquote><figcaption class="rv-foot"><div><div class="rv-name">Artur Kolishenko</div><div class="rv-role">Ex-founder and CPO, Techstars startup, now Lingaro</div><div class="rv-src">LinkedIn</div></div><a class="rv-li" href="https://www.linkedin.com/in/artur-kolishenko/" target="_blank" rel="noopener" aria-label="Artur Kolishenko on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></figcaption></figure></div>
+<p class="rv-all"><a href="/testimonials/">Read all 48 reviews</a></p>
 
 </div>
 </article>

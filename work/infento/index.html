@@ -116,6 +116,30 @@ footer{padding:1.25rem;flex-direction:column;align-items:flex-start}
 }
 @media (max-width:480px){:root{font-size:16px}.page h1,.hub-hero h1{font-size:1.8rem}.grid a{padding:1.25rem 1.5rem}}
 </style>
+<style>
+/* Reviews, Dec 2026 */
+.rv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0 1.5rem}
+.rv-grid.one{grid-template-columns:minmax(0,1fr);max-width:44rem}
+.rv-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rv{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:2rem;display:flex;flex-direction:column}
+.rv-mark{font-family:var(--serif);font-size:2.8rem;font-weight:300;line-height:0.9;height:1.6rem;color:var(--gold-mid);opacity:0.6}
+.rv blockquote{margin:0 0 1.4rem;flex:1}
+.rv blockquote p{font-family:var(--serif);font-size:1.02rem;line-height:1.65;color:var(--ink2);max-width:none;margin:0}
+.rv-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1.1rem;border-top:1px solid var(--border)}
+.rv-name{font-size:0.85rem;font-weight:500;color:var(--ink);line-height:1.4}
+.rv-role{font-size:0.82rem;color:var(--ink3);line-height:1.45;margin-top:0.15rem}
+.rv-src{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-top:0.5rem}
+.rv-li{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--border2);color:var(--ink4);text-decoration:none;transition:color .2s,border-color .2s,background .2s}
+.rv-li svg{width:16px;height:16px;fill:currentColor}
+.rv-li:hover{color:#fff;background:#0A66C2;border-color:#0A66C2}
+.rv-note{font-size:0.9rem;color:var(--ink3);max-width:44rem}
+.rv-all{margin:0 0 2rem}
+.rv-all a{display:inline-flex;align-items:center;min-height:44px;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:500;color:var(--gold);text-decoration:none}
+.rv-all a:hover{color:var(--ink)}
+.rv-all a::after{content:'\2192';margin-left:0.5rem}
+.rv-hub .rv-h{font-size:1.7rem;font-weight:400;margin-bottom:0.4rem}
+@media (max-width:960px){.rv-grid,.rv-grid.three{grid-template-columns:minmax(0,1fr)}.rv{padding:1.75rem}}
+</style>
 </head>
 <body>
 <nav class="top" aria-label="Main">
@@ -138,6 +162,7 @@ footer{padding:1.25rem;flex-direction:column;align-items:flex-start}
 <ul><li>Laid out which backend tools we needed for short and long term goals, then installed tracking across the site and every ad platform before scaling spend</li><li>Wrote the marketing strategy, funnel and yearly roadmaps from scratch, with brand awareness first and conversion after</li><li>Tested many paid channels, then narrowed down to Facebook as the main acquisition channel and Google as the main conversion channel</li><li>Built online PR, press releases and award entries, which led to the Red Dot, the German Design Award and Parent&#x27;s Choice Gold</li><li>Built SEO and organic content to sit next to paid, so we were not dependent on ads alone</li><li>Tested the checkout funnel along every axis, including a change from a discount code field to a gift card field that lifted conversion</li><li>Ran a weekly checkout checklist during big campaigns, covering every payment method by country, from iDeal to Giropay</li><li>Planned seasonal campaigns such as Christmas in phases, from asset mapping and photoshoots to translated ads and countdown timers</li></ul>
 <h2>Results</h2>
 <ul><li>Direct to consumer sales grew from zero to 2M euro ARR</li><li>Led the $848K Kickstarter, the most funded STEM project on Kickstarter globally in 2018</li><li>Won the Red Dot, the German Design Award and Parent&#x27;s Choice Gold</li><li>The marketing team and the company grew a lot during my time, on the back of the online channel</li></ul>
+<div class="rv-grid one"><figure class="rv"><div class="rv-mark" aria-hidden="true">&ldquo;</div><blockquote><p>Pratik was a top performer at Infento where significant impact was made with his contribution to the company, especially with Kickstarter. I would confidently hire Pratik, anytime for any project.</p></blockquote><figcaption class="rv-foot"><div><div class="rv-name">Rogier Groen</div><div class="rv-role">CMO, Infento</div><div class="rv-src">Colleague review</div></div></figcaption></figure></div>
 
 <h2>Tracking before spend</h2>
 <p>The most useful week at Infento was the boring one where we set up tracking on every platform. Once we could see which ad brought which order, the decisions about where to spend almost made themselves.</p>
