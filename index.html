@@ -712,6 +712,7 @@
   .dd-top::after{content:'';display:inline-block;width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:.55rem}
   .dd{list-style:none;position:absolute;left:-1rem;top:100%;min-width:260px;background:var(--bg);border:1px solid var(--border);box-shadow:0 18px 40px rgba(26,21,18,.08);padding:.5rem 0;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s;z-index:200}
   .has-dd:hover .dd,.has-dd:focus-within .dd{opacity:1;visibility:visible;transform:none}
+  @media (min-width:961px){.has-dd .dd{left:50%;transform:translate(-50%,6px)}.has-dd:hover .dd,.has-dd:focus-within .dd{transform:translate(-50%,0)}}
   .nav-links .dd a{display:flex!important;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 1.25rem!important;letter-spacing:0!important;text-transform:none!important}
   .dd-t{font-family:var(--serif);font-size:1rem;color:var(--ink)}
   .dd-f{font-size:.78rem;color:var(--ink4)}
@@ -763,8 +764,7 @@
   <a href="#" class="nav-logo">Pratik <span>Renuse</span></a>
   <ul class="nav-links" id="nav-links">
     <li class="has-dd"><a href="#services" class="dd-top" aria-haspopup="true">How I can help</a><ul class="dd"><li><a href="/consulting/"><span class="dd-t">Consulting</span><span class="dd-f">For companies</span></a></li><li><a href="/advising/"><span class="dd-t">Mentoring</span><span class="dd-f">For founders</span></a></li><li><a href="/investing/"><span class="dd-t">Investing</span><span class="dd-f">For startups</span></a></li><li><a href="/speaking/"><span class="dd-t">Speaking</span><span class="dd-f">For events</span></a></li><li><a href="/coaching/"><span class="dd-t">Coaching</span><span class="dd-f">For graduates</span></a></li><li><a href="/teaching/"><span class="dd-t">Teaching</span><span class="dd-f">For universities</span></a></li></ul></li>
-    <li><a href="/ai-systems/">AI systems</a></li>
-    <li><a href="#about">About</a></li>
+    <li><a href="/ai/">AI at work</a></li>
     <li class="nav-mobile-only"><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
