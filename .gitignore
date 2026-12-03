@@ -10,3 +10,7 @@ Pratik Renuse/taskboard-ext/newtab.js
 
 # Private recording library and clips (transcripts of coaching calls): keep on this Mac only, never push
 Pratik Renuse/Coaching Clips/
+
+# Raw photo library for the site (originals from Google Photos/phone): keep on this Mac only.
+# Web-ready copies go into /images/ when they are used on a page.
+Pratik Renuse/Photo Library/
