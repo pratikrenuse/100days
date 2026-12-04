@@ -319,6 +319,11 @@ footer a:hover{color:var(--gold)}
   .feat-by{flex-direction:row}
 }
 
+
+/* menu spacing and dropdown alignment */
+@media (min-width:1241px){.nav-links{gap:2rem}}
+@media (max-width:1240px) and (min-width:961px){.nav-links{gap:1.25rem}}
+@media (min-width:961px){.has-dd .dd{left:50%;transform:translate(-50%,6px)}.has-dd:hover .dd,.has-dd:focus-within .dd{transform:translate(-50%,0)}}
 </style>
 </head>
 <body>
@@ -327,7 +332,7 @@ footer a:hover{color:var(--gold)}
   <a href="/" class="nav-logo">Pratik <span>Renuse</span></a>
   <ul class="nav-links" id="nav-links">
     <li class="has-dd"><a href="/#services" class="dd-top" aria-haspopup="true">How I can help</a><ul class="dd"><li><a href="/consulting/"><span class="dd-t">Consulting</span><span class="dd-f">For companies</span></a></li><li><a href="/advising/" aria-current="page"><span class="dd-t">Mentoring</span><span class="dd-f">For founders</span></a></li><li><a href="/investing/"><span class="dd-t">Investing</span><span class="dd-f">For startups</span></a></li><li><a href="/speaking/"><span class="dd-t">Speaking</span><span class="dd-f">For events</span></a></li><li><a href="/coaching/"><span class="dd-t">Coaching</span><span class="dd-f">For graduates</span></a></li><li><a href="/teaching/"><span class="dd-t">Teaching</span><span class="dd-f">For universities</span></a></li></ul></li>
-    <li><a href="/#about">About</a></li>
+    <li><a href="/ai/">AI at work</a></li>
     <li class="nav-mobile-only"><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
@@ -428,7 +433,7 @@ footer a:hover{color:var(--gold)}
     <div class="collage">
       <figure class="cl-a r"><img src="/images/advising-desk-review.jpg" alt="Pratik reviewing a team&#39;s work at their desks during a build session" width="1600" height="1066" loading="lazy"></figure>
       <figure class="r rd1"><img src="/images/advising-founder-review.jpg" alt="Pratik going through a founder&#39;s plan with the team" width="1600" height="1066" loading="lazy"></figure>
-      <figure class="r rd2"><img src="/images/advising-build-night.jpg" alt="Pratik with builders and laptops at the Hermes Agent build night" width="1600" height="1066" loading="lazy"></figure>
+      <figure class="r rd2"><img src="/images/advising-laptop-review.jpg" alt="Pratik going through a founder&#39;s product on a laptop during a mentoring session" width="1600" height="1066" loading="lazy"></figure>
       <figure class="r rd1"><img src="/images/advising-judging.jpg" alt="Pratik listening to a team pitch alongside fellow mentors" width="1600" height="1066" loading="lazy" style="object-position:30% 40%"></figure>
       <figure class="r rd2"><img src="/images/advising-award.jpg" alt="Pratik handing an award to a winning builder" width="1600" height="1066" loading="lazy"></figure>
     </div>

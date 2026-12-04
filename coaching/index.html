@@ -326,6 +326,15 @@ footer a:hover{color:var(--gold)}
   .btn-dark{padding:1rem 1.25rem;letter-spacing:.12em;font-size:.78rem}
 }
 @media (prefers-reduced-motion:reduce){.draw path,.thread path,.sweep{transition:none;stroke-dashoffset:0}}
+
+/* menu spacing and dropdown alignment */
+@media (min-width:1241px){.nav-links{gap:2rem}}
+@media (max-width:1240px) and (min-width:961px){.nav-links{gap:1.25rem}}
+@media (min-width:961px){.has-dd .dd{left:50%;transform:translate(-50%,6px)}.has-dd:hover .dd,.has-dd:focus-within .dd{transform:translate(-50%,0)}}
+
+/* small-phone overflow fix */
+@media (max-width:480px){.hero-glow{max-width:100%}.fm{max-width:100%}}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -333,7 +342,7 @@ footer a:hover{color:var(--gold)}
   <a href="/" class="nav-logo">Pratik <span>Renuse</span></a>
   <ul class="nav-links" id="nav-links">
     <li class="has-dd"><a href="/#services" class="dd-top" aria-haspopup="true">How I can help</a><ul class="dd"><li><a href="/consulting/"><span class="dd-t">Consulting</span><span class="dd-f">For companies</span></a></li><li><a href="/advising/"><span class="dd-t">Mentoring</span><span class="dd-f">For founders</span></a></li><li><a href="/investing/"><span class="dd-t">Investing</span><span class="dd-f">For startups</span></a></li><li><a href="/speaking/"><span class="dd-t">Speaking</span><span class="dd-f">For events</span></a></li><li><a href="/coaching/" aria-current="page"><span class="dd-t">Coaching</span><span class="dd-f">For graduates</span></a></li><li><a href="/teaching/"><span class="dd-t">Teaching</span><span class="dd-f">For universities</span></a></li></ul></li>
-    <li><a href="/#about">About</a></li>
+    <li><a href="/ai/">AI at work</a></li>
     <li class="nav-mobile-only"><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-right">

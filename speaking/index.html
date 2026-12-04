@@ -342,6 +342,18 @@ footer a:hover{color:var(--gold)}
   .cf-wrap{padding:1.4rem}
   .seats{gap:4px}
 }
+
+/* menu spacing and dropdown alignment */
+@media (min-width:1241px){.nav-links{gap:2rem}}
+@media (max-width:1240px) and (min-width:961px){.nav-links{gap:1.25rem}}
+@media (min-width:961px){.has-dd .dd{left:50%;transform:translate(-50%,6px)}.has-dd:hover .dd,.has-dd:focus-within .dd{transform:translate(-50%,0)}}
+
+/* small-phone overflow fix */
+@media (max-width:480px){.hero-glow{max-width:100%}.fm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:360px){.fm-grid{grid-template-columns:minmax(0,1fr)}}
+html,body{overflow-x:clip}
+
+@media (max-width:480px){.case-stat-lbl,.sc-link,.tk-type{font-size:.7rem}}
 </style>
 </head>
 <body>
@@ -350,7 +362,7 @@ footer a:hover{color:var(--gold)}
   <a href="/" class="nav-logo">Pratik <span>Renuse</span></a>
   <ul class="nav-links" id="nav-links">
     <li class="has-dd"><a href="/#services" class="dd-top" aria-haspopup="true">How I can help</a><ul class="dd"><li><a href="/consulting/"><span class="dd-t">Consulting</span><span class="dd-f">For companies</span></a></li><li><a href="/advising/"><span class="dd-t">Mentoring</span><span class="dd-f">For founders</span></a></li><li><a href="/investing/"><span class="dd-t">Investing</span><span class="dd-f">For startups</span></a></li><li><a href="/speaking/" aria-current="page"><span class="dd-t">Speaking</span><span class="dd-f">For events</span></a></li><li><a href="/coaching/"><span class="dd-t">Coaching</span><span class="dd-f">For graduates</span></a></li><li><a href="/teaching/"><span class="dd-t">Teaching</span><span class="dd-f">For universities</span></a></li></ul></li>
-    <li><a href="/#about">About</a></li>
+    <li><a href="/ai/">AI at work</a></li>
     <li class="nav-mobile-only"><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
@@ -479,7 +491,7 @@ footer a:hover{color:var(--gold)}
     <div class="tedx-grid">
       <div class="video-frame r"><iframe src="https://www.youtube-nocookie.com/embed/kQVNTK8MWZg" title="Pratik Renuse TEDx talk" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
       <figure class="curator r rd1">
-        <img src="/speaking/media/tedx-close.jpg" alt="Close-up of Pratik Renuse mid-talk with a headset microphone" loading="lazy" width="1036" height="773">
+        <img src="/speaking/media/tedx-batangarau-talk.jpg" alt="Pratik Renuse mid-talk at TEDx Batang Arau" loading="lazy" width="560" height="560">
         <blockquote>"Pratik is a great speaker, very knowledgable and the audience loved him. It was easy to work with him throughout the process of organizing the TEDx event. Overall, I would recommend him as a speaker for any event."</blockquote>
         <cite>Peter Szabo · Curator, TEDx</cite>
       </figure>
@@ -544,7 +556,7 @@ footer a:hover{color:var(--gold)}
       <figure class="g1"><img src="/speaking/media/tedx-stage-wide.jpg" alt="Pratik Renuse alone on a dark TEDx stage, standing on the red circle" loading="lazy" width="2000" height="1333" style="object-position:50% 40%"><figcaption>TEDx</figcaption></figure>
       <figure class="g2"><img src="/speaking/media/stage-audience.jpg" alt="Pratik Renuse speaking to a seated audience on wooden benches" loading="lazy" width="1800" height="1200"><figcaption>Evening talk</figcaption></figure>
       <figure class="g3"><img src="/speaking/media/tedx-batangarau-dark.jpg" alt="Pratik Renuse in front of the red TEDx letters at TEDx Batang Arau" loading="lazy" width="895" height="1024" style="object-position:50% 35%"><figcaption>TEDx Batang Arau</figcaption></figure>
-      <figure class="g4"><img src="/speaking/media/coditas-wide.jpg" alt="Pratik Renuse presenting to a full room at Deployed by Coditas" loading="lazy" width="1800" height="1202"><figcaption>Deployed by Coditas, Pune</figcaption></figure>
+      <figure class="g4"><img src="/speaking/media/tedx-sheffield-front.jpg" alt="Pratik Renuse on the red circle at TEDx Sheffield Hallam University" loading="lazy" width="1254" height="616"><figcaption>TEDx Sheffield Hallam</figcaption></figure>
       <figure class="g5"><img src="/speaking/media/hermes-group.jpg" alt="Pratik Renuse with builders and hosts after the GrowthX Hermes Buildathon" loading="lazy" width="1600" height="1066"><figcaption>GrowthX Hermes Buildathon, Pune</figcaption></figure>
     </div>
   </div>
