@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mentoring for Founders · Growth Mentor at Techstars, EBRD, Seedstars · Pratik Renuse</title>
-<meta name="description" content="Growth mentoring for founders. I have mentored 100+ founders through Techstars, EBRD Star Venture, Seedstars and Founder Institute, on positioning, the growth model, go-to-market and the fundraising story.">
+<title>Mentoring for Founders · Mentor at Techstars, Seedstars, EBRD, Founder Institute, Antler · Pratik Renuse</title>
+<meta name="description" content="Growth mentoring for founders. I have mentored 100+ founders across nine programmes on four continents, including Techstars, Seedstars with the UN, EBRD Star Venture, Founder Institute and Antler, on positioning, the growth model, go-to-market and the fundraising story.">
 <link rel="canonical" href="https://www.pratikrenuse.com/advising/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.pratikrenuse.com/advising/">
@@ -324,6 +324,42 @@ footer a:hover{color:var(--gold)}
 @media (min-width:1241px){.nav-links{gap:2rem}}
 @media (max-width:1240px) and (min-width:961px){.nav-links{gap:1.25rem}}
 @media (min-width:961px){.has-dd .dd{left:50%;transform:translate(-50%,6px)}.has-dd:hover .dd,.has-dd:focus-within .dd{transform:translate(-50%,0)}}
+
+/* PROGRAMMES v2 */
+.places{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;margin:2.25rem 0 3rem}
+.places li{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--serif);font-size:1.05rem;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:.55rem 1.1rem}
+.pin{width:10px;height:14px;fill:var(--gold);flex-shrink:0}
+.flag{display:grid;grid-template-columns:1fr 1.15fr;gap:3rem;background:var(--gold-bg);border:1px solid #D9C48A;border-radius:22px;padding:3rem;margin-bottom:1.5rem}
+.flag-tag{display:inline-block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;border:1px solid var(--gold-mid);border-radius:999px;padding:.3rem .8rem;margin-bottom:1.5rem}
+.flag-logo{height:48px;width:auto;margin-bottom:1.25rem}
+.flag h3{font-family:var(--serif);font-weight:300;font-size:2rem;line-height:1.2;color:var(--ink);margin-bottom:1rem}
+.flag-main p{color:var(--ink2)}
+.flag-place{display:flex;align-items:center;gap:.5rem;font-size:.95rem;color:var(--ink3);margin:0}
+.flag-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.fl-row{display:grid;grid-template-columns:3.5rem 1fr;gap:1rem;padding:1rem 1.1rem;border-radius:14px;background:rgba(255,255,255,.45);text-decoration:none;color:inherit;transition:background .2s}
+a.fl-row:hover{background:rgba(255,255,255,.8)}
+.flag-list li{display:block}
+.fl-when{font-family:var(--serif);font-size:1.1rem;color:var(--gold);line-height:1.5}
+.flag-list h4{font-family:var(--serif);font-weight:400;font-size:1.1rem;color:var(--ink);line-height:1.35;margin-bottom:.2rem}
+.flag-list p{font-size:.95rem;color:var(--ink3);margin:0;line-height:1.5}
+.pgrid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.pg{display:flex;flex-direction:column;height:100%;background:var(--surface);border-radius:18px;padding:2rem;text-decoration:none;color:inherit;transition:background .2s,transform .2s}
+a.pg:hover{background:var(--raised);transform:translateY(-2px)}
+.pg-meta{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1.25rem}
+.pg-place{display:inline-flex;align-items:center;gap:.45rem;font-size:.85rem;font-weight:500;color:var(--gold)}
+.pg-when{font-size:.8rem;color:var(--ink4)}
+.pg h3{font-family:var(--serif);font-weight:400;font-size:1.25rem;line-height:1.3;color:var(--ink);margin-bottom:.5rem}
+.pg p{font-size:.95rem;color:var(--ink3);line-height:1.55;margin:0}
+.pg-go{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin-top:auto;padding-top:.75rem;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);font-weight:500}
+.pg-go::after{content:'→';color:var(--gold);transition:transform .2s}
+a:hover .pg-go::after{transform:translateX(4px)}
+.pg-cta{text-align:center;margin:3rem auto 0;font-size:1.05rem;color:var(--ink3)}
+.pg-cta a{color:var(--gold);font-weight:500;text-underline-offset:4px}
+@media(max-width:1240px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:960px){.flag{grid-template-columns:1fr;gap:2rem;padding:2rem}.flag h3{font-size:1.6rem}}
+@media(max-width:640px){.pgrid{grid-template-columns:1fr}.places li{font-size:.95rem}}
+.rv-row-cap{text-align:center;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:3.5rem auto -1.75rem;max-width:none}
+.testi-rev .testi-track{animation-direction:reverse;animation-duration:120s}
 </style>
 </head>
 <body>
@@ -354,7 +390,7 @@ footer a:hover{color:var(--gold)}
     <div class="hero-proof r rd3">
       <div><b><i class="cn" data-count="100" data-suf="+">100+</i></b><span>founders mentored</span></div>
       <div><b><i class="cn" data-count="9.7">9.7</i><small>/10</small></b><span>average founder rating</span></div>
-      <div><b><i class="cn" data-count="25">25</i></b><span>countries via EBRD Star Venture</span></div>
+      <div><b><i class="cn" data-count="9">9</i></b><span>programmes on four continents</span></div>
     </div>
   </div>
   <div class="hero-img r rd1">
@@ -364,7 +400,7 @@ footer a:hover{color:var(--gold)}
 </section>
 
 <section class="prog" aria-label="Programmes I mentor in">
-  <p class="prog-cap">Accelerators and programmes I mentor in</p>
+  <p class="prog-cap">Nine accelerators and programmes, from Berlin to Bali</p>
   <ul>
     <li class="lm lm-m"><img src="/images/logos/techstars.png" alt="Techstars" width="109" height="72" loading="lazy"></li>
     <li class="lm lm-w"><img src="/images/logos/seedstars.png" alt="Seedstars" width="350" height="48" loading="lazy"></li>
@@ -373,6 +409,8 @@ footer a:hover{color:var(--gold)}
     <li class="lm lm-t">Founder Institute</li>
     <li class="lm lm-t">Antler</li>
     <li class="lm lm-t">Newchip</li>
+    <li class="lm lm-t">Freshmango</li>
+    <li class="lm lm-t">Startup India</li>
     <li class="lm lm-m"><img src="/images/logos/dcde.png" alt="Dubai Chamber of Digital Economy, Create Apps Championship" width="169" height="72" loading="lazy"></li>
   </ul>
 </section>
@@ -392,6 +430,47 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
+<div class="mist-divider" aria-hidden="true"></div>
+
+<section class="sec" id="programmes">
+  <div class="wrap">
+    <div class="r">
+      <div class="lbl"><span class="lbl-line"></span><span class="lbl-text">Where I mentor</span></div>
+      <h2 class="sec-h">Nine programmes, <span>from Berlin to Bali.</span></h2>
+      <p class="sec-lead">I have mentored inside some of the biggest accelerators in the world, in person and online, on four continents.</p>
+    </div>
+    <ul class="places r" aria-label="Places I have mentored founders">
+      <li><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Berlin</li><li><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Dubai</li><li><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Bali</li><li><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>India</li><li><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Africa</li><li><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>USA</li><li><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>25 EBRD countries</li>
+    </ul>
+    <div class="flag r">
+      <div class="flag-main">
+        <div class="flag-tag">Flagship</div>
+        <img src="/images/logos/techstars.png" alt="Techstars" width="109" height="72" class="flag-logo" loading="lazy">
+        <h3>Techstars mentor since May 2022.</h3>
+        <p>Techstars is one of the largest startup accelerator networks in the world. I have mentored in four of its programmes, mostly deep tech and mobility founders in Berlin.</p>
+        <p class="flag-place"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Berlin, Germany</p>
+      </div>
+      <ol class="flag-list">
+        <li><div class="fl-row"><span class="fl-when">2022</span><div><h4>Techstars Berlin, T2 programme</h4><p>One-to-one growth mentoring with the cohort.</p></div></div></li>
+        <li><div class="fl-row"><span class="fl-when">2022</span><div><h4>Techstars Berlin, T5 programme</h4><p>Positioning and go-to-market for B2B founders.</p></div></div></li>
+        <li><a class="fl-row" href="/speaking/talks/techstars-berlin-mentor-madness-2023/"><span class="fl-when">2023</span><div><h4>Mentor Madness</h4><p>Back-to-back sessions with mobility and deep tech founders.</p><span class="pg-go">Read the story</span></div></a></li>
+        <li><a class="fl-row" href="/speaking/talks/techstars-audi-founder-innovation-lab-mentoring-2023/"><span class="fl-when">2023</span><div><h4>Founder Innovation Lab with Audi</h4><p>Run with Audi Denkwerkstatt, for deep tech and mobility startups.</p><span class="pg-go">Read the story</span></div></a></li>
+      </ol>
+    </div>
+    <ul class="pgrid">
+            <li class="r"><a class="pg" href="/speaking/talks/seedstars-ctcn-climate-innovation-lab-2021/"><div class="pg-meta"><span class="pg-place"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Online, founders across Africa</span><span class="pg-when">2021</span></div><h3>Seedstars and the United Nations</h3><p>The CTCN Climate Innovation Lab, run by Seedstars for the UN Climate Technology Centre. Seven weeks with climate founders.</p><span class="pg-go">Read the story</span></a></li>
+      <li class="r rd1"><a class="pg" href="/speaking/talks/create-apps-championship-dubai/"><div class="pg-meta"><span class="pg-place"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Dubai, UAE</span><span class="pg-when">3 editions</span></div><h3>Create Apps Championship</h3><p>The app building competition run with Dubai Chambers. I mentor and judge the teams.</p><span class="pg-go">Read the story</span></a></li>
+      <li class="r rd2"><div class="pg"><div class="pg-meta"><span class="pg-place"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Bali, Indonesia</span></div><h3>Founder Institute</h3><p>The world’s largest pre-seed accelerator. I mentor founders in its Bali programme.</p></div></li>
+      <li class="r"><div class="pg"><div class="pg-meta"><span class="pg-place"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>25 countries</span></div><h3>EBRD Star Venture</h3><p>The European Bank for Reconstruction and Development’s programme for high-potential startups.</p></div></li>
+      <li class="r rd1"><div class="pg"><div class="pg-meta"><span class="pg-place"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>USA</span></div><h3>Newchip</h3><p>Online accelerator. One founder I mentored here, Wearwell, halved its ad costs.</p></div></li>
+      <li class="r rd2"><div class="pg"><div class="pg-meta"><span class="pg-place"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Global</span></div><h3>Antler</h3><p>The early-stage investor that builds companies from day zero.</p></div></li>
+      <li class="r"><div class="pg"><div class="pg-meta"><span class="pg-place"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Online</span><span class="pg-when">Feb 2027</span></div><h3>Freshmango</h3><p>Founder network. I am running a Mango Session on AI and growth for its founders.</p></div></li>
+      <li class="r rd1"><div class="pg"><div class="pg-meta"><span class="pg-place"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>India</span></div><h3>Startup India</h3><p>The Government of India’s startup programme.</p></div></li>
+    </ul>
+    <p class="pg-cta r">Run an accelerator or a founder programme? <a href="#contact">Invite me to mentor your cohort</a></p>
+  </div>
+</section>
+
 <section class="sec sec-alt" aria-label="Founders mentored">
   <div class="wrap hundred r" id="hundred">
     <div>
@@ -406,21 +485,7 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<section class="sec" id="programmes">
-  <div class="wrap">
-    <div class="r">
-      <div class="lbl"><span class="lbl-line"></span><span class="lbl-text">Where I mentor</span></div>
-      <h2 class="sec-h">Five programmes, <span>one gold thread.</span></h2>
-    </div>
-    <ol class="tl r">
-      <li><a class="tl-item" href="/speaking/talks/seedstars-ctcn-climate-innovation-lab-2021/"><span class="tl-when">2021</span><span class="tl-dot" aria-hidden="true"></span><div><h3>Seedstars and the UN</h3><p>CTCN Climate Innovation Lab, for climate startups.</p><span class="tl-go">Read the story</span></div></a></li>
-      <li><a class="tl-item" href="/speaking/talks/techstars-berlin-mentor-madness-2023/"><span class="tl-when">Since 2022</span><span class="tl-dot" aria-hidden="true"></span><div><h3>Techstars Berlin</h3><p>Mentor Madness with deep tech founders.</p><span class="tl-go">Read the story</span></div></a></li>
-      <li><a class="tl-item" href="/speaking/talks/techstars-audi-founder-innovation-lab-mentoring-2023/"><span class="tl-when">2023</span><span class="tl-dot" aria-hidden="true"></span><div><h3>Techstars and Audi</h3><p>Founder Innovation Lab, one to one.</p><span class="tl-go">Read the story</span></div></a></li>
-      <li><a class="tl-item" href="/speaking/talks/create-apps-championship-dubai/"><span class="tl-when">3 editions</span><span class="tl-dot" aria-hidden="true"></span><div><h3>Create Apps Championship</h3><p>App builders, for Dubai Chambers.</p><span class="tl-go">Read the story</span></div></a></li>
-      <li><div class="tl-item"><span class="tl-when">25 countries</span><span class="tl-dot" aria-hidden="true"></span><div><h3>EBRD Star Venture</h3><p>Plus Founder Institute, Antler and Newchip.</p></div></div></li>
-    </ol>
-  </div>
-</section>
+
 
 <div class="mist-divider" aria-hidden="true"></div>
 
@@ -470,6 +535,7 @@ footer a:hover{color:var(--gold)}
       <figcaption class="feat-by"><div class="testi-who"><div class="testi-name">Erin Houston</div><div class="testi-role">Co-founder and CEO, Wearwell, Newchip accelerator</div></div><a class="testi-li" href="https://www.linkedin.com/in/erinobrianhouston/" target="_blank" rel="noopener" aria-label="Erin Houston on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></figcaption>
     </figure>
   </div>
+  <p class="rv-row-cap r">Founders and CEOs I mentored</p>
   <div class="testi-scroll r" aria-label="More reviews from founders">
     <div class="testi-track">
 <figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">LinkedIn</span></div><blockquote class="testi-text">Pratik's mentorship was a crucial asset to VoiceKitt during our time at the Techstars accelerator. His feedback was <strong>not only insightful but also highly actionable</strong>, allowing VoiceKitt to refine our customer strategy, improve communication, and enhance our storytelling capabilities.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Alexander Blum</div><div class="testi-role">Co-founder, VoiceKitt (Techstars), now Trade Republic</div></div><a class="testi-li" href="https://www.linkedin.com/in/alexanderblum1/" target="_blank" rel="noopener" aria-label="Alexander Blum on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></figcaption></figure>
@@ -505,6 +571,38 @@ footer a:hover{color:var(--gold)}
 <figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">From a recorded video</span></div><blockquote class="testi-text">Just in the past two weeks <strong>my own productivity has nearly doubled</strong>. 10 out of 10, for sure. Absolutely would recommend you as a mentor.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Erin Houston</div><div class="testi-role">Co-founder and CEO, Wearwell</div></div><a class="testi-li" href="https://www.linkedin.com/in/erinobrianhouston/" target="_blank" rel="noopener" tabindex="-1" aria-label="Erin Houston on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></figcaption></figure>
 <figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">LinkedIn</span></div><blockquote class="testi-text">We have had the pleasure of being mentored by Pratik these last months and we are delighted with all the <strong>materials, tools, and knowledge</strong> he has given us throughout all these sessions.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Nathan Lehoucq</div><div class="testi-role">Co-founder and Head of Growth, TRIBBU</div></div><a class="testi-li" href="https://www.linkedin.com/in/nathan-lehoucq/" target="_blank" rel="noopener" tabindex="-1" aria-label="Nathan Lehoucq on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></figcaption></figure>
 <figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">LinkedIn</span></div><blockquote class="testi-text">He brings years of experience and real-life results to the conversation while also understanding that everything isn't one size fits all. <strong>Every conversation sparks ideas and increases motivation.</strong></blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Kevin Mathis</div><div class="testi-role">Enterprise Sales Director, Integrate</div></div><a class="testi-li" href="https://www.linkedin.com/in/kevinmathis/" target="_blank" rel="noopener" tabindex="-1" aria-label="Kevin Mathis on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></figcaption></figure>
+</div>
+    </div>
+  </div>
+
+  <p class="rv-row-cap r">Clients and mentees, from Amsterdam to Harvard</p>
+  <div class="testi-scroll testi-rev r" aria-label="More reviews from clients and mentees">
+    <div class="testi-track">
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Client feedback</span></div><blockquote class="testi-text">Pratik <strong>saved our season</strong>. I thank him very much for all his help with paid ads during our last season helping to get our holiday houses fully booked after all the annulations because of covid.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Wilbert Elferink</div><div class="testi-role">Founder and CEO, Font Neuve</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">LinkedIn</span></div><blockquote class="testi-text">Pratik added great value. Due to his thoroughness and hard work <strong>we were able to execute the correct measures</strong>. His communication is clear and consistent.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Jet Oesterreicher</div><div class="testi-role">CEO, PCP, Amsterdam</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">LinkedIn</span></div><blockquote class="testi-text">Pratik had <strong>just the right attitude for growing our start-up</strong>. Thinking outside the box, applying growthhacking whenever he can, putting extra hours, that's all about him.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Veronika Kartovenko</div><div class="testi-role">Lynx Netherlands, now Global Head of Loyalty, Just Eat Takeaway.com</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">LinkedIn</span></div><blockquote class="testi-text">Pratik was my mentor. He was a great listener and a master of problem-solving. He helped me to clarify the goals, <strong>laid out a roadmap</strong>, and gave me concrete examples on how I could execute the plan.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Linda Chen</div><div class="testi-role">Student at the time, Harvard University</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Coaching feedback</span></div><blockquote class="testi-text">Pratik is impactful and inspiring. He is incredibly generous with his wisdom and time, while also giving <strong>tangible pieces of clear advice</strong>.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Valerie Zh</div><div class="testi-role">MBA graduate, Harvard University</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Coaching feedback</span></div><blockquote class="testi-text">Pratik focused and helped me <strong>identify the real issues and pain points</strong> in my personal and professional journey and nudged me to access my options for my long term goal.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Omar</div><div class="testi-role">Graduate, HEC Paris</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">ADPList 5/5</span></div><blockquote class="testi-text">I got great answers from Pratik. <strong>Logically right and practically doable.</strong> I am glad I set up a meeting with him.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Denisha</div><div class="testi-role">Product Designer, Navi</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">LinkedIn</span></div><blockquote class="testi-text">He added some really precious insights to my issues and has helped me have <strong>an effective thought model</strong>.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Prashant Mishra</div><div class="testi-role">Lecturer, Jindal Global Business School</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Coaching feedback</span></div><blockquote class="testi-text">I've left our calls with actionable insights and <strong>a clear indication of what my next steps should be</strong>.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Sam</div><div class="testi-role">Graduate, Imperial College London</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Coaching feedback</span></div><blockquote class="testi-text">He didn't only provide answers but <strong>helped me ask myself the right questions</strong> which help me stay on the right course.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Shubham</div><div class="testi-role">Graduate, IE Business School</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Trustpilot 5/5</span></div><blockquote class="testi-text">He not only listened to my situation but also <strong>effectively fragmented the problem</strong>, while giving his opinion about each.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Mainak Chaudhuri</div><div class="testi-role">Career coaching client</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Trustpilot 5/5</span></div><blockquote class="testi-text">Before the coaching I was just going with the flow, but then Pratik sir helped me and <strong>taught me how to think out of the box</strong>.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Arinjay Naganur</div><div class="testi-role">Career coaching client</div></div></figcaption></figure>
+<div class="dup" aria-hidden="true" style="display:contents">
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Client feedback</span></div><blockquote class="testi-text">Pratik <strong>saved our season</strong>. I thank him very much for all his help with paid ads during our last season helping to get our holiday houses fully booked after all the annulations because of covid.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Wilbert Elferink</div><div class="testi-role">Founder and CEO, Font Neuve</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">LinkedIn</span></div><blockquote class="testi-text">Pratik added great value. Due to his thoroughness and hard work <strong>we were able to execute the correct measures</strong>. His communication is clear and consistent.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Jet Oesterreicher</div><div class="testi-role">CEO, PCP, Amsterdam</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">LinkedIn</span></div><blockquote class="testi-text">Pratik had <strong>just the right attitude for growing our start-up</strong>. Thinking outside the box, applying growthhacking whenever he can, putting extra hours, that's all about him.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Veronika Kartovenko</div><div class="testi-role">Lynx Netherlands, now Global Head of Loyalty, Just Eat Takeaway.com</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">LinkedIn</span></div><blockquote class="testi-text">Pratik was my mentor. He was a great listener and a master of problem-solving. He helped me to clarify the goals, <strong>laid out a roadmap</strong>, and gave me concrete examples on how I could execute the plan.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Linda Chen</div><div class="testi-role">Student at the time, Harvard University</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Coaching feedback</span></div><blockquote class="testi-text">Pratik is impactful and inspiring. He is incredibly generous with his wisdom and time, while also giving <strong>tangible pieces of clear advice</strong>.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Valerie Zh</div><div class="testi-role">MBA graduate, Harvard University</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Coaching feedback</span></div><blockquote class="testi-text">Pratik focused and helped me <strong>identify the real issues and pain points</strong> in my personal and professional journey and nudged me to access my options for my long term goal.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Omar</div><div class="testi-role">Graduate, HEC Paris</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">ADPList 5/5</span></div><blockquote class="testi-text">I got great answers from Pratik. <strong>Logically right and practically doable.</strong> I am glad I set up a meeting with him.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Denisha</div><div class="testi-role">Product Designer, Navi</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">LinkedIn</span></div><blockquote class="testi-text">He added some really precious insights to my issues and has helped me have <strong>an effective thought model</strong>.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Prashant Mishra</div><div class="testi-role">Lecturer, Jindal Global Business School</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Coaching feedback</span></div><blockquote class="testi-text">I've left our calls with actionable insights and <strong>a clear indication of what my next steps should be</strong>.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Sam</div><div class="testi-role">Graduate, Imperial College London</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Coaching feedback</span></div><blockquote class="testi-text">He didn't only provide answers but <strong>helped me ask myself the right questions</strong> which help me stay on the right course.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Shubham</div><div class="testi-role">Graduate, IE Business School</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Trustpilot 5/5</span></div><blockquote class="testi-text">He not only listened to my situation but also <strong>effectively fragmented the problem</strong>, while giving his opinion about each.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Mainak Chaudhuri</div><div class="testi-role">Career coaching client</div></div></figcaption></figure>
+<figure class="testi-card"><div class="testi-top"><span class="testi-mark" aria-hidden="true">&ldquo;</span><span class="testi-src">Trustpilot 5/5</span></div><blockquote class="testi-text">Before the coaching I was just going with the flow, but then Pratik sir helped me and <strong>taught me how to think out of the box</strong>.</blockquote><figcaption class="testi-foot"><div class="testi-who"><div class="testi-name">Arinjay Naganur</div><div class="testi-role">Career coaching client</div></div></figcaption></figure>
 </div>
     </div>
   </div>
