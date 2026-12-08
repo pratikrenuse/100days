@@ -694,7 +694,12 @@
   /* ===== Dec 2026 refresh ===== */
   /* hero art: sunrise + enso + ripple */
   .hero-left>*:not(.hx):not(.hero-horizon){position:relative;z-index:1}
-  @media(min-width:961px){.hero-right,.hero-photo{height:calc(100vh - 5rem)}.hero-left .hx{width:min(100%,460px);bottom:calc(100% - 230px - .5rem)}.hero-left{padding-top:230px;padding-bottom:2rem}.hero-left .hero-desc{font-size:1.2rem;max-width:36rem;margin-bottom:0}}
+  @media(min-width:961px){.hero{--art:clamp(130px,24vh,230px)}.hero-right,.hero-photo{height:calc(100vh - 5rem)}.hero-left .hx{width:min(100%,calc(var(--art) * 2));bottom:calc(100% - var(--art) - .5rem)}.hero-left{padding-top:var(--art);padding-bottom:2.5rem}.hero-left .hero-desc{font-size:1.2rem;max-width:36rem;margin-bottom:0}}
+  @media(min-width:961px) and (max-height:820px){h1.name{font-size:clamp(3.5rem,6vw,5.5rem);margin-bottom:1.25rem}.hero-left .hero-desc{font-size:1.1rem}}
+  .hero-tags{list-style:none;margin:1.75rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;max-width:38rem}
+  .hero-tags li{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ink2);border:1px solid var(--border2);border-radius:999px;padding:.5rem .95rem;background:rgba(255,255,255,.35);line-height:1.2}
+  .hero-tags li b{color:var(--gold);font-weight:500}
+  @media(max-width:960px){.hero-tags{margin-top:1.25rem;gap:.4rem}.hero-tags li{font-size:.66rem;padding:.45rem .75rem}}
   .hx{position:absolute;pointer-events:none;z-index:0;line-height:0;width:min(100%,600px);aspect-ratio:2/1;left:-1.5rem;bottom:calc(100% - .5rem)}
   .hx svg{width:100%;height:100%;display:block;overflow:visible}
   .hx-sun{opacity:0;transform-box:fill-box;transform-origin:center;animation:hxRise 3.6s cubic-bezier(.2,.7,.2,1) .2s forwards,hxBreathe 12s ease-in-out 3.8s infinite}
@@ -750,7 +755,7 @@
   .testi-li:hover{color:#fff;background:#0A66C2;border-color:#0A66C2}
 
 /* AI at work section */
-.ai-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center;max-width:1180px;margin:0 auto}
+.ai-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:center;max-width:1180px;margin:0 auto}
 .ai-sec .sec-h{margin-bottom:1.25rem}
 .ai-sub{font-size:1.15rem;color:var(--ink2);line-height:1.55;max-width:34ch;margin:0 0 2rem}
 .ai-ctas{display:flex;align-items:center;gap:1.75rem;flex-wrap:wrap}
@@ -767,8 +772,8 @@
 
 /* AI tools carousel */
 .tc{min-width:0}
-.tc-tabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin-bottom:1.25rem}.tc-tabs::-webkit-scrollbar{display:none}
-.tc-tab{font-family:var(--sans);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ink3);background:transparent;border:1px solid var(--border2);border-radius:999px;padding:0 .85rem;min-height:44px;white-space:nowrap;flex:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tc-tabs{display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;margin-bottom:1.25rem}.tc-tabs::-webkit-scrollbar{display:none}
+.tc-tab{font-family:var(--sans);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--ink3);background:transparent;border:1px solid var(--border2);border-radius:999px;padding:0 .7rem;min-height:44px;white-space:nowrap;flex:1 0 auto;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .tc-tab:hover{color:var(--ink);border-color:var(--ink3)}
 .tc-tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
@@ -787,6 +792,54 @@
 .tc-arrow:hover{background:var(--ink);color:var(--bg)}
 .tc-count{font-size:.8rem;color:var(--ink3);letter-spacing:.1em;min-width:3rem;text-align:center}
 @media (max-width:960px){.tc-card{padding:1.5rem}.tc-shot{height:180px}.tc-num{font-size:2.1rem}.tc-tab{padding:0 .8rem;font-size:.66rem}}
+
+/* tool visuals */
+.tv{height:220px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:1.5rem;padding:1.25rem 1.4rem;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;font-family:var(--sans)}
+.tv-top{display:flex;justify-content:space-between;align-items:baseline}
+.tv-top span,.tv-foot span{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4)}
+.tv-top b{font-family:var(--serif);font-weight:400;font-size:1.6rem;color:var(--ink);line-height:1}
+.tv-foot{display:flex;justify-content:space-between;align-items:center}
+.tv-chart{width:100%;height:120px;display:block}
+.tv-call{display:flex;align-items:center;gap:.9rem}
+.tv-av{width:44px;height:44px;border-radius:50%;background:var(--gold-bg);border:1px solid #D4B870;display:grid;place-items:center;font-family:var(--serif);font-size:1.2rem;color:var(--gold);flex:none}
+.tv-cl{display:flex;flex-direction:column;gap:.15rem;flex:1;min-width:0}
+.tv-cl b{font-weight:500;font-size:.95rem;color:var(--ink)}
+.tv-cl span{font-size:.82rem;color:var(--ink3)}
+.tv-live{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.4rem}
+.tv-live::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);animation:tvPulse 1.6s ease-in-out infinite}
+.tv-wave{display:flex;align-items:center;gap:5px;height:60px}
+.tv-wave i{flex:1;border-radius:3px;background:var(--gold-mid);height:calc(var(--h)*100%);opacity:.75;transform-origin:center;animation:tvWave 1.4s ease-in-out var(--d) infinite alternate}
+.tv-langs{display:flex;gap:.3rem}
+.tv-langs em{font-style:normal;font-size:.66rem;letter-spacing:.1em;color:var(--ink2);border:1px solid var(--border2);border-radius:999px;padding:.15rem .5rem}
+@keyframes tvWave{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@keyframes tvPulse{50%{opacity:.3}}
+.tv-ads{position:relative;height:100%}
+.tv-ad{position:absolute;left:0;right:0;border-radius:10px;background:#fff;border:1px solid var(--border);padding:1rem 1.1rem;box-sizing:border-box}
+.tv-ad i{display:block;height:8px;border-radius:4px;background:var(--raised);margin-top:.5rem}
+.tv-ad i:first-child{width:45%;margin-top:0}
+.tv-ad-b{top:0;transform:scale(.88);opacity:.5;height:70px}
+.tv-ad-m{top:14px;transform:scale(.94);opacity:.75;height:70px}
+.tv-ad-f{top:34px;bottom:0;box-shadow:0 8px 24px rgba(26,21,18,.08)}
+.tv-ad-f b{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;color:var(--ink);margin-bottom:.2rem}
+.tv-ad-f span{font-size:.85rem;color:var(--ink3)}
+.tv-ad-f i{width:70%!important;margin-top:.8rem!important}
+.tv-flag{position:absolute;top:1rem;right:1.1rem;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:var(--gold-bg);border:1px solid #D4B870;border-radius:999px;padding:.2rem .6rem}
+.tv-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.tv-cal u{text-decoration:none;font-size:.6rem;color:var(--ink4);text-align:center;letter-spacing:.08em}
+.tv-cal i{height:14px;border-radius:4px;background:var(--surface)}
+.tv-cal i.q{background:var(--gold-mid)}
+.tv:has(.tv-ring){flex-direction:row;align-items:center;gap:1.75rem}
+.tv-ring{position:relative;width:150px;height:150px;flex:none}
+.tv-ring svg{width:100%;height:100%}
+.tv-ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tv-ring b,.tv-nlside b{font-family:var(--serif);font-weight:400;color:var(--ink);line-height:1}
+.tv-ring b{font-size:1.7rem}
+.tv-ring span,.tv-nlside span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4);margin-top:.3rem}
+.tv-nlside{display:flex;flex-direction:column;gap:.9rem}
+.tv-nlside div{display:flex;flex-direction:column}
+.tv-nlside b{font-size:1.35rem}
+@media (prefers-reduced-motion:reduce){.tv-wave i,.tv-live::before{animation:none}}
+@media (max-width:960px){.tv{height:auto;min-height:190px;gap:1rem;padding:1rem 1.1rem}.tv-ring{width:110px;height:110px}.tv-ring b{font-size:1.35rem}.tv:has(.tv-ring){gap:1.1rem}.tv-nlside{gap:.5rem}.tv-nlside b{font-size:1.1rem}.tv-nlside span{font-size:.6rem}.tv-foot{gap:.75rem}.tv-foot span{font-size:.6rem}.tv-top b{font-size:1.3rem}.tv-cal i{height:11px}.tv-ads{height:150px}.tv-wave{height:46px}}
 /* menu spacing and dropdown alignment */
 @media (min-width:1241px){.nav-links{gap:2rem}}
 @media (max-width:1240px) and (min-width:961px){.nav-links{gap:1.25rem}}
@@ -832,9 +885,16 @@
 </svg></div>
     <h1 class="name r rd1">Pratik<span>Renuse</span></h1>
     <p class="hero-desc r rd2">
-      <strong>I help founders scale from zero to multi-million ARR.</strong>
-      I have built three startups from zero myself, across Europe, the USA and Asia.
+      <strong>I help founders build the go-to-market that takes them from zero to multi-million ARR.</strong>
+      I've built three startups from zero across Europe, each as a founding team member.
     </p>
+    <ul class="hero-tags r rd2" aria-label="Highlights">
+      <li><b>3x</b> TEDx speaker</li>
+      <li>Techstars mentor</li>
+      <li>MarketerHire top 1%</li>
+      <li>Visiting professor</li>
+      <li>Angel investor</li>
+    </ul>
     <div class="hero-horizon" aria-hidden="true"><svg viewBox="0 0 700 90" xmlns="http://www.w3.org/2000/svg"><defs><filter id="hSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs><g filter="url(#hSoft)" fill="#FCFAF5"><ellipse cx="120" cy="74" rx="150" ry="20"/><ellipse cx="430" cy="80" rx="200" ry="22"/><ellipse cx="640" cy="76" rx="120" ry="18"/></g><line x1="0" y1="80" x2="700" y2="80" stroke="#9A7B22" stroke-width="1" opacity="0.4"/></svg></div>
   </div>
   <div class="hero-right">
@@ -924,38 +984,47 @@
     </div>
     <div class="tc" aria-roledescription="carousel" aria-label="AI tools I built">
       <div class="tc-tabs" role="tablist" aria-label="Choose a tool">
-        <button type="button" role="tab" class="tc-tab" aria-selected="true" aria-controls="tc-0" data-i="0">SEO engine</button>
-        <button type="button" role="tab" class="tc-tab" aria-selected="false" aria-controls="tc-1" data-i="1">Rival ads</button>
-        <button type="button" role="tab" class="tc-tab" aria-selected="false" aria-controls="tc-2" data-i="2">LinkedIn posts</button>
-        <button type="button" role="tab" class="tc-tab" aria-selected="false" aria-controls="tc-3" data-i="3">Newsletter</button>
+        <button type="button" role="tab" class="tc-tab" aria-selected="true" aria-controls="tc-0" data-i="0">Voice agent</button>
+        <button type="button" role="tab" class="tc-tab" aria-selected="false" aria-controls="tc-1" data-i="1">SEO pages</button>
+        <button type="button" role="tab" class="tc-tab" aria-selected="false" aria-controls="tc-2" data-i="2">Rival ads</button>
+        <button type="button" role="tab" class="tc-tab" aria-selected="false" aria-controls="tc-3" data-i="3">LinkedIn</button>
+        <button type="button" role="tab" class="tc-tab" aria-selected="false" aria-controls="tc-4" data-i="4">Newsletter</button>
       </div>
       <div class="tc-track" id="tc-track">
-        <article class="tc-card" id="tc-0" role="tabpanel" aria-label="Programmatic SEO engine">
-          <div class="tc-shot"><img src="/ai/images/c-search.webp" alt="Search Console showing 53,500 impressions in 3 months" loading="lazy"></div>
+        <article class="tc-card" id="tc-0" role="tabpanel" aria-label="Estate agent voice agent">
+          <div class="tv" aria-hidden="true"><div class="tv-call"><div class="tv-av">F</div><div class="tv-cl"><b>Felix, AI voice</b><span>Calling an estate agent in Spain</span></div><div class="tv-live">Live</div></div><div class="tv-wave"><i style="--h:0.35;--d:0.0s"></i><i style="--h:0.7;--d:0.07s"></i><i style="--h:0.5;--d:0.14s"></i><i style="--h:0.95;--d:0.21000000000000002s"></i><i style="--h:0.6;--d:0.28s"></i><i style="--h:0.8;--d:0.35000000000000003s"></i><i style="--h:0.4;--d:0.42000000000000004s"></i><i style="--h:0.9;--d:0.49000000000000005s"></i><i style="--h:0.55;--d:0.56s"></i><i style="--h:0.75;--d:0.6300000000000001s"></i><i style="--h:0.3;--d:0.7000000000000001s"></i><i style="--h:0.65;--d:0.77s"></i><i style="--h:0.85;--d:0.8400000000000001s"></i><i style="--h:0.45;--d:0.9100000000000001s"></i><i style="--h:0.7;--d:0.9800000000000001s"></i><i style="--h:0.5;--d:1.05s"></i><i style="--h:0.9;--d:1.12s"></i><i style="--h:0.35;--d:1.1900000000000002s"></i><i style="--h:0.6;--d:1.2600000000000002s"></i><i style="--h:0.8;--d:1.33s"></i></div><div class="tv-foot"><span>500+ agents to call</span><span class="tv-langs"><em>NO</em><em>SV</em><em>EN</em></span></div></div>
+          <div class="tc-meta">Partnerships · New</div>
+          <h3 class="tc-name">Estate agent voice agent</h3>
+          <div class="tc-num">500+ agents</div>
+          <p class="tc-desc">An AI voice agent that speaks in Felix's cloned voice and calls estate agents across Spain to partner with Bueno. Built with ElevenLabs and Twilio.</p>
+          <a class="tc-link" href="/ai/#proof">See the proof</a>
+        </article>
+        <article class="tc-card" id="tc-1" role="tabpanel" aria-label="Programmatic SEO engine">
+          <div class="tv" aria-hidden="true"><div class="tv-top"><span>Google impressions</span><b>53.5K</b></div><svg class="tv-chart" viewBox="0 0 400 130" preserveAspectRatio="none"><defs><linearGradient id="tvG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8903A" stop-opacity=".35"/><stop offset="1" stop-color="#B8903A" stop-opacity="0"/></linearGradient></defs><g stroke="#D0C8C0" stroke-width="1"><line x1="0" y1="32" x2="400" y2="32"/><line x1="0" y1="72" x2="400" y2="72"/><line x1="0" y1="112" x2="400" y2="112"/></g><path d="M0 118 C40 116 60 112 90 108 S150 100 180 92 S240 70 270 58 S330 30 360 22 L400 12 L400 130 L0 130Z" fill="url(#tvG)"/><path d="M0 118 C40 116 60 112 90 108 S150 100 180 92 S240 70 270 58 S330 30 360 22 L400 12" fill="none" stroke="#8C6A18" stroke-width="2.2"/><circle cx="400" cy="12" r="4" fill="#8C6A18"/></svg><div class="tv-foot"><span>Month 1</span><span>Month 3</span></div></div>
           <div class="tc-meta">Traffic · Work of 3 full-time people</div>
           <h3 class="tc-name">Programmatic SEO engine</h3>
           <div class="tc-num">18,600 pages</div>
           <p class="tc-desc">Written and checked by AI. They put a brand new site in front of 53,500 Google searches in its first 3 months.</p>
           <a class="tc-link" href="/ai/#proof">See the proof</a>
         </article>
-        <article class="tc-card" id="tc-1" role="tabpanel" aria-label="Competitor ads report">
-          <div class="tc-shot"><img src="/ai/images/c-comp.webp" alt="Competitor ad review report, 1 December 2026" loading="lazy"></div>
+        <article class="tc-card" id="tc-2" role="tabpanel" aria-label="Competitor ads report">
+          <div class="tv" aria-hidden="true"><div class="tv-ads"><div class="tv-ad tv-ad-b"><i></i><i></i></div><div class="tv-ad tv-ad-m"><i></i><i></i></div><div class="tv-ad tv-ad-f"><div class="tv-flag">New campaign</div><b>Revolut</b><span>Close to 3M reach in under 3 weeks</span><i></i></div></div></div>
           <div class="tc-meta">Market intelligence · Saves 7 hours a week</div>
           <h3 class="tc-name">Competitor ads report</h3>
           <div class="tc-num">Every morning</div>
           <p class="tc-desc">Every rival ad read and explained before breakfast. It flagged Revolut's new campaign at close to 3 million reach within three weeks.</p>
           <a class="tc-link" href="/ai/#proof">See the proof</a>
         </article>
-        <article class="tc-card" id="tc-2" role="tabpanel" aria-label="Team LinkedIn program">
-          <div class="tc-shot"><img src="/ai/images/c-linkedin.webp" alt="Review reminder email with 69 posts waiting for review" loading="lazy"></div>
+        <article class="tc-card" id="tc-3" role="tabpanel" aria-label="Team LinkedIn program">
+          <div class="tv" aria-hidden="true"><div class="tv-top"><span>Team posts queued</span><b>105 days</b></div><div class="tv-cal"><u>M</u><u>T</u><u>W</u><u>T</u><u>F</u><u>S</u><u>S</u><i class=""></i><i class="q"></i><i class=""></i><i class="q"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="q"></i><i class=""></i><i class="q"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="q"></i><i class=""></i><i class="q"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="q"></i><i class=""></i><i class="q"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="q"></i><i class=""></i><i class="q"></i><i class=""></i><i class=""></i><i class=""></i></div><div class="tv-foot"><span>Every Tuesday and Thursday</span><span>Nobody writes</span></div></div>
           <div class="tc-meta">Content · Saves €11,500 a year</div>
           <h3 class="tc-name">Team LinkedIn program</h3>
           <div class="tc-num">105 days ahead</div>
           <p class="tc-desc">A whole team posts twice a week and nobody writes. AI drafts in the brand voice, one person approves, the team gets it translated.</p>
           <a class="tc-link" href="/ai/#proof">See the proof</a>
         </article>
-        <article class="tc-card" id="tc-3" role="tabpanel" aria-label="Newsletter builder">
-          <div class="tc-shot"><img src="/ai/images/c-bhd.webp" alt="beehiiv stats for the last 4 weeks" loading="lazy"></div>
+        <article class="tc-card" id="tc-4" role="tabpanel" aria-label="Newsletter builder">
+          <div class="tv" aria-hidden="true"><div class="tv-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#E5DDD7" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="#8C6A18" stroke-width="10" stroke-linecap="round" stroke-dasharray="175 314" transform="rotate(-90 60 60)"/></svg><div><b>55.7%</b><span>open rate</span></div></div><div class="tv-nlside"><div><b>7,612</b><span>readers</span></div><div><b>3</b><span>editions per issue</span></div><div><b>0</b><span>hours of layout</span></div></div></div>
           <div class="tc-meta">Content · Saves a working day a week</div>
           <h3 class="tc-name">Newsletter builder</h3>
           <div class="tc-num">55.7% opens</div>
@@ -965,7 +1034,7 @@
       </div>
       <div class="tc-nav">
         <button type="button" class="tc-arrow" id="tc-prev" aria-label="Previous tool">←</button>
-        <span class="tc-count" id="tc-count" aria-live="polite">1 / 4</span>
+        <span class="tc-count" id="tc-count" aria-live="polite">1 / 5</span>
         <button type="button" class="tc-arrow" id="tc-next" aria-label="Next tool">→</button>
       </div>
     </div>
@@ -975,7 +1044,7 @@
 (function(){
   var t=document.getElementById('tc-track'); if(!t) return;
   var cards=[].slice.call(t.querySelectorAll('.tc-card')), tabs=[].slice.call(document.querySelectorAll('.tc-tab')), cnt=document.getElementById('tc-count'), cur=0;
-  function mark(i){cur=i;tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});cnt.textContent=(i+1)+' / '+cards.length;}
+  var tb=document.querySelector('.tc-tabs');function mark(i){cur=i;tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});if(tb.scrollWidth>tb.clientWidth)tb.scrollTo({left:tabs[i].offsetLeft-tb.offsetLeft-8,behavior:'smooth'});cnt.textContent=(i+1)+' / '+cards.length;}
   function go(i){i=(i+cards.length)%cards.length;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});mark(i);}
   tabs.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
   document.getElementById('tc-prev').addEventListener('click',function(){go(cur-1)});
