@@ -86,7 +86,7 @@
     }
 
     /* ── HERO ───────────────────────────────────────────── */
-    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 44%; align-items: end; padding-top: 5rem; padding-left: 4rem; padding-right: 0; overflow: hidden; }
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 44%; align-items: center; padding-top: 5rem; padding-left: 4rem; padding-right: 0; overflow: hidden; }
     .hero-left { padding-bottom: 6rem; padding-right: 3.5rem; position: relative; }
 
     .eyebrow { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 2rem; }
@@ -694,6 +694,7 @@
   /* ===== Dec 2026 refresh ===== */
   /* hero art: sunrise + enso + ripple */
   .hero-left>*:not(.hx):not(.hero-horizon){position:relative;z-index:1}
+  @media(min-width:961px){.hero-right,.hero-photo{height:calc(100vh - 5rem)}.hero-left .hx{width:min(100%,460px);bottom:calc(100% - 230px - .5rem)}.hero-left{padding-top:230px;padding-bottom:2rem}.hero-left .hero-desc{font-size:1.2rem;max-width:36rem;margin-bottom:0}}
   .hx{position:absolute;pointer-events:none;z-index:0;line-height:0;width:min(100%,600px);aspect-ratio:2/1;left:-1.5rem;bottom:calc(100% - .5rem)}
   .hx svg{width:100%;height:100%;display:block;overflow:visible}
   .hx-sun{opacity:0;transform-box:fill-box;transform-origin:center;animation:hxRise 3.6s cubic-bezier(.2,.7,.2,1) .2s forwards,hxBreathe 12s ease-in-out 3.8s infinite}
@@ -763,6 +764,29 @@
 .ai-list span{font-size:1.05rem;color:var(--ink2);line-height:1.45}
 @media (max-width:960px){.ai-wrap{grid-template-columns:1fr;gap:2.5rem}.ai-ctas .btn-dark{width:100%;justify-content:center}.ai-ctas{gap:1rem}.ai-list li{padding:1.4rem 1.5rem;gap:1rem}.ai-list b{font-size:1.9rem;min-width:6.5rem}.ai-list span{font-size:1rem}}
 
+
+/* AI tools carousel */
+.tc{min-width:0}
+.tc-tabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin-bottom:1.25rem}.tc-tabs::-webkit-scrollbar{display:none}
+.tc-tab{font-family:var(--sans);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ink3);background:transparent;border:1px solid var(--border2);border-radius:999px;padding:0 .85rem;min-height:44px;white-space:nowrap;flex:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tc-tab:hover{color:var(--ink);border-color:var(--ink3)}
+.tc-tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
+.tc-track::-webkit-scrollbar{display:none}
+.tc-card{flex:0 0 100%;scroll-snap-align:start;background:var(--surface);border-radius:16px;padding:2rem;box-sizing:border-box}
+.tc-shot{height:220px;border-radius:10px;overflow:hidden;background:var(--raised);margin-bottom:1.5rem}
+.tc-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.tc-meta{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:.6rem}
+.tc-name{font-family:var(--serif);font-weight:400;font-size:1.35rem;color:var(--ink);margin:0 0 .4rem;line-height:1.25}
+.tc-num{font-family:var(--serif);font-weight:300;font-size:2.6rem;line-height:1.1;color:var(--gold);margin-bottom:.75rem}
+.tc-desc{font-size:1rem;color:var(--ink2);line-height:1.6;margin:0 0 1rem;max-width:44ch}
+.tc-link{display:inline-block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--border2);padding:.6rem 0}
+.tc-link:hover{color:var(--gold);border-color:var(--gold)}
+.tc-nav{display:flex;align-items:center;justify-content:flex-end;gap:1rem;margin-top:1rem}
+.tc-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--border2);background:transparent;color:var(--ink);font-size:1rem;cursor:pointer;transition:background .2s,color .2s}
+.tc-arrow:hover{background:var(--ink);color:var(--bg)}
+.tc-count{font-size:.8rem;color:var(--ink3);letter-spacing:.1em;min-width:3rem;text-align:center}
+@media (max-width:960px){.tc-card{padding:1.5rem}.tc-shot{height:180px}.tc-num{font-size:2.1rem}.tc-tab{padding:0 .8rem;font-size:.66rem}}
 /* menu spacing and dropdown alignment */
 @media (min-width:1241px){.nav-links{gap:2rem}}
 @media (max-width:1240px) and (min-width:961px){.nav-links{gap:1.25rem}}
@@ -809,7 +833,7 @@
     <h1 class="name r rd1">Pratik<span>Renuse</span></h1>
     <p class="hero-desc r rd2">
       <strong>I help founders scale from zero to multi-million ARR.</strong>
-      Three startups built from zero, across Europe, the USA and Asia.
+      I have built three startups from zero myself, across Europe, the USA and Asia.
     </p>
     <div class="hero-horizon" aria-hidden="true"><svg viewBox="0 0 700 90" xmlns="http://www.w3.org/2000/svg"><defs><filter id="hSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs><g filter="url(#hSoft)" fill="#FCFAF5"><ellipse cx="120" cy="74" rx="150" ry="20"/><ellipse cx="430" cy="80" rx="200" ry="22"/><ellipse cx="640" cy="76" rx="120" ry="18"/></g><line x1="0" y1="80" x2="700" y2="80" stroke="#9A7B22" stroke-width="1" opacity="0.4"/></svg></div>
   </div>
@@ -828,8 +852,8 @@
   <div class="r">
     <div class="lbl"><div class="lbl-line"></div><div class="lbl-text">Selected work</div></div>
     <div class="cases-intro">
-      <h2 class="sec-h">Companies built from <span>zero to multi-million</span></h2>
-      <p class="cases-intro-sub">Three engagements where I led growth from day zero.</p>
+      <h2 class="sec-h">Companies I built from <span>zero to multi-million</span></h2>
+      <p class="cases-intro-sub">I joined each one on day one and built the growth myself.</p>
     </div>
   </div>
 
@@ -841,7 +865,7 @@
         <div class="case-loc">Spain</div>
       </div>
       <div class="case-headline">Banking built for Europe's foreign property owners.</div>
-      <div class="case-body">Built customer acquisition end to end, from positioning and paid channels to partnerships and lifecycle, single-handedly from zero to €300K+ ARR.</div>
+      <div class="case-body">I built customer acquisition end to end on my own, from positioning and paid channels to partnerships and lifecycle. I took it from zero to €300K+ ARR.</div>
       <div class="case-stats">
         <div class="case-stat">
           <div class="case-stat-val">0 → 28</div>
@@ -856,7 +880,7 @@
         <div class="case-loc">Netherlands</div>
       </div>
       <div class="case-headline">From zero to an eight-figure consumer brand.</div>
-      <div class="case-body">Built the full online funnel, led the Kickstarter campaign, and ran demand generation across the US and Europe.</div>
+      <div class="case-body">I built the full online funnel, led the Kickstarter campaign and ran demand generation across the US and Europe.</div>
       <div class="case-stats">
         <div class="case-stat">
           <div class="case-stat-val">0 → €2M</div>
@@ -871,7 +895,7 @@
         <div class="case-loc">Switzerland</div>
       </div>
       <div class="case-headline">The #1 Swiss ski and snowboard brand.</div>
-      <div class="case-body">Launched the brand, built the D2C playbook, and earned adoption from Olympians.</div>
+      <div class="case-body">I launched the brand, built the D2C playbook and got it onto Olympians.</div>
       <div class="case-stats">
         <div class="case-stat">
           <div class="case-stat-val">€275K+</div>
@@ -892,21 +916,73 @@
   <div class="ai-wrap r">
     <div class="ai-left">
       <div class="lbl"><div class="lbl-line"></div><div class="lbl-text">AI at work</div></div>
-      <h2 class="sec-h">I build AI tools that <span>save your team hours</span></h2>
-      <p class="ai-sub">33 tools built and running. Together they do the work of 5 full-time people.</p>
+      <h2 class="sec-h">I built 33 AI tools that do the work of <span>five full-time people</span></h2>
+      <p class="ai-sub">They write the content, find the leads and watch the competitors, every week, without anyone touching them. Together they save €300K of work a year.</p>
       <div class="ai-ctas">
-        <a href="/ai/#contact" class="btn-dark">Book an AI growth audit</a>
+        <a href="/ai/#tools" class="btn-dark">See all 33 tools</a>
       </div>
-      <p class="ai-note">A one-hour call. You leave with the 3 to 5 tasks AI should take over first.</p>
-      <a href="/ai/" class="ai-link">See the tools I have built</a>
     </div>
-    <ul class="ai-list">
-      <li><b>0 hours</b><span>of writing for a team's weekly LinkedIn posts</span></li>
-      <li><b>18,600</b><span>web pages written and checked, the work of 3 people</span></li>
-      <li><b>7 hours</b><span>saved each week on tracking competitor ads</span></li>
-    </ul>
+    <div class="tc" aria-roledescription="carousel" aria-label="AI tools I built">
+      <div class="tc-tabs" role="tablist" aria-label="Choose a tool">
+        <button type="button" role="tab" class="tc-tab" aria-selected="true" aria-controls="tc-0" data-i="0">SEO engine</button>
+        <button type="button" role="tab" class="tc-tab" aria-selected="false" aria-controls="tc-1" data-i="1">Rival ads</button>
+        <button type="button" role="tab" class="tc-tab" aria-selected="false" aria-controls="tc-2" data-i="2">LinkedIn posts</button>
+        <button type="button" role="tab" class="tc-tab" aria-selected="false" aria-controls="tc-3" data-i="3">Newsletter</button>
+      </div>
+      <div class="tc-track" id="tc-track">
+        <article class="tc-card" id="tc-0" role="tabpanel" aria-label="Programmatic SEO engine">
+          <div class="tc-shot"><img src="/ai/images/c-search.webp" alt="Search Console showing 53,500 impressions in 3 months" loading="lazy"></div>
+          <div class="tc-meta">Traffic · Work of 3 full-time people</div>
+          <h3 class="tc-name">Programmatic SEO engine</h3>
+          <div class="tc-num">18,600 pages</div>
+          <p class="tc-desc">Written and checked by AI. They put a brand new site in front of 53,500 Google searches in its first 3 months.</p>
+          <a class="tc-link" href="/ai/#proof">See the proof</a>
+        </article>
+        <article class="tc-card" id="tc-1" role="tabpanel" aria-label="Competitor ads report">
+          <div class="tc-shot"><img src="/ai/images/c-comp.webp" alt="Competitor ad review report, 1 December 2026" loading="lazy"></div>
+          <div class="tc-meta">Market intelligence · Saves 7 hours a week</div>
+          <h3 class="tc-name">Competitor ads report</h3>
+          <div class="tc-num">Every morning</div>
+          <p class="tc-desc">Every rival ad read and explained before breakfast. It flagged Revolut's new campaign at close to 3 million reach within three weeks.</p>
+          <a class="tc-link" href="/ai/#proof">See the proof</a>
+        </article>
+        <article class="tc-card" id="tc-2" role="tabpanel" aria-label="Team LinkedIn program">
+          <div class="tc-shot"><img src="/ai/images/c-linkedin.webp" alt="Review reminder email with 69 posts waiting for review" loading="lazy"></div>
+          <div class="tc-meta">Content · Saves €11,500 a year</div>
+          <h3 class="tc-name">Team LinkedIn program</h3>
+          <div class="tc-num">105 days ahead</div>
+          <p class="tc-desc">A whole team posts twice a week and nobody writes. AI drafts in the brand voice, one person approves, the team gets it translated.</p>
+          <a class="tc-link" href="/ai/#proof">See the proof</a>
+        </article>
+        <article class="tc-card" id="tc-3" role="tabpanel" aria-label="Newsletter builder">
+          <div class="tc-shot"><img src="/ai/images/c-bhd.webp" alt="beehiiv stats for the last 4 weeks" loading="lazy"></div>
+          <div class="tc-meta">Content · Saves a working day a week</div>
+          <h3 class="tc-name">Newsletter builder</h3>
+          <div class="tc-num">55.7% opens</div>
+          <p class="tc-desc">Three editions of every issue built by AI, ready for one person to review. 7,612 readers, no layout work.</p>
+          <a class="tc-link" href="/ai/#proof">See the proof</a>
+        </article>
+      </div>
+      <div class="tc-nav">
+        <button type="button" class="tc-arrow" id="tc-prev" aria-label="Previous tool">←</button>
+        <span class="tc-count" id="tc-count" aria-live="polite">1 / 4</span>
+        <button type="button" class="tc-arrow" id="tc-next" aria-label="Next tool">→</button>
+      </div>
+    </div>
   </div>
 </section>
+<script>
+(function(){
+  var t=document.getElementById('tc-track'); if(!t) return;
+  var cards=[].slice.call(t.querySelectorAll('.tc-card')), tabs=[].slice.call(document.querySelectorAll('.tc-tab')), cnt=document.getElementById('tc-count'), cur=0;
+  function mark(i){cur=i;tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});cnt.textContent=(i+1)+' / '+cards.length;}
+  function go(i){i=(i+cards.length)%cards.length;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});mark(i);}
+  tabs.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
+  document.getElementById('tc-prev').addEventListener('click',function(){go(cur-1)});
+  document.getElementById('tc-next').addEventListener('click',function(){go(cur+1)});
+  var tm; t.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){var i=Math.round(t.scrollLeft/t.clientWidth);if(i!==cur&&cards[i])mark(i)},80)},{passive:true});
+})();
+</script>
 
 <div class="mist-divider"></div>
 
@@ -1159,7 +1235,7 @@
         <div class="jr-panel">
           <div class="jr-eyebrow">Journey complete</div>
           <div class="jr-title">That is the whole story, so far</div>
-          <p>From Airbus to Bueno: three startups built from zero, €2M+ in DTC revenue, 24x acquisition efficiency, a brand worn by Olympians, and 100+ founders mentored.</p>
+          <p>From Airbus to Bueno, I built three startups from zero, drove €2M+ in DTC revenue, hit 24x acquisition efficiency, put a brand on Olympians and mentored 100+ founders.</p>
           <div class="jr-btns">
             <a href="#contact" class="btn-dark" id="jrCta">Start a conversation</a>
             <button class="jr-again" id="jrAgain">Walk it again</button>
