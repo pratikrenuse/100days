@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Today's story</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K5BP5TE71L"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K5BP5TE71L');</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","wtfjq58y0n");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#F6F2F1; --surface:#EEE8E4; --raised:#E5DDD7; --border:#D0C8C0; --border2:#BCB3AA;
+  --ink:#1A1512; --ink2:#38302A; --ink3:#504840; --ink4:#786E66;
+  --gold:#8C6A18; --gold-mid:#B8903A; --gold-bg:#F0E4C4; --dark:#0F0E0C;
+  --serif:'IBM Plex Serif', Georgia, serif; --sans:'IBM Plex Sans', system-ui, sans-serif;
+  font-size:18px;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink2); font-family:var(--sans); font-weight:400; line-height:1.65; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+p { max-width:65ch; margin:0 0 1.15rem; }
+nav { display:flex; align-items:center; justify-content:space-between; padding:1.1rem 4rem; border-bottom:1px solid var(--border); background:rgba(246,242,241,0.95); backdrop-filter:blur(20px); position:sticky; top:0; z-index:100; }
+.nav-logo { font-family:var(--serif); font-size:0.9rem; font-weight:400; color:var(--ink); text-decoration:none; }
+.nav-logo span { color:var(--gold); }
+.nav-left { display:flex; align-items:center; gap:1.25rem; }
+.nav-div { color:var(--border); }
+.nav-title { font-size:0.78rem; color:var(--ink3); }
+main { max-width:760px; margin:0 auto; padding:3.5rem 2rem 4rem; }
+.label { display:flex; align-items:center; gap:0.75rem; font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin:0 0 1rem; }
+.label::before { content:''; width:28px; height:1px; background:var(--gold); }
+h1 { font-family:var(--serif); font-weight:300; font-size:2.4rem; line-height:1.2; color:var(--ink); margin:0 0 1.25rem; max-width:24ch; }
+.lead { font-size:1.1rem; color:var(--ink2); max-width:38rem; }
+.fig { margin:2.25rem 0; }
+.fig img { display:block; width:100%; height:auto; border-radius:14px; }
+h2 { font-family:var(--serif); font-weight:400; font-size:1.35rem; color:var(--ink); margin:2.5rem 0 0.75rem; }
+.note { margin-top:2.5rem; padding:1.5rem 2rem; background:var(--gold-bg); border-left:3px solid var(--gold); font-family:var(--serif); color:var(--ink); }
+.note p:last-child { margin-bottom:0; }
+.sources { margin-top:2.5rem; font-size:0.85rem; color:var(--ink4); }
+.sources a { color:var(--ink3); word-break:break-word; }
+.actions { display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:2.5rem; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.5rem; font-family:var(--sans); font-size:0.7rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none; border:1px solid var(--ink); }
+.btn-primary { background:var(--ink); color:var(--bg); }
+.btn-primary:hover { background:var(--gold); border-color:var(--gold); }
+.btn-ghost { background:transparent; color:var(--ink); border-color:var(--border2); }
+.btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
+.btn[aria-disabled="true"] { opacity:0.35; pointer-events:none; }
+.locked { display:none; text-align:center; padding:4rem 1rem; }
+.locked.show { display:block; }
+.locked .label { justify-content:center; }
+.locked h1, .locked p { margin-left:auto; margin-right:auto; }
+.archive { margin-top:5rem; border-top:1px solid var(--border); padding-top:2.5rem; }
+.archive h2 { margin-top:0; }
+.list { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.5rem; }
+.item { display:block; padding:0.9rem 1.1rem; background:var(--surface); text-decoration:none; color:var(--ink2); font-size:0.88rem; border:1px solid transparent; min-height:44px; }
+.item small { display:block; color:var(--ink4); font-size:0.72rem; letter-spacing:0.05em; }
+a.item:hover { border-color:var(--gold); }
+.item.current { border-color:var(--ink); }
+footer { padding:1.1rem 4rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink4); background:var(--surface); }
+footer a { color:var(--ink4); text-decoration:none; }
+footer a:hover { color:var(--gold); }
+@media (max-width:960px) {
+  :root { font-size:17px; }
+  nav { padding:1rem 1.25rem; }
+  main { padding:2rem 1.25rem 3rem; }
+  h1 { font-size:1.9rem; }
+  footer { flex-direction:column; gap:0.5rem; text-align:center; padding:1rem; }
+}
+@media (max-width:480px) {
+  :root { font-size:16px; }
+  h1 { font-size:1.6rem; }
+  .list { grid-template-columns:1fr; }
+  .actions .btn { flex:1; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-left">
+    <a href="/" class="nav-logo">Pratik <span>Renuse</span></a>
+    <span class="nav-div">/</span>
+    <span class="nav-title">Today's story</span>
+  </div>
+</nav>
+
+<main>
+  <article id="story">
+    <div class="label" id="label"></div>
+    <h1 id="headline"></h1>
+    <p class="lead" id="intro"></p>
+    <div class="fig"><img id="route" alt=""></div>
+    <div id="story-body"></div>
+    <h2 id="move-title"></h2>
+    <div id="move"></div>
+    <div class="fig" id="chart-wrap"><img id="chart" alt=""></div>
+    <p id="chart-body"></p>
+    <div class="note"><p id="for-us"></p></div>
+    <div class="sources" id="sources"></div>
+    <div class="actions">
+      <a class="btn btn-ghost" id="prevBtn" href="#">Previous story</a>
+      <a class="btn btn-primary" id="nextBtn" href="#">Next story</a>
+    </div>
+  </article>
+
+  <section class="locked" id="locked">
+    <div class="label">Not here yet</div>
+    <h1>This story is still on its way.</h1>
+    <p id="lockedText"></p>
+    <a class="btn btn-primary" href="./">Read today's story</a>
+  </section>
+
+  <section class="archive">
+    <h2>Every story so far</h2>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+
+<footer>
+  <span>Private list</span>
+  <a href="/">pratikrenuse.com</a>
+</footer>
+
+<script>
+(function () {
+  var START = Date.UTC(2026, 11, 9); // first story: 9 December 2026, IST
+  var now = new Date(), ist = new Date(now.getTime() + 330 * 60000);
+  var istMidnight = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate());
+  var today = Math.max(1, Math.round((istMidnight - START) / 864e5) + 1);
+  var asked = parseInt(new URLSearchParams(location.search).get('d'), 10);
+  function dateFor(n) { return new Date(START + (n - 1) * 864e5).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); }
+  function pad(n) { return ('00' + n).slice(-3); }
+  function paras(el, list) { el.innerHTML = ''; (list || []).forEach(function (t) { var p = document.createElement('p'); p.textContent = t; el.appendChild(p); }); }
+
+  fetch('stories.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (all) {
+    var total = all.length, unlocked = Math.min(today, total);
+    var n = isNaN(asked) ? unlocked : asked;
+    var s = all.find(function (x) { return x.day === n; });
+    if (!s || n > unlocked || n < 1) {
+      document.getElementById('story').style.display = 'none';
+      document.getElementById('locked').classList.add('show');
+      document.getElementById('lockedText').textContent = s ? 'It arrives at 7:30 am on ' + dateFor(n) + '.' : '';
+      n = unlocked;
+    } else {
+      document.title = s.headline;
+      document.getElementById('label').textContent = (n === unlocked ? "Today's story" : dateFor(n)) + ' · ' + s.name;
+      document.getElementById('headline').textContent = s.headline;
+      document.getElementById('intro').textContent = s.intro;
+      var r = document.getElementById('route'); r.src = 'img/' + pad(n) + '-route.png'; r.alt = s.route_alt || '';
+      paras(document.getElementById('story-body'), s.page_story);
+      document.getElementById('move-title').textContent = s.move_title;
+      paras(document.getElementById('move'), s.move_body);
+      if (s.has_chart) { var c = document.getElementById('chart'); c.src = 'img/' + pad(n) + '-chart.png'; c.alt = s.chart_alt || ''; document.getElementById('chart-body').textContent = s.chart_body || ''; }
+      else { document.getElementById('chart-wrap').style.display = 'none'; document.getElementById('chart-body').style.display = 'none'; }
+      document.getElementById('for-us').textContent = s.for_us;
+      var src = document.getElementById('sources'); src.textContent = 'Sources: ';
+      (s.sources || []).forEach(function (u, i) { var a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = (new URL(u)).hostname.replace('www.', ''); if (i) src.appendChild(document.createTextNode(', ')); src.appendChild(a); });
+      var prev = document.getElementById('prevBtn'), next = document.getElementById('nextBtn');
+      if (n > 1) prev.href = '?d=' + (n - 1); else prev.setAttribute('aria-disabled', 'true');
+      if (n < unlocked) next.href = '?d=' + (n + 1); else next.setAttribute('aria-disabled', 'true');
+      gtag('event', 'story_view', { story: n });
+    }
+    var list = document.getElementById('list');
+    for (var i = unlocked; i >= 1; i--) {
+      var x = all[i - 1], a = document.createElement('a');
+      a.className = 'item' + (i === n ? ' current' : ''); a.href = '?d=' + i;
+      a.innerHTML = '<small></small><span></span>';
+      a.querySelector('small').textContent = dateFor(i); a.querySelector('span').textContent = x.name;
+      list.appendChild(a);
+    }
+  });
+})();
+</script>
+</body>
+</html>
