@@ -1,0 +1,7 @@
+# Private files that must never go to the public 100days repo on GitHub
+
+# PVS course participant lists (names and phone numbers)
+Claude outputs/Kalyan-One-Day-Course-*-List.pdf
+
+# LinkedIn data exports (private messages, contacts, logins)
+**/*LinkedInDataExport*
