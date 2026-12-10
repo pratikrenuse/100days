@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;">
+<title>Time Log</title>
+<style>
+:root {
+  --bg:#F6F2F1; --surface:#EEE8E4; --raised:#E5DDD7; --border:#D0C8C0; --border2:#BCB3AA;
+  --ink:#1A1512; --ink2:#38302A; --ink3:#504840; --ink4:#786E66;
+  --gold:#8C6A18; --gold-mid:#B8903A; --gold-bg:#F0E4C4;
+  --serif:'IBM Plex Serif', Georgia, serif; --sans:'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  font-size:16px;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink2); font-family:var(--sans); line-height:1.6; -webkit-font-smoothing:antialiased; }
+header { position:sticky; top:0; z-index:10; background:rgba(246,242,241,0.96); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); padding:0.9rem 2.5rem; display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+.brand { font-family:var(--serif); font-size:1.15rem; color:var(--ink); margin-right:auto; }
+.brand span { color:var(--gold); }
+.ranges { display:flex; gap:0.25rem; flex-wrap:wrap; align-items:center; }
+.ranges button, .btn { font-family:var(--sans); font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; font-weight:500; border:1px solid var(--border2); background:transparent; color:var(--ink2); min-height:36px; padding:0 0.9rem; cursor:pointer; }
+.ranges button.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.ranges button:hover, .btn:hover { border-color:var(--gold); color:var(--gold); }
+.ranges button.on:hover { color:var(--bg); }
+.ranges input[type=date] { font-family:var(--sans); font-size:0.85rem; border:1px solid var(--border2); background:var(--bg); color:var(--ink2); min-height:36px; padding:0 0.6rem; }
+main { max-width:76rem; margin:0 auto; padding:2.25rem 2.5rem 4rem; }
+.label { display:flex; align-items:center; gap:0.7rem; font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin:0 0 1rem; }
+.label::before { content:''; width:1.6rem; height:1px; background:var(--gold); }
+h1 { font-family:var(--serif); font-weight:300; font-size:2.4rem; line-height:1.15; color:var(--ink); margin:0 0 0.4rem; }
+.sub { color:var(--ink4); font-size:0.95rem; margin:0 0 2rem; }
+section { margin:0 0 3rem; }
+h2 { font-family:var(--serif); font-weight:400; font-size:1.35rem; color:var(--ink); margin:0 0 1rem; }
+.kpis { display:grid; grid-template-columns:repeat(6, 1fr); gap:1px; background:var(--border); border:1px solid var(--border); margin-bottom:3rem; }
+.kpi { background:var(--surface); padding:1.25rem 1.25rem 1.1rem; }
+.kpi .v { font-family:var(--serif); font-size:1.75rem; font-weight:300; color:var(--ink); line-height:1.15; }
+.kpi .k { font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink4); margin-top:0.35rem; }
+.kpi .d { font-size:0.82rem; color:var(--ink3); margin-top:0.2rem; }
+.insights { background:var(--surface); padding:1.75rem 2rem; }
+.insights ol { margin:0; padding-left:1.2rem; }
+.insights li { margin:0 0 0.6rem; font-size:1.02rem; color:var(--ink2); max-width:70ch; }
+.insights li b { color:var(--ink); font-weight:500; }
+.card { background:var(--surface); padding:1.75rem 2rem; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+.timeline { position:relative; height:54px; background:var(--raised); margin:0.5rem 0 0.4rem; }
+.timeline div { position:absolute; top:0; bottom:0; min-width:1px; }
+.ticks { position:relative; height:1.2rem; font-size:0.7rem; color:var(--ink4); }
+.ticks span { position:absolute; transform:translateX(-50%); }
+.legend { display:flex; flex-wrap:wrap; gap:0.5rem 1.25rem; margin-top:1rem; font-size:0.82rem; color:var(--ink3); }
+.legend i { display:inline-block; width:0.7rem; height:0.7rem; margin-right:0.4rem; vertical-align:-1px; }
+.bars { display:flex; align-items:flex-end; gap:3px; height:170px; padding-top:0.5rem; }
+.bars .col { flex:1; display:flex; flex-direction:column-reverse; height:100%; position:relative; }
+.bars .col div { width:100%; }
+.bars .col:hover { outline:1px solid var(--gold); }
+.barlabels { display:flex; gap:3px; font-size:0.68rem; color:var(--ink4); margin-top:0.35rem; }
+.barlabels span { flex:1; text-align:center; overflow:hidden; white-space:nowrap; }
+.stack { display:flex; height:18px; margin:0.25rem 0 1rem; }
+.stack div { height:100%; }
+table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+th { text-align:left; font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink4); font-weight:500; padding:0 0.75rem 0.6rem 0; border-bottom:1px solid var(--border2); }
+td { padding:0.55rem 0.75rem 0.55rem 0; border-bottom:1px solid var(--border); vertical-align:top; color:var(--ink2); }
+td.n, th.n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+td.t { white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--ink3); }
+td.u { max-width:28rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+td.u a { color:var(--ink3); text-decoration:none; font-family:var(--mono); font-size:0.78rem; }
+td.u a:hover { color:var(--gold); }
+.share { display:inline-block; height:6px; background:var(--gold-mid); vertical-align:middle; margin-right:0.5rem; }
+.dot { display:inline-block; width:0.6rem; height:0.6rem; margin-right:0.5rem; vertical-align:0; }
+details { border-bottom:1px solid var(--border); }
+details summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:minmax(0,2.4fr) 1.4fr 0.8fr 0.7fr 0.8fr 0.8fr 0.7fr; gap:0.75rem; padding:0.65rem 0; font-size:0.92rem; align-items:center; }
+details summary::-webkit-details-marker { display:none; }
+details summary:hover { color:var(--gold); }
+details[open] summary { color:var(--ink); font-weight:500; }
+details .inner { padding:0.25rem 0 1.25rem 1.3rem; }
+.sumhead { display:grid; grid-template-columns:minmax(0,2.4fr) 1.4fr 0.8fr 0.7fr 0.8fr 0.8fr 0.7fr; gap:0.75rem; font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink4); padding-bottom:0.6rem; border-bottom:1px solid var(--border2); }
+.r { text-align:right; font-variant-numeric:tabular-nums; }
+.name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.muted { color:var(--ink4); }
+.heat { display:grid; grid-template-columns:3rem repeat(24, 1fr); gap:2px; font-size:0.66rem; color:var(--ink4); }
+.heat div { height:22px; }
+.heat .h { text-align:center; height:auto; }
+.filter { display:flex; gap:0.75rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap; }
+.filter input { flex:1; min-width:14rem; font-family:var(--sans); font-size:0.92rem; padding:0.55rem 0.8rem; border:1px solid var(--border2); background:var(--bg); color:var(--ink); min-height:40px; }
+.filter input:focus { outline:none; border-color:var(--gold); }
+.more { margin-top:1rem; }
+.empty { padding:3rem 2rem; background:var(--surface); text-align:center; color:var(--ink3); }
+.tag { font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); background:var(--gold-bg); padding:0.1rem 0.45rem; margin-left:0.4rem; }
+.foot { font-size:0.8rem; color:var(--ink4); margin-top:3rem; }
+@media (max-width:1000px) {
+  .kpis { grid-template-columns:repeat(3, 1fr); }
+  .two { grid-template-columns:1fr; }
+  header, main { padding-left:1.25rem; padding-right:1.25rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Time <span>Log</span></div>
+  <div class="ranges" id="ranges">
+    <button data-r="today" class="on">Today</button>
+    <button data-r="yesterday">Yesterday</button>
+    <button data-r="7">7 days</button>
+    <button data-r="30">30 days</button>
+    <input type="date" id="day" aria-label="Pick a day">
+  </div>
+  <button class="btn" id="csv">Export CSV</button>
+</header>
+<main id="app"><div class="empty">Loading your time...</div></main>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- categories (descriptive, not a judgement) ---------- */
+const CATS = {
+  study:   { name:'Study and exams', color:'#3E7C7A' },
+  work:    { name:'Docs and work',   color:'#4F6D8A' },
+  ai:      { name:'AI tools',        color:'#8C6A18' },
+  search:  { name:'Search',          color:'#B8903A' },
+  video:   { name:'Video and OTT',   color:'#B5523B' },
+  social:  { name:'Social media',    color:'#7A4E6E' },
+  chat:    { name:'Messaging',       color:'#C27B7F' },
+  email:   { name:'Email',           color:'#6B8F71' },
+  news:    { name:'News',            color:'#8A8A3B' },
+  shop:    { name:'Shopping and food', color:'#C9972B' },
+  music:   { name:'Music',           color:'#9B7FA6' },
+  games:   { name:'Games',           color:'#A0412D' },
+  system:  { name:'Mac and files',   color:'#A39A92' },
+  private: { name:'Private',         color:'#5C534C' },
+  other:   { name:'Other',           color:'#CFC5BC' },
+};
+const RULES = [
+  ['private', /^private$/],
+  ['study', /gmat|mba\.com|e-gmat|targettestprep|magoosh|manhattanprep|gmatninja|beatthegmat|crackverbal|ets\.org|gre|ielts|toefl|coursera|udemy|edx|khanacademy|wikipedia|scholar\.google|jstor|researchgate|\.edu\b|\.ac\.[a-z]+$|whu|uni-mannheim|esmt|frankfurt-school|hec\.edu|hec\.fr|mastersportal|daad|studyportals|unacademy|byjus|vedantu|brilliant|duolingo|quizlet|leetcode|geeksforgeeks|w3schools|investopedia|anki|kindle|books|notability|goodnotes/],
+  ['ai', /chatgpt|openai|claude|anthropic|gemini|bard|perplexity|copilot|deepseek|poe\.com|grok|mistral|huggingface/],
+  ['email', /mail\.google|gmail|outlook|mail\.yahoo|proton(mail)?|^mail$|com\.apple\.mail|superhuman|spark/],
+  ['work', /docs\.google|drive\.google|sheets|slides|notion|github|gitlab|figma|canva|office|onedrive|sharepoint|dropbox|trello|asana|jira|confluence|airtable|miro|overleaf|calendar|zoom|meet\.google|teams|webex|microsoft word|excel|powerpoint|pages|numbers|keynote|xcode|visual studio|code|cursor|terminal|iterm|preview|acrobat|textedit|notes|reminders|obsidian|stackoverflow|stackexchange/],
+  ['search', /^google\.[a-z.]+$|bing\.com|duckduckgo|search\.yahoo|ecosia|search\.brave/],
+  ['video', /youtube|youtu\.be|netflix|primevideo|amazon\.[a-z.]+\/gp\/video|hotstar|jiocinema|jiohotstar|sonyliv|zee5|mxplayer|twitch|vimeo|hulu|disneyplus|dailymotion|crunchyroll|voot|altbalaji|^tv$|com\.apple\.tv|vlc|iina|quicktime/],
+  ['social', /facebook|instagram|^x\.com|twitter|reddit|linkedin|snapchat|pinterest|threads\.net|quora|tumblr|9gag|sharechat|moj|josh|tiktok|bsky/],
+  ['chat', /whatsapp|telegram|web\.telegram|messages|imessage|discord|slack|signal|messenger|skype|facetime/],
+  ['news', /news|ndtv|timesofindia|hindustantimes|indiatoday|thehindu|indianexpress|livemint|economictimes|moneycontrol|bbc|cnn|nytimes|theguardian|reuters|bloomberg|inshorts|firstpost|scroll\.in|theprint|cricbuzz|espncricinfo|espn/],
+  ['shop', /amazon|flipkart|myntra|ajio|meesho|nykaa|tatacliq|snapdeal|swiggy|zomato|blinkit|zepto|bigbasket|instamart|dunzo|bookmyshow|makemytrip|ola|uber|ikea|decathlon/],
+  ['music', /spotify|music|gaana|jiosaavn|wynk|soundcloud|apple music|podcasts/],
+  ['games', /game|steam|epic|chess\.com|lichess|miniclip|poki|crazygames|roblox|minecraft|battle\.net/],
+  ['system', /finder|system settings|system preferences|activity monitor|app store|time log|loginwindow|spotlight|screenshot|photos|calculator|clock|launchpad/],
+];
+function categorize(x) {
+  if (x.domain === 'private' || x.app === 'private') return 'private';
+  if (x.domain === 'google.com' || /^google\./.test(x.domain || '')) {
+    if (x.url && /\/search/.test(x.url)) return 'search';
+  }
+  const hay = x.domain ? (x.domain + ' ' + (x.domain === 'amazon.in' || x.domain === 'amazon.com' ? (x.url || '') : '')) : ((x.appName || '') + ' ' + (x.app || '')).toLowerCase();
+  for (const [c, re] of RULES) { if (re.test(hay)) return c; }
+  return 'other';
+}
+
+/* ---------- formatting ---------- */
+const pad = n => String(n).padStart(2, '0');
+function fmt(sec) {
+  sec = Math.max(0, sec);
+  if (sec < 60) return Math.round(sec) + 's';
+  const m = Math.round(sec / 60);
+  if (m < 60) return m + 'm';
+  return Math.floor(m / 60) + 'h ' + pad(m % 60) + 'm';
+}
+const clock = (t, secs) => {
+  const d = new Date(t * 1000);
+  if (secs) return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  const h = d.getHours();
+  return (h % 12 === 0 ? 12 : h % 12) + ':' + pad(d.getMinutes()) + (h < 12 ? ' AM' : ' PM');
+};
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : (many || one + 's'));
+const dayName = t => new Date(t * 1000).toLocaleDateString(undefined, { weekday:'short', day:'numeric', month:'short' });
+const hourName = h => (h % 12 === 0 ? 12 : h % 12) + (h < 12 ? ' AM' : ' PM');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const pct = (a, b) => b > 0 ? Math.round(a / b * 100) : 0;
+function cleanTitle(t, domain) {
+  if (!t) return '';
+  t = t.replace(/^\(\d+\+?\)\s*/, '');
+  t = t.replace(/\s*[-|\u2013\u2014]\s*(YouTube|Google Search|Google Chrome|Safari|Brave|Netflix|Instagram|Facebook|LinkedIn|Reddit|X|Wikipedia|ChatGPT|Claude)\s*$/i, '');
+  return t;
+}
+function pathOf(url) {
+  try { const u = new URL(url); return u.pathname + (u.search || ''); } catch (e) { return url || ''; }
+}
+function param(url, names) {
+  try { const u = new URL(url); for (const n of names) { const v = u.searchParams.get(n); if (v) return v; } } catch (e) {}
+  return null;
+}
+
+/* ---------- range and loading ---------- */
+let range = 'today';
+let req = 0;
+let data = null;
+let logLimit = 400;
+let logFilter = '';
+
+function bounds() {
+  const now = new Date();
+  const sod = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 1000;
+  const today = sod(now);
+  if (range === 'today') return [today, today + 86400, true];
+  if (range === 'yesterday') return [today - 86400, today, true];
+  if (range === '7') return [today - 6 * 86400, today + 86400, false];
+  if (range === '30') return [today - 29 * 86400, today + 86400, false];
+  const [y, m, d] = range.split('-').map(Number);
+  const f = new Date(y, m - 1, d).getTime() / 1000;
+  return [f, f + 86400, true];
+}
+
+function load() {
+  const [from, to] = bounds();
+  req += 1;
+  if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.tl) {
+    window.webkit.messageHandlers.tl.postMessage({ type:'load', from, to, req });
+  } else {
+    receive(demo(from, to), req);
+  }
+}
+
+function receive(d, r) {
+  if (r !== undefined && r !== req) return;
+  data = d;
+  render();
+}
+window.TL = { receive, reload: load };
+
+document.getElementById('ranges').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  range = b.dataset.r; logLimit = 400;
+  document.querySelectorAll('#ranges button').forEach(x => x.classList.toggle('on', x === b));
+  document.getElementById('day').value = '';
+  load();
+});
+document.getElementById('day').addEventListener('change', e => {
+  if (!e.target.value) return;
+  range = e.target.value; logLimit = 400;
+  document.querySelectorAll('#ranges button').forEach(x => x.classList.remove('on'));
+  load();
+});
+document.getElementById('csv').addEventListener('click', exportCSV);
+setInterval(() => { if (range === 'today' && !document.hidden) load(); }, 60000);
+
+/* ---------- analysis ---------- */
+function analyse(d) {
+  const from = d.from, to = Math.min(d.to, d.now + 1);
+  const S = [];
+  for (const r of d.sessions) {
+    const s0 = r[0], e0 = r[1];
+    const s = Math.max(s0, from), e = Math.min(e0, to);
+    const dur = e - s; if (dur <= 0) continue;
+    const full = Math.max(1, e0 - s0);
+    const x = { s, e, dur, idle: Math.min(dur, (r[2] || 0) * dur / full), app: r[3], appName: r[4], browser: r[5], domain: r[6], url: r[7], title: r[8] };
+    x.label = x.domain || x.appName;
+    x.cat = categorize(x);
+    S.push(x);
+  }
+  S.sort((a, b) => a.s - b.s);
+  const total = S.reduce((a, x) => a + x.dur, 0);
+  const idle = S.reduce((a, x) => a + x.idle, 0);
+
+  // Visits: back-to-back lines on the same site or app, with gaps under a minute, count as one visit.
+  const blocks = [];
+  for (const x of S) {
+    const b = blocks[blocks.length - 1];
+    if (b && b.label === x.label && x.s - b.e <= 60) { b.e = Math.max(b.e, x.e); b.dur += x.dur; b.items.push(x); }
+    else blocks.push({ label: x.label, cat: x.cat, s: x.s, e: x.e, dur: x.dur, items: [x], domain: x.domain });
+  }
+  let switches = 0; const switchHours = new Array(24).fill(0);
+  for (let i = 1; i < blocks.length; i++) if (blocks[i].s - blocks[i - 1].e < 300) { switches++; switchHours[new Date(blocks[i].s * 1000).getHours()]++; }
+
+  // Sites and apps with pages.
+  const sites = new Map(), apps = new Map(), browsers = new Map(), cats = new Map();
+  for (const x of S) {
+    cats.set(x.cat, (cats.get(x.cat) || 0) + x.dur);
+    if (x.browser) browsers.set(x.browser, (browsers.get(x.browser) || 0) + x.dur);
+    const a = apps.get(x.appName) || { name: x.appName, time: 0, idle: 0, cat: x.domain ? categorize({ appName: x.appName, app: x.app }) : x.cat, titles: new Map() };
+    a.time += x.dur; a.idle += x.idle;
+    if (!x.domain && x.title) { const t = a.titles.get(x.title) || { time: 0, n: 0 }; t.time += x.dur; t.n++; a.titles.set(x.title, t); }
+    apps.set(x.appName, a);
+    if (!x.domain) continue;
+    const st = sites.get(x.domain) || { name: x.domain, cat: x.cat, time: 0, idle: 0, visits: 0, quick: 0, pages: new Map(), first: x.s, last: x.e };
+    st.time += x.dur; st.idle += x.idle; st.last = Math.max(st.last, x.e);
+    const key = x.url || x.title || '(page)';
+    const p = st.pages.get(key) || { url: x.url, title: cleanTitle(x.title, x.domain), time: 0, n: 0 };
+    p.time += x.dur; p.n++; if (!p.title && x.title) p.title = cleanTitle(x.title);
+    st.pages.set(key, p);
+    sites.set(x.domain, st);
+  }
+  for (const b of blocks) {
+    const st = b.domain && sites.get(b.domain);
+    if (st) { st.visits++; if (b.dur < 30) st.quick++; }
+  }
+  // Times each app came to the front.
+  let prevApp = null, prevEnd = 0;
+  for (const x of S) {
+    if (x.appName !== prevApp || x.s - prevEnd > 60) { const a = apps.get(x.appName); if (a) a.visits = (a.visits || 0) + 1; }
+    prevApp = x.appName; prevEnd = x.e;
+  }
+
+  // YouTube videos and Shorts.
+  const videos = new Map(); let shorts = 0, shortsTime = 0;
+  for (const x of S) {
+    if (!x.domain || !/youtube\.com$|youtu\.be$/.test(x.domain)) continue;
+    if (x.url && /\/shorts\//.test(x.url)) { shorts++; shortsTime += x.dur; continue; }
+    const id = (x.url && param(x.url, ['v'])) || null;
+    if (!id) continue;
+    const v = videos.get(id) || { title: cleanTitle(x.title) || id, url: 'https://www.youtube.com/watch?v=' + id, time: 0, first: x.s };
+    v.time += x.dur; if (cleanTitle(x.title)) v.title = cleanTitle(x.title);
+    videos.set(id, v);
+  }
+
+  // Searches, in order, without repeats of the same term back to back.
+  const searches = []; let lastQ = '';
+  for (const x of S) {
+    if (!x.url) continue;
+    let q = null, where = null;
+    const dm = x.domain || '';
+    if (/^google\./.test(dm) && /\/search/.test(x.url)) { q = param(x.url, ['q']); where = 'Google'; }
+    else if (/youtube\.com$/.test(dm) && /\/results/.test(x.url)) { q = param(x.url, ['search_query']); where = 'YouTube'; }
+    else if (/bing\.com$/.test(dm)) { q = param(x.url, ['q']); where = 'Bing'; }
+    else if (/duckduckgo\.com$/.test(dm)) { q = param(x.url, ['q']); where = 'DuckDuckGo'; }
+    else if (/amazon\./.test(dm)) { q = param(x.url, ['k']); where = 'Amazon'; }
+    else if (/flipkart\.com$/.test(dm)) { q = param(x.url, ['q']); where = 'Flipkart'; }
+    else if (/perplexity\.ai$/.test(dm)) { q = param(x.url, ['q']); where = 'Perplexity'; }
+    else { q = param(x.url, ['q', 'query', 'search', 'keyword', 'keywords', 'term']); where = q ? dm : null; }
+    if (!q) continue;
+    const key = where + '|' + q.toLowerCase();
+    if (key === lastQ) { searches[searches.length - 1].time += x.dur; continue; }
+    lastQ = key;
+    searches.push({ at: x.s, q, where, time: x.dur });
+  }
+
+  // Hours of the day, by category.
+  const hours = Array.from({ length: 24 }, () => new Map());
+  const dayMap = new Map(); const heat = Array.from({ length: 7 }, () => new Array(24).fill(0));
+  for (const x of S) {
+    let t = x.s;
+    while (t < x.e) {
+      const d = new Date(t * 1000);
+      const nextHour = new Date(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours() + 1).getTime() / 1000;
+      const end = Math.min(nextHour, x.e), part = end - t;
+      const hm = hours[d.getHours()]; hm.set(x.cat, (hm.get(x.cat) || 0) + part);
+      heat[(d.getDay() + 6) % 7][d.getHours()] += part;
+      const dk = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 1000;
+      const dd = dayMap.get(dk) || { t: dk, total: 0, cats: new Map(), first: t, last: end };
+      dd.total += part; dd.cats.set(x.cat, (dd.cats.get(x.cat) || 0) + part); dd.first = Math.min(dd.first, t); dd.last = Math.max(dd.last, end);
+      dayMap.set(dk, dd);
+      t = end;
+    }
+  }
+  const lateNight = hours.reduce((a, m, h) => a + ((h >= 23 || h < 5) ? [...m.values()].reduce((p, q) => p + q, 0) : 0), 0);
+
+  // Doorways: what was open right before video or social started.
+  const doors = new Map();
+  for (let i = 1; i < blocks.length; i++) {
+    const b = blocks[i], p = blocks[i - 1];
+    if ((b.cat === 'video' || b.cat === 'social') && p.cat !== 'video' && p.cat !== 'social' && b.s - p.e < 120 && b.dur >= 60) {
+      doors.set(p.label, (doors.get(p.label) || 0) + 1);
+    }
+  }
+
+  // Focus: the longest unbroken stretch on one site or app, and stretches of 25 minutes or more.
+  const longest = blocks.reduce((m, b) => b.dur > (m ? m.dur : 0) ? b : m, null);
+  const deep = blocks.filter(b => b.dur >= 1500);
+
+  const ev = d.events || [];
+  const unlocks = ev.filter(e => e[1] === 'unlock').length;
+  const launches = new Map(); ev.filter(e => e[1] === 'launch').forEach(e => launches.set(e[2], (launches.get(e[2]) || 0) + 1));
+  const tabs = ev.filter(e => e[1] === 'tabs' && e[3] != null).map(e => e[3]);
+
+  return { from, to, S, total, idle, blocks, switches, switchHours, sites, apps, browsers, cats, videos, shorts, shortsTime, searches, hours, days: [...dayMap.values()].sort((a, b) => a.t - b.t), heat, lateNight, doors, longest, deep, unlocks, launches, tabs };
+}
+
+/* ---------- insights in plain words ---------- */
+function insights(A, single) {
+  const out = [];
+  const T = A.total;
+  const sites = [...A.sites.values()].sort((a, b) => b.time - a.time);
+  const things = [...sites.map(s => ({ name: s.name, time: s.time })), ...[...A.apps.values()].filter(a => !A.S.some(x => x.appName === a.name && x.domain)).map(a => ({ name: a.name, time: a.time }))].sort((a, b) => b.time - a.time);
+  if (things[0]) out.push(`Most time went to <b>${esc(things[0].name)}</b>: ${fmt(things[0].time)}, ${pct(things[0].time, T)}% of screen time.` + (things[1] ? ` Next were ${esc(things[1].name)} (${fmt(things[1].time)})` + (things[2] ? ` and ${esc(things[2].name)} (${fmt(things[2].time)}).` : '.') : ''));
+  const cats = [...A.cats.entries()].sort((a, b) => b[1] - a[1]);
+  if (cats.length > 1) out.push(`By type: ` + cats.slice(0, 4).map(([c, t]) => `<b>${CATS[c].name}</b> ${fmt(t)} (${pct(t, T)}%)`).join(', ') + '.');
+  const inBrowser = A.S.filter(x => x.browser).reduce((a, x) => a + x.dur, 0);
+  if (inBrowser > 0) out.push(`<b>${pct(inBrowser, T)}%</b> of screen time was in a browser, across ${A.sites.size} websites and ${[...A.sites.values()].reduce((a, s) => a + s.pages.size, 0)} different pages.`);
+  let peakH = -1, peakT = 0; A.hours.forEach((m, h) => { const t = [...m.values()].reduce((a, b) => a + b, 0); if (t > peakT) { peakT = t; peakH = h; } });
+  if (peakH >= 0) out.push(`Busiest hour: <b>${hourName(peakH)} to ${hourName((peakH + 1) % 24)}</b>, with ${fmt(peakT)} on screen${single ? '' : ' across these days'}.`);
+  if (A.longest && A.longest.dur >= 120) out.push(`Longest unbroken stretch: <b>${fmt(A.longest.dur)} on ${esc(A.longest.label)}</b>, ${clock(A.longest.s)} to ${clock(A.longest.e)}${single ? '' : ' on ' + dayName(A.longest.s)}. ${A.deep.length ? `${A.deep.length} stretch${A.deep.length > 1 ? 'es' : ''} lasted 25 minutes or more.` : 'No stretch lasted 25 minutes or more.'}`);
+  const hrs = Math.max(T / 3600, 0.25);
+  if (A.switches > 0) out.push(`<b>${A.switches} switches</b> between apps and sites, about ${Math.round(A.switches / hrs)} an hour of screen time. ${A.unlocks ? `The Mac was unlocked ${A.unlocks} times.` : ''}`);
+  const loops = sites.filter(s => s.visits >= 8 && s.time / s.visits < 90).sort((a, b) => b.visits - a.visits);
+  if (loops[0]) out.push(`Checking habit: <b>${esc(loops[0].name)}</b> was opened ${loops[0].visits} times for about ${fmt(loops[0].time / loops[0].visits)} each. ${loops[1] ? `Same pattern on ${esc(loops[1].name)} (${loops[1].visits} visits).` : ''}`);
+  const doors = [...A.doors.entries()].sort((a, b) => b[1] - a[1]);
+  if (doors[0] && doors[0][1] >= 2) out.push(`Video and social media most often started right after <b>${esc(doors[0][0])}</b> (${doors[0][1]} times)` + (doors[1] ? ` and ${esc(doors[1][0])} (${doors[1][1]} times).` : '.'));
+  if (A.idle > 300) {
+    const idleTop = [...A.sites.values(), ...[...A.apps.values()].filter(a => !A.S.some(x => x.appName === a.name && x.domain))].sort((a, b) => b.idle - a.idle)[0];
+    out.push(`<b>${fmt(A.idle)}</b> (${pct(A.idle, T)}%) was screen-on time with no typing or clicking for over a minute, mostly on ${esc(idleTop.name)}. That is usually watching, reading or being away.`);
+  }
+  if (A.videos.size || A.shorts) out.push(`YouTube: <b>${A.videos.size} videos</b> watched for ${fmt([...A.videos.values()].reduce((a, v) => a + v.time, 0))}` + (A.shorts ? `, plus ${A.shorts} Shorts (${fmt(A.shortsTime)}).` : '.'));
+  if (A.searches.length) out.push(`<b>${plural(A.searches.length, 'search', 'searches')}</b>. The last one was "${esc(A.searches[A.searches.length - 1].q)}" on ${esc(A.searches[A.searches.length - 1].where)}.`);
+  if (A.lateNight > 600) out.push(`<b>${fmt(A.lateNight)}</b> on screen between 11 PM and 5 AM.`);
+  if (single && A.days[0]) out.push(`First use at <b>${clock(A.days[0].first)}</b>, last at <b>${clock(A.days[A.days.length - 1].last)}</b>.`);
+  if (!single && A.days.length > 1) {
+    const sorted = [...A.days].sort((a, b) => b.total - a.total);
+    out.push(`Daily average <b>${fmt(T / A.days.length)}</b> over ${A.days.length} days with use. Highest ${dayName(sorted[0].t)} (${fmt(sorted[0].total)}), lowest ${dayName(sorted[sorted.length - 1].t)} (${fmt(sorted[sorted.length - 1].total)}).`);
+  }
+  if (A.tabs.length) out.push(`Open browser tabs: up to <b>${Math.max(...A.tabs)}</b>, about ${Math.round(A.tabs.reduce((a, b) => a + b, 0) / A.tabs.length)} on average.`);
+  return out;
+}
+
+/* ---------- render ---------- */
+function legend(keys) { return '<div class="legend">' + keys.map(c => `<span><i style="background:${CATS[c].color}"></i>${CATS[c].name}</span>`).join('') + '</div>'; }
+
+function render() {
+  const app = document.getElementById('app');
+  const [from, , single] = bounds();
+  const A = analyse(data);
+  const title = range === 'today' ? 'Today' : range === 'yesterday' ? 'Yesterday' : range === '7' ? 'Last 7 days' : range === '30' ? 'Last 30 days' : dayName(from);
+  if (!A.S.length) {
+    app.innerHTML = `<div class="label">Time Log</div><h1>${esc(title)}</h1><p class="sub">Kept on this Mac only.</p><div class="empty">Nothing recorded for this time yet.</div>`;
+    return;
+  }
+  const T = A.total;
+  const catKeys = [...A.cats.entries()].sort((a, b) => b[1] - a[1]).map(e => e[0]);
+  let h = `<div class="label">Time Log</div><h1>${esc(title)}: ${fmt(T)} on screen</h1>
+  <p class="sub">${single ? dayName(from) + '. ' : ''}Every app, website and page, kept on this Mac only.</p>`;
+
+  const avg = single ? null : T / Math.max(1, A.days.length);
+  h += `<div class="kpis">
+    <div class="kpi"><div class="v">${fmt(T)}</div><div class="k">Screen time</div><div class="d">${avg ? fmt(avg) + ' a day' : 'active ' + fmt(T - A.idle)}</div></div>
+    <div class="kpi"><div class="v">${A.sites.size}</div><div class="k">Websites</div><div class="d">${[...A.sites.values()].reduce((a, s) => a + s.pages.size, 0)} pages</div></div>
+    <div class="kpi"><div class="v">${A.apps.size}</div><div class="k">Apps used</div><div class="d">${plural([...A.launches.values()].reduce((a, b) => a + b, 0), 'launch', 'launches')}</div></div>
+    <div class="kpi"><div class="v">${A.switches}</div><div class="k">Switches</div><div class="d">${Math.round(A.switches / Math.max(T / 3600, 0.25))} an hour</div></div>
+    <div class="kpi"><div class="v">${A.unlocks}</div><div class="k">Unlocks</div><div class="d">${plural(A.searches.length, 'search', 'searches')}</div></div>
+    <div class="kpi"><div class="v">${A.longest ? fmt(A.longest.dur) : '0m'}</div><div class="k">Longest stretch</div><div class="d">${A.longest ? esc(A.longest.label) : ''}</div></div>
+  </div>`;
+
+  h += `<section><div class="label">What the data shows</div><div class="insights"><ol>${insights(A, single).map(s => `<li>${s}</li>`).join('')}</ol></div></section>`;
+
+  // Timeline or daily bars.
+  if (single) {
+    const startH = Math.max(0, new Date(A.S[0].s * 1000).getHours() - (new Date(A.S[0].s * 1000).getHours() > 0 ? 1 : 0));
+    const lastD = new Date(A.S[A.S.length - 1].e * 1000);
+    const endH = Math.min(24, lastD.getHours() + 1 + (lastD.getHours() < 23 ? 1 : 0));
+    const t0 = from + startH * 3600, span = (endH - startH) * 3600;
+    let seg = '';
+    for (const b of A.blocks) {
+      const l = (b.s - t0) / span * 100, w = Math.max(0.08, (b.e - b.s) / span * 100);
+      seg += `<div style="left:${l}%;width:${w}%;background:${CATS[b.cat].color}" title="${esc(clock(b.s) + ' to ' + clock(b.e) + ', ' + b.label + ', ' + fmt(b.dur))}"></div>`;
+    }
+    let ticks = ''; const stepH = (endH - startH) > 12 ? 2 : 1;
+    for (let k = startH; k <= endH; k += stepH) ticks += `<span style="left:${(k - startH) / (endH - startH) * 100}%">${hourName(k % 24)}</span>`;
+    h += `<section><div class="label">The day, minute by minute</div><div class="card"><div class="timeline">${seg}</div><div class="ticks">${ticks}</div>${legend(catKeys)}</div></section>`;
+  } else {
+    const maxD = Math.max(...A.days.map(d => d.total), 1);
+    let cols = '', labs = '';
+    for (const d of A.days) {
+      let parts = '';
+      for (const c of catKeys) { const t = d.cats.get(c) || 0; if (t > 0) parts += `<div style="height:${t / maxD * 100}%;background:${CATS[c].color}"></div>`; }
+      cols += `<div class="col" title="${esc(dayName(d.t) + ': ' + fmt(d.total))}">${parts}</div>`;
+      labs += `<span>${new Date(d.t * 1000).getDate()}</span>`;
+    }
+    h += `<section><div class="label">Day by day</div><div class="card"><div class="bars">${cols}</div><div class="barlabels">${labs}</div>${legend(catKeys)}</div></section>`;
+  }
+
+  // Hour bars and type breakdown.
+  const hourTotals = A.hours.map(m => [...m.values()].reduce((a, b) => a + b, 0));
+  const maxH = Math.max(...hourTotals, 1);
+  let hc = '', hl = '';
+  A.hours.forEach((m, i) => {
+    let parts = '';
+    for (const c of catKeys) { const t = m.get(c) || 0; if (t > 0) parts += `<div style="height:${t / maxH * 100}%;background:${CATS[c].color}"></div>`; }
+    hc += `<div class="col" title="${esc(hourName(i) + ': ' + fmt(hourTotals[i]) + ', ' + A.switchHours[i] + ' switches')}">${parts}</div>`;
+    hl += `<span>${i % 3 === 0 ? (i % 12 === 0 ? 12 : i % 12) + (i < 12 ? 'a' : 'p') : ''}</span>`;
+  });
+  let stack = '', rows = '';
+  for (const c of catKeys) {
+    const t = A.cats.get(c);
+    stack += `<div style="width:${t / T * 100}%;background:${CATS[c].color}" title="${esc(CATS[c].name + ' ' + fmt(t))}"></div>`;
+    rows += `<tr><td><span class="dot" style="background:${CATS[c].color}"></span>${CATS[c].name}</td><td class="n">${fmt(t)}</td><td class="n">${pct(t, T)}%</td></tr>`;
+  }
+  h += `<section class="two">
+    <div class="card"><h2>By hour of the day</h2><div class="bars">${hc}</div><div class="barlabels">${hl}</div></div>
+    <div class="card"><h2>By type</h2><div class="stack">${stack}</div><table>${rows}</table></div>
+  </section>`;
+
+  if (!single) {
+    const maxHeat = Math.max(...A.heat.flat(), 1);
+    let g = '<div></div>' + Array.from({ length: 24 }, (_, i) => `<div class="h">${i % 3 === 0 ? i : ''}</div>`).join('');
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((n, di) => {
+      g += `<div class="h" style="text-align:left">${n}</div>`;
+      for (let hh = 0; hh < 24; hh++) { const v = A.heat[di][hh]; g += `<div style="background:rgba(140,106,24,${v ? 0.08 + 0.92 * v / maxHeat : 0.03})" title="${esc(n + ' ' + hourName(hh) + ': ' + fmt(v))}"></div>`; }
+    });
+    h += `<section><div class="label">When the screen is on</div><div class="card"><div class="heat">${g}</div></div></section>`;
+  }
+
+  // Websites with every page.
+  const sites = [...A.sites.values()].sort((a, b) => b.time - a.time);
+  if (sites.length) {
+    const maxS = sites[0].time;
+    let list = '';
+    for (const s of sites) {
+      const pages = [...s.pages.values()].sort((a, b) => b.time - a.time);
+      let pr = '';
+      for (const p of pages.slice(0, 60)) {
+        const link = p.url ? `<a href="${esc(p.url)}" title="${esc(p.url)}">${esc(pathOf(p.url))}</a>` : '';
+        pr += `<tr><td>${esc(p.title || '(no title)')}</td><td class="u">${link}</td><td class="n">${p.n}</td><td class="n">${fmt(p.time)}</td></tr>`;
+      }
+      if (pages.length > 60) pr += `<tr><td colspan="4" class="muted">${pages.length - 60} more pages. Export CSV for all of them.</td></tr>`;
+      list += `<details><summary>
+        <span class="name"><span class="dot" style="background:${CATS[s.cat].color}"></span>${esc(s.name)}</span>
+        <span><span class="share" style="width:${Math.max(2, s.time / maxS * 100)}%"></span></span>
+        <span class="r">${fmt(s.time)}</span><span class="r">${pct(s.time, T)}%</span>
+        <span class="r">${s.visits}</span><span class="r">${fmt(s.time / Math.max(1, s.visits))}</span><span class="r">${s.pages.size}</span>
+      </summary><div class="inner"><table><tr><th>Page</th><th>Address</th><th class="n">Opened</th><th class="n">Time</th></tr>${pr}</table>
+      <p class="muted" style="font-size:0.82rem;margin:0.75rem 0 0">${s.quick} quick visits under 30 seconds. Idle on this site: ${fmt(s.idle)}. ${single ? 'First ' + clock(s.first) + ', last ' + clock(s.last) + '.' : ''}</p></div></details>`;
+    }
+    h += `<section><div class="label">Websites</div><h2>Every site, with every page. Click a site to see its pages.</h2>
+      <div class="sumhead"><span>Site</span><span></span><span class="r">Time</span><span class="r">Share</span><span class="r">Visits</span><span class="r">Per visit</span><span class="r">Pages</span></div>${list}</section>`;
+  }
+
+  // Apps.
+  const apps = [...A.apps.values()].sort((a, b) => b.time - a.time);
+  let ar = '';
+  for (const a of apps) {
+    const tops = [...a.titles.entries()].sort((x, y) => y[1].time - x[1].time).slice(0, 3).map(([t, v]) => esc(t) + ' <span class="muted">' + fmt(v.time) + '</span>').join('<br>');
+    ar += `<tr><td><span class="dot" style="background:${CATS[a.cat].color}"></span>${esc(a.name)}</td><td class="n">${fmt(a.time)}</td><td class="n">${pct(a.time, T)}%</td><td class="n">${a.visits || 0}</td><td class="n">${A.launches.get(a.name) || 0}</td><td>${tops}</td></tr>`;
+  }
+  h += `<section><div class="label">Apps</div><div class="card"><table><tr><th>App</th><th class="n">Time</th><th class="n">Share</th><th class="n">Times in front</th><th class="n">Launches</th><th>Top windows</th></tr>${ar}</table></div></section>`;
+
+  // YouTube and searches.
+  const vids = [...A.videos.values()].sort((a, b) => b.time - a.time);
+  const vr = vids.slice(0, 50).map(v => `<tr><td><a href="${esc(v.url)}" style="color:inherit;text-decoration:none">${esc(v.title)}</a></td><td class="t">${single ? clock(v.first) : dayName(v.first)}</td><td class="n">${fmt(v.time)}</td></tr>`).join('');
+  const sr = [...A.searches].reverse().slice(0, 80).map(s => `<tr><td class="t">${single ? clock(s.at) : dayName(s.at) + ' ' + clock(s.at)}</td><td>${esc(s.q)}</td><td class="muted">${esc(s.where)}</td></tr>`).join('');
+  h += `<section class="two">
+    <div class="card"><h2>YouTube videos${A.shorts ? `<span class="tag">${A.shorts} Shorts, ${fmt(A.shortsTime)}</span>` : ''}</h2>${vr ? `<table><tr><th>Video</th><th>When</th><th class="n">Time</th></tr>${vr}</table>` : '<p class="muted">No YouTube videos.</p>'}</div>
+    <div class="card"><h2>Searches</h2>${sr ? `<table><tr><th>When</th><th>Search</th><th>Where</th></tr>${sr}</table>` : '<p class="muted">No searches.</p>'}</div>
+  </section>`;
+
+  // Browsers and doorways.
+  const br = [...A.browsers.entries()].sort((a, b) => b[1] - a[1]).map(([n, t]) => `<tr><td>${esc(n)}</td><td class="n">${fmt(t)}</td><td class="n">${pct(t, T)}%</td></tr>`).join('');
+  const dr = [...A.doors.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([n, c]) => `<tr><td>${esc(n)}</td><td class="n">${c} times</td></tr>`).join('');
+  h += `<section class="two">
+    <div class="card"><h2>Browsers</h2>${br ? `<table>${br}</table>` : '<p class="muted">No browser time.</p>'}</div>
+    <div class="card"><h2>What came right before video and social media</h2>${dr ? `<table>${dr}</table>` : '<p class="muted">Nothing yet.</p>'}</div>
+  </section>`;
+
+  // Full log.
+  h += `<section><div class="label">Full log</div><h2>Every line, in order</h2>
+    <div class="filter"><input id="q" placeholder="Filter by site, app, page or address" value="${esc(logFilter)}"></div><div id="log"></div></section>
+    <p class="foot">Time Log keeps everything in one file on this Mac and never sends it anywhere. Banking, payment and sign-in pages are recorded only as "Private".</p>`;
+
+  app.innerHTML = h;
+  const q = document.getElementById('q');
+  q.addEventListener('input', () => { logFilter = q.value; logLimit = 400; renderLog(A, single); });
+  renderLog(A, single);
+}
+
+function renderLog(A, single) {
+  const f = logFilter.trim().toLowerCase();
+  const list = f ? A.S.filter(x => ((x.label || '') + ' ' + (x.appName || '') + ' ' + (x.title || '') + ' ' + (x.url || '')).toLowerCase().includes(f)) : A.S;
+  const rows = list.slice(0, logLimit).map(x => `<tr>
+    <td class="t">${single ? '' : dayName(x.s) + ' '}${clock(x.s, true)}</td><td class="n">${fmt(x.dur)}</td>
+    <td><span class="dot" style="background:${CATS[x.cat].color}"></span>${esc(x.label)}</td>
+    <td>${esc(cleanTitle(x.title) || '')}${x.browser ? ` <span class="muted">${esc(x.browser)}</span>` : ''}</td>
+    <td class="u">${x.url ? `<a href="${esc(x.url)}" title="${esc(x.url)}">${esc(x.url.replace(/^https?:\/\/(www\.)?/, ''))}</a>` : ''}</td></tr>`).join('');
+  const el = document.getElementById('log');
+  el.innerHTML = `<div class="card"><table><tr><th>Start</th><th class="n">Length</th><th>Site or app</th><th>Page or window</th><th>Address</th></tr>${rows}</table>
+    ${list.length > logLimit ? `<button class="btn more" id="more">Show ${Math.min(400, list.length - logLimit)} more of ${list.length - logLimit}</button>` : `<p class="muted" style="margin:1rem 0 0;font-size:0.82rem">${list.length} lines.</p>`}</div>`;
+  const m = document.getElementById('more');
+  if (m) m.addEventListener('click', () => { logLimit += 400; renderLog(A, single); });
+}
+
+/* ---------- links and CSV ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]'); if (!a) return;
+  e.preventDefault();
+  if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.tl) window.webkit.messageHandlers.tl.postMessage({ type:'open', url: a.getAttribute('href') });
+});
+
+function exportCSV() {
+  if (!data) return;
+  const A = analyse(data);
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const lines = [['date', 'start', 'end', 'seconds', 'idle_seconds', 'type', 'app', 'browser', 'site', 'page_title', 'address'].join(',')];
+  for (const x of A.S) {
+    const d = new Date(x.s * 1000);
+    lines.push([d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()), clock(x.s, true), clock(x.e, true), Math.round(x.dur), Math.round(x.idle), CATS[x.cat].name, x.appName, x.browser, x.domain, x.title, x.url].map(q).join(','));
+  }
+  const name = 'time-log-' + (range.length > 3 ? range : range === 'today' || range === 'yesterday' ? range : 'last-' + range + '-days') + '.csv';
+  const text = lines.join('\n');
+  if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.tl) window.webkit.messageHandlers.tl.postMessage({ type:'save', name, text });
+  else { const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(text); a.download = name; a.click(); }
+}
+
+/* ---------- sample data for previewing this page outside the app ---------- */
+function demo(from, to) {
+  const now = Math.min(Date.now() / 1000, to);
+  const pick = [
+    ['com.google.Chrome', 'Google Chrome', 'Google Chrome', 'youtube.com', 'https://www.youtube.com/watch?v=abc123', 'GMAT Data Insights full strategy - YouTube'],
+    ['com.google.Chrome', 'Google Chrome', 'Google Chrome', 'youtube.com', 'https://www.youtube.com/watch?v=xyz789', 'Best cricket catches 2026 - YouTube'],
+    ['com.google.Chrome', 'Google Chrome', 'Google Chrome', 'youtube.com', 'https://www.youtube.com/shorts/q1w2', 'Shorts - YouTube'],
+    ['com.google.Chrome', 'Google Chrome', 'Google Chrome', 'gmatclub.com', 'https://gmatclub.com/forum/a-company-sells-123.html', 'A company sells... : Problem Solving'],
+    ['com.google.Chrome', 'Google Chrome', 'Google Chrome', 'instagram.com', 'https://www.instagram.com/reels/', 'Instagram'],
+    ['com.google.Chrome', 'Google Chrome', 'Google Chrome', 'google.com', 'https://www.google.com/search?q=whu+mim+deadline', 'whu mim deadline - Google Search'],
+    ['com.google.Chrome', 'Google Chrome', 'Google Chrome', 'chatgpt.com', 'https://chatgpt.com/c/1', 'ChatGPT'],
+    ['com.google.Chrome', 'Google Chrome', 'Google Chrome', 'mail.google.com', 'https://mail.google.com/mail/u/0/', 'Inbox (3) - Gmail'],
+    ['net.whatsapp.WhatsApp', 'WhatsApp', null, null, null, 'WhatsApp'],
+    ['com.apple.Preview', 'Preview', null, null, null, 'OG Quant Review.pdf'],
+    ['com.apple.Safari', 'Safari', 'Safari', 'netflix.com', 'https://www.netflix.com/watch/8100', 'Netflix'],
+  ];
+  const sessions = [], events = [];
+  let seed = Math.floor(from) % 9973;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  for (let day = from; day < now; day += 86400) {
+    let t = day + 8.5 * 3600 + rnd() * 3600;
+    const end = Math.min(now, day + 24 * 3600 - 600);
+    while (t < end && t < day + 23.6 * 3600) {
+      if (rnd() < 0.06) { t += 1800 + rnd() * 3600; events.push([t, 'unlock', 'Mac', null]); continue; }
+      const p = pick[Math.floor(rnd() * pick.length)];
+      const d = 20 + rnd() * rnd() * 1500;
+      const e = Math.min(t + d, end);
+      sessions.push([t, e, rnd() < 0.3 ? d * 0.6 : 0, p[0], p[1], p[2], p[3], p[4], p[5]]);
+      if (rnd() < 0.1) events.push([t, 'tabs', 'Google Chrome', 8 + Math.floor(rnd() * 20)]);
+      t = e + rnd() * 30;
+    }
+  }
+  return { from, to, now: Date.now() / 1000, sessions, events };
+}
+
+load();
+})();
+</script>
+</body>
+</html>

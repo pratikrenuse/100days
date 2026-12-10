@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Time Log · Pratik Renuse</title>
+<meta name="description" content="Private install page.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K5BP5TE71L"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K5BP5TE71L');</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","wtfjq58y0n");</script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#F6F2F1; --surface:#EEE8E4; --raised:#E5DDD7; --border:#D0C8C0; --border2:#BCB3AA;
+  --ink:#1A1512; --ink2:#38302A; --ink3:#504840; --ink4:#786E66;
+  --gold:#8C6A18; --gold-mid:#B8903A; --gold-bg:#F0E4C4; --dark:#0F0E0C;
+  --serif:'IBM Plex Serif', Georgia, serif; --sans:'IBM Plex Sans', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  font-size:18px;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink2); font-family:var(--sans); font-weight:400; line-height:1.65; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+p { max-width:65ch; margin:0 0 1.15rem; }
+nav { display:flex; align-items:center; justify-content:space-between; padding:1.1rem 4rem; border-bottom:1px solid var(--border); background:rgba(246,242,241,0.95); backdrop-filter:blur(20px); position:sticky; top:0; z-index:100; }
+.nav-logo { font-family:var(--serif); font-size:0.9rem; color:var(--ink); text-decoration:none; }
+.nav-logo span { color:var(--gold); }
+.nav-tag { font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink4); }
+main { max-width:52rem; margin:0 auto; padding:5rem 2rem 4rem; }
+.label { display:flex; align-items:center; gap:0.75rem; font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:1.25rem; }
+.label::before { content:''; width:1.75rem; height:1px; background:var(--gold); }
+h1 { font-family:var(--serif); font-weight:300; font-size:3rem; line-height:1.15; color:var(--ink); margin:0 0 1.25rem; letter-spacing:-0.01em; }
+.lead { font-size:1.15rem; color:var(--ink3); max-width:38rem; margin-bottom:3rem; }
+h2 { font-family:var(--serif); font-weight:400; font-size:1.4rem; line-height:1.3; color:var(--ink); margin:0 0 1rem; }
+.install { background:var(--surface); padding:2.5rem; margin-bottom:1.5rem; }
+.step { font-size:1rem; color:var(--ink3); margin-bottom:1rem; }
+.cmd { display:flex; align-items:stretch; background:var(--dark); margin-bottom:1rem; }
+.cmd code { flex:1; font-family:var(--mono); font-size:0.85rem; color:#E8E0D8; padding:1.1rem 1.25rem; overflow-x:auto; white-space:nowrap; }
+.btn { font-family:var(--sans); font-size:0.7rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; border:none; cursor:pointer; min-height:44px; padding:0 1.5rem; text-decoration:none; display:inline-flex; align-items:center; }
+.btn-primary { background:var(--gold); color:#FFF; }
+.btn-primary:hover { background:var(--ink); }
+.btn-secondary { background:transparent; color:var(--ink2); border:1px solid var(--border2); }
+.btn-secondary:hover { border-color:var(--gold); color:var(--gold); }
+.copied { font-family:var(--serif); color:var(--gold); font-size:0.95rem; min-height:1.5rem; margin:0; }
+.alt { display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap; padding:2rem 2.5rem; border:1px solid var(--border); margin-bottom:4rem; }
+.alt p { margin:0; font-size:0.95rem; color:var(--ink3); flex:1; min-width:16rem; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:4rem; }
+.card { background:var(--surface); padding:2rem; }
+.card p { font-size:0.95rem; margin:0; color:var(--ink3); }
+.card h2 { font-size:1.1rem; margin-bottom:0.6rem; }
+table { width:100%; border-collapse:collapse; margin-bottom:1rem; }
+td { padding:0.9rem 0; border-bottom:1px solid var(--border); vertical-align:top; font-size:0.95rem; }
+td:first-child { width:48%; padding-right:1.5rem; }
+td code { font-family:var(--mono); font-size:0.82rem; color:var(--ink); background:var(--raised); padding:0.25rem 0.5rem; }
+.note { font-size:0.9rem; color:var(--ink4); }
+footer { padding:1.1rem 4rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink4); background:var(--surface); }
+footer a { color:var(--ink4); text-decoration:none; }
+footer a:hover { color:var(--gold); }
+@media (max-width:960px) {
+  :root { font-size:17px; }
+  nav { padding:1rem 1.25rem; }
+  main { padding:3rem 1.25rem 2.5rem; }
+  h1 { font-size:2.3rem; }
+  .grid { grid-template-columns:1fr; }
+  .install, .alt { padding:2rem 1.5rem; }
+  footer { flex-direction:column; gap:0.5rem; text-align:center; padding:1rem; }
+}
+@media (max-width:480px) {
+  :root { font-size:16px; }
+  .cmd { flex-direction:column; }
+  .cmd .btn { justify-content:center; }
+  td { display:block; width:100% !important; padding:0.4rem 0; border:none; }
+  tr { display:block; border-bottom:1px solid var(--border); padding:0.6rem 0; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">Pratik <span>Renuse</span></a>
+  <span class="nav-tag">Mac tool</span>
+</nav>
+
+<main>
+  <div class="label">Time Log</div>
+  <h1>Install Time Log on this Mac.</h1>
+  <p class="lead">See exactly where your screen time goes: every app, website and page. Everything stays on this Mac.</p>
+
+  <section class="install">
+    <h2>Install</h2>
+    <p class="step">Open Terminal, paste this line and press Enter.</p>
+    <div class="cmd">
+      <code id="cmd">curl -fsSL https://www.pratikrenuse.com/time-log/install.sh | bash</code>
+      <button class="btn btn-primary" id="copy" type="button">Copy command</button>
+    </div>
+    <p class="copied" id="copied" aria-live="polite"></p>
+  </section>
+
+  <div class="label">After install</div>
+  <table>
+    <tr><td>Menu bar</td><td>A clock with today's screen time. Click it for the top sites and apps.</td></tr>
+    <tr><td>Dashboard</td><td>Choose Open dashboard for every site, page, video, search and pattern, by day or by week.</td></tr>
+    <tr><td>Permissions</td><td>Allow Accessibility and browser access in the setup window that opens.</td></tr>
+    <tr><td>Privacy</td><td>Nothing is uploaded. Banking, payment and sign-in pages are saved only as "Private".</td></tr>
+  </table>
+</main>
+
+<footer>
+  <span>Time Log · Private</span>
+  <a href="/">← pratikrenuse.com</a>
+</footer>
+
+<script>
+document.getElementById('copy').addEventListener('click', async () => {
+  const text = document.getElementById('cmd').textContent;
+  const msg = document.getElementById('copied');
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById('cmd'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy');
+  }
+  msg.textContent = 'Copied. Now paste it into Terminal and press Enter.';
+  if (window.gtag) gtag('event', 'time_log_copy');
+});
+</script>
+</body>
+</html>
