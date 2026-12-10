@@ -60,6 +60,8 @@ final class LocalStore {
         try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
         let path = dir.appendingPathComponent("screentime.sqlite").path
         if sqlite3_open(path, &db) != SQLITE_OK { db = nil }
+        // Deleted or changed rows are overwritten on disk, not left behind in free pages.
+        exec("PRAGMA secure_delete = ON")
         exec("""
         CREATE TABLE IF NOT EXISTS sessions (
           uid TEXT PRIMARY KEY, app_id TEXT, app_name TEXT, browser TEXT, domain TEXT, url TEXT, title TEXT,
@@ -70,6 +72,39 @@ final class LocalStore {
         // Video nudges also record which clip played and what happened next. Adding a column twice fails harmlessly.
         for col in ["clip TEXT", "outcome TEXT", "back_after_s INTEGER", "item TEXT", "build_id INTEGER"] {
             exec("ALTER TABLE nudges ADD COLUMN \(col)")
+        }
+        scrubPrivate()
+    }
+
+    /// Removes banking, payment, tax, password and sign-in details from everything already saved on this Mac,
+    /// strips ? and # parts from saved addresses, and marks the rows to upload again so the server copy is cleaned too.
+    private func scrubPrivate() {
+        queue.sync {
+            var rows: [(String, String?, String?, String?, String?, String?, String?)] = []
+            var st: OpaquePointer?
+            if sqlite3_prepare_v2(db, "SELECT uid, app_id, app_name, browser, domain, url, title FROM sessions", -1, &st, nil) == SQLITE_OK {
+                while sqlite3_step(st) == SQLITE_ROW {
+                    rows.append((text(st, 0) ?? "", text(st, 1), text(st, 2), text(st, 3), text(st, 4), text(st, 5), text(st, 6)))
+                }
+            }
+            sqlite3_finalize(st)
+            _ = sqlite3_exec(db, "BEGIN", nil, nil, nil)
+            for (uid, appId, appName, browser, domain, url, title) in rows {
+                var a = appId, n = appName, d = domain, u = url.map { Privacy.clean($0) }, t = title
+                if Privacy.isPrivate(domain, title, url) {
+                    d = browser != nil ? "private" : nil; u = nil; t = "Private"
+                }
+                if Privacy.isPrivate(appId, appName) { a = "private"; n = "Private"; t = "Private" }
+                if a == appId && n == appName && d == domain && u == url && t == title { continue }
+                var up: OpaquePointer?
+                if sqlite3_prepare_v2(db, "UPDATE sessions SET app_id = ?, app_name = ?, domain = ?, url = ?, title = ?, dirty = 1 WHERE uid = ?", -1, &up, nil) == SQLITE_OK {
+                    bind(up, 1, a); bind(up, 2, n); bind(up, 3, d); bind(up, 4, u); bind(up, 5, t); bind(up, 6, uid)
+                    sqlite3_step(up)
+                }
+                sqlite3_finalize(up)
+            }
+            _ = sqlite3_exec(db, "COMMIT", nil, nil, nil)
+            _ = sqlite3_exec(db, "VACUUM", nil, nil, nil)
         }
     }
 

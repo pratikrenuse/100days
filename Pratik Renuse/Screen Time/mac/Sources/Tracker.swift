@@ -3,6 +3,20 @@ import ApplicationServices
 import CoreLocation
 import CoreWLAN
 
+/// Banking, payments, tax, passwords and sign-in pages are never recorded: no address, no title, no site name.
+enum Privacy {
+    static let pattern = try! NSRegularExpression(pattern: #"(bank|netbanking|onlinesbi|hdfc|icici|axis ?bank|kotak|idfc|indusind|canara|cboi|sbi ?card|onecard|wise\.com|transferwise|revolut|paypal|payu|razorpay|xpay|stripe\.com|paytm|phonepe|\bupi\b|\bneft\b|\brtgs\b|\bimps\b|credit ?card|debit ?card|statement|net ?worth|zerodha|groww|upstox|smallcase|mutual ?fund|\bsip\b|folio|camsonline|kfintech|mfcentral|nsdl|cdsl|demat|epfo|epfindia|\bppf\b|income ?tax|incometax|efiling|\bitr\b|26as|form ?16|\bgst\b|\btds\b|cibil|experian|crypto|binance|coinbase|wazirx|coindcx|salary|payslip|increment|\bloan|\bemi\b|balance|invoice|insurance|mortgage|do not share|password|passcode|passkey|\botp\b|one.time code|2fa|two.factor|authenticator|verification|verify|sign ?in|sign-in|signin|log ?in|login|logon|sign ?up|signup|\bsso\b|oauth|accounts\.google|myaccount\.google|\biam\.|identity\.|\bauth|security|recovery|reset|aadhaa?r|\bpan ?card|passport|1password|bitwarden|lastpass|dashlane|keychain|wallet|payment|billing|checkout|remittance)"#, options: [.caseInsensitive])
+    static func isPrivate(_ parts: String?...) -> Bool {
+        let s = parts.compactMap { $0 }.joined(separator: " ")
+        return pattern.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil
+    }
+    /// Drops everything after ? or # so sign-in tokens and one-time codes are never saved.
+    static func clean(_ url: String) -> String {
+        String(url.split(separator: "#", maxSplits: 1, omittingEmptySubsequences: false)[0]
+            .split(separator: "?", maxSplits: 1, omittingEmptySubsequences: false)[0])
+    }
+}
+
 /// Browsers the Mac app can ask for the open address.
 enum MacBrowsers {
     enum Kind { case chromium, safari, titleOnly }
@@ -189,12 +203,12 @@ final class Tracker: NSObject, CLLocationManagerDelegate {
             return
         }
         guard let app = NSWorkspace.shared.frontmostApplication else { return }
-        let bid = app.bundleIdentifier ?? (app.localizedName ?? "unknown")
+        var bid = app.bundleIdentifier ?? (app.localizedName ?? "unknown")
         if bid == "com.apple.loginwindow" || bid == "com.apple.ScreenSaver.Engine" {
             close(at: now)
             return
         }
-        let name = app.localizedName ?? bid
+        var name = app.localizedName ?? bid
         var title = windowTitle(pid: app.processIdentifier)
         var browser: String?
         var url: String?
@@ -203,12 +217,18 @@ final class Tracker: NSObject, CLLocationManagerDelegate {
             browser = info.name
             if let found = MacBrowsers.current(bundleId: bid) {
                 let (u, t) = found
-                url = String(u.prefix(500))
+                url = String(Privacy.clean(u).prefix(500))
                 domain = MacBrowsers.domain(of: u)
                 if let t, !t.isEmpty { title = String(t.prefix(300)) }
             }
         }
         if bid == Bundle.main.bundleIdentifier { title = title ?? "Screen Time" }
+        if Privacy.isPrivate(domain, title, url) {
+            domain = browser != nil ? "private" : nil
+            url = nil
+            title = "Private"
+        }
+        if Privacy.isPrivate(bid, name) { bid = "private"; name = "Private"; title = "Private" }
 
         if var c = current {
             let sameDay = Calendar.current.isDate(c.start, inSameDayAs: now)

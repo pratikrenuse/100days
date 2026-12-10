@@ -97,7 +97,7 @@ final class SetupWindow: NSObject, NSWindowDelegate {
     private var notificationsOK = false
 
     var allGood: Bool {
-        AXIsProcessTrusted() && !Api.shared.token.isEmpty
+        AXIsProcessTrusted() && (Api.localOnly || !Api.shared.token.isEmpty)
     }
 
     func show() {
@@ -178,12 +178,13 @@ final class SetupWindow: NSObject, NSWindowDelegate {
         guard let s = stack else { return }
         s.arrangedSubviews.forEach { $0.removeFromSuperview() }
         s.addArrangedSubview(Theme.label("Screen Time setup", size: 28, color: Theme.ink, serif: true))
-        let sub = Theme.label("Allow these once. Everything stays between this Mac, your phone and your own database.", size: 13, color: Theme.ink4)
+        let sub = Theme.label(Api.localOnly ? "Allow these once. Everything stays on this Mac and is never sent anywhere."
+                                            : "Allow these once. Everything stays between this Mac, your phone and your own database.", size: 13, color: Theme.ink4)
         sub.preferredMaxLayoutWidth = 480
         s.addArrangedSubview(sub)
 
         var n = 1
-        if Api.shared.token.isEmpty {
+        if Api.shared.token.isEmpty && !Api.localOnly {
             let f = NSTextField(string: "")
             f.placeholderString = "st_..."
             f.translatesAutoresizingMaskIntoConstraints = false
@@ -207,18 +208,22 @@ final class SetupWindow: NSObject, NSWindowDelegate {
             done: browsersOK, button: "Ask my browsers", action: #selector(testBrowsers))
         n += 1
         row(n, "Allow notifications", "For the 80% heads-up and the 9 PM daily report.", done: notificationsOK, button: "Allow notifications", action: #selector(askNotifications))
-        n += 1
-        let loc = CLLocationManager().authorizationStatus
-        row(n, "Allow location", "So the dashboard can tell home from office, using your Wi-Fi name.", done: loc == .authorizedAlways, button: loc == .denied ? "Open Location settings" : "Allow location", action: #selector(askLocation))
+        if !Api.localOnly {
+            n += 1
+            let loc = CLLocationManager().authorizationStatus
+            row(n, "Allow location", "So the dashboard can tell home from office, using your Wi-Fi name.", done: loc == .authorizedAlways, button: loc == .denied ? "Open Location settings" : "Allow location", action: #selector(askLocation))
+        }
         n += 1
         let agent = FileManager.default.fileExists(atPath: NSHomeDirectory() + "/Library/LaunchAgents/com.pratikrenuse.screentime.plist")
         row(n, "Always on", "Starts at login and restarts itself if it is closed. The installer sets this up.", done: agent, button: "How to turn it on", action: #selector(enableLogin))
 
-        let done = Theme.button("Open dashboard", primary: false, target: self, action: #selector(openDashboard))
-        done.translatesAutoresizingMaskIntoConstraints = false
-        done.heightAnchor.constraint(equalToConstant: 40).isActive = true
-        done.widthAnchor.constraint(equalToConstant: 496).isActive = true
-        s.addArrangedSubview(done)
+        if !Api.localOnly {
+            let done = Theme.button("Open dashboard", primary: false, target: self, action: #selector(openDashboard))
+            done.translatesAutoresizingMaskIntoConstraints = false
+            done.heightAnchor.constraint(equalToConstant: 40).isActive = true
+            done.widthAnchor.constraint(equalToConstant: 496).isActive = true
+            s.addArrangedSubview(done)
+        }
         s.addArrangedSubview(Theme.label("Device \(Api.shared.deviceId)  \u{00B7}  version \(Api.version)", size: 11, color: Theme.ink4))
     }
 

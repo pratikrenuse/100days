@@ -5,19 +5,19 @@ import UserNotifications
 ///   Morning: once a day, the first time the Mac is in use after 7 AM, a summary of yesterday.
 ///   Evening: once a day, the first time the Mac is in use after 9 PM, a summary of today.
 ///   Wasted time: every time today's wasted time crosses another 30 minutes.
-///   Right now: after 20 minutes in a row on YouTube, social feeds, LinkedIn, news or shopping, and again every 20 minutes.
-///   Fast: after 3 minutes on the Facebook feed or Reels, or on any time sink the backend found this week, then every 10 minutes.
-/// Each "right now" nudge plays a short video (VideoNudge). If it cannot (a call, no clips), a plain notification is shown.
+///   Every minute (Dec 2026): 1 minute on LinkedIn, Facebook, YouTube, Netflix, any other feed, video, news or shopping
+///   site, or any time sink the backend found this week, plays a video. While you stay on time wasters it plays again
+///   1 minute after each clip closes. Hopping between time wasters keeps the clock running; going back to work resets it.
+/// Each nudge plays a short video (VideoNudge). If it cannot (a call, no clips), a plain notification is shown.
 final class Nudges {
     static let shared = Nudges()
     private var timer: Timer?
-    private var streakKey: String?
-    private var streakStart = Date()
-    private var streakSteps = 0
     private(set) var notificationsAllowed = true
-    private var fastKey: String?
-    private var fastStart = Date()
-    private var fastSteps = 0
+    private var fastTimer: Timer?
+    /// When the current unbroken stretch on time wasters began; nil while you are on real work.
+    private var wasteSince: Date?
+    /// Seconds on time wasters before a video plays, and again after each clip closes.
+    static let videoEvery: TimeInterval = 60
 
     private let distracting = try! NSRegularExpression(
         pattern: "(youtube|youtu\\.be|netflix|primevideo|hotstar|jiocinema|sonyliv|zee5|twitch|instagram|facebook|\\bfb\\.com|twitter|\\bx\\.com|reddit|threads\\.net|pinterest|tiktok|quora|9gag|amazon\\.|flipkart|myntra|swiggy|zomato|ajio|meesho|nykaa|news|cricbuzz|espncricinfo|moneycontrol|inshorts|dailyhunt|linkedin)",
@@ -69,6 +69,10 @@ final class Nudges {
         let t = Timer(timeInterval: 60, repeats: true) { [weak self] _ in self?.check() }
         RunLoop.main.add(t, forMode: .common)
         timer = t
+        // The one-minute video rule is checked every 2 seconds, so the clip plays right when the minute is up.
+        let f = Timer(timeInterval: 2, repeats: true) { [weak self] _ in self?.checkMinute() }
+        RunLoop.main.add(f, forMode: .common)
+        fastTimer = f
         DispatchQueue.main.asyncAfter(deadline: .now() + 20) { self.check() }
         // One confirmation per new build, so it is obvious straight away that nudges reach the screen.
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
@@ -77,7 +81,7 @@ final class Nudges {
             UserDefaults.standard.set(stamp, forKey: "nudge_welcome")
             DispatchQueue.main.asyncAfter(deadline: .now() + 8) {
                 Notifier.send(title: "Video nudges are on",
-                              body: "Three minutes on Facebook, or twenty on another feed, now plays a short clip and suggests what to build next.",
+                              body: "One minute on LinkedIn, Facebook, YouTube, Netflix or any other time waster now plays a clip, and again every minute you stay.",
                               id: "welcome")
             }
         }
@@ -149,37 +153,35 @@ final class Nudges {
             }
         }
 
-        // Fast rule: 3 minutes on the Facebook feed or Reels, or on a sink found this week, then every 10 minutes.
-        if let target = fastTarget(current) {
-            streakKey = nil; streakSteps = 0
-            if fastKey != target { fastKey = target; fastStart = current.start; fastSteps = 0 }
-            let mins = Date().timeIntervalSince(fastStart) / 60
-            let steps = mins < 3 ? 0 : 1 + Int((mins - 3) / 10)
-            if steps > fastSteps {
-                fastSteps = steps
-                nudge(target: target, item: current.domain ?? current.appName, used: Int(mins),
-                      title: "\(Int(mins)) min on \(target)", body: "Close it and pick up one real task now.",
-                      id: "fast-\(target)-\(Int(fastStart.timeIntervalSince1970))-\(steps)")
-            }
-            return
-        }
-        // A short hop away (under 2 minutes) does not reset the Facebook clock.
-        if fastKey != nil && Date().timeIntervalSince(current.start) > 120 { fastKey = nil; fastSteps = 0 }
+    }
 
-        // A long unbroken stretch on a distracting site or app.
-        let hay = "\(current.domain ?? "") \(current.appId) \(current.appName)"
-        let isDistracting = matches(distracting, hay) && !matches(workPages, "\(hay) \(current.url ?? "")")
-        if !isDistracting { streakKey = nil; streakSteps = 0; return }
-        // A new video or post on the same site keeps the same stretch going.
-        let key = current.domain ?? current.appId
-        if streakKey != key { streakKey = key; streakStart = current.start; streakSteps = 0 }
-        let steps = Int(Date().timeIntervalSince(streakStart) / 1200)
-        if steps > streakSteps {
-            streakSteps = steps
-            let what = current.domain ?? current.appName
-            nudge(target: what.lowercased(), item: what, used: steps * 20,
-                  title: "\(steps * 20) min on \(what) in one go", body: "Close it and pick up one real task now.",
-                  id: "streak-\(key)-\(Int(streakStart.timeIntervalSince1970))-\(steps)")
+    /// Time wasters for the video rule: feeds, video, news, shopping, LinkedIn and this week's sinks.
+    /// Mail, calendar and chat still count as wasted in the reports but do not play a video.
+    private func isVideoTarget(_ s: Session) -> Bool {
+        let hay = "\(s.domain ?? "") \(s.appId) \(s.appName)"
+        if matches(workPages, "\(hay) \(s.url ?? "")") { return false }
+        return matches(distracting, hay) || fastTarget(s) != nil
+    }
+
+    /// The one-minute rule. Runs every 2 seconds.
+    private func checkMinute() {
+        guard let current = Tracker.shared.current else { wasteSince = nil; return }
+        if current.appId == Bundle.main.bundleIdentifier { return }   // our own video panel in front
+        guard isVideoTarget(current) else { wasteSince = nil; return }
+        if wasteSince == nil { wasteSince = current.start }
+        if VideoNudge.shared.isShowing { return }
+        // Count from whichever is later: the start of this stretch, or the moment the last clip closed.
+        let anchor = max(wasteSince!, VideoNudge.shared.lastClosed)
+        let secs = Date().timeIntervalSince(anchor)
+        guard secs >= Nudges.videoEvery else { return }
+        let what = current.domain ?? current.appName
+        let mins = max(1, Int(Date().timeIntervalSince(wasteSince!) / 60))
+        let shown = VideoNudge.shared.show(target: what.lowercased(), item: what, usedMinutes: mins)
+        if !shown && !VideoNudge.shared.inCall {
+            // No clips on this Mac: fall back to a notification, at most once a minute.
+            VideoNudge.shared.markClosed()
+            Notifier.send(title: "\(mins) min on \(what)", body: "Close it and pick up one real task now.",
+                          id: "minute-\(Int(Date().timeIntervalSince1970))")
         }
     }
 }

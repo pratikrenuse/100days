@@ -42,6 +42,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
         every(120) { Api.shared.refreshStatus() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) { Api.shared.sync() }
 
+        // Local-only Macs never upload, so old sessions are cleared here instead: the last 30 days stay.
+        if Api.localOnly { LocalStore.shared.prune(before: Date().addingTimeInterval(-30 * 86400)) }
+
         if !SetupWindow.shared.allGood || !UserDefaults.standard.bool(forKey: "setup_seen") {
             UserDefaults.standard.set(true, forKey: "setup_seen")
             SetupWindow.shared.show()
@@ -88,6 +91,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
+        if Api.localOnly { return localMenu(menu) }
         let st = Api.shared.status
         let mac = macToday(), phone = phoneToday(), total = mac + phone
         menu.addItem(info("Today \(AppDelegate.fmt(total))", bold: true))
@@ -163,6 +167,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
         Api.shared.refreshStatus()
     }
 
+    /// The menu on a local-only Mac: today and yesterday, worked out from this Mac's own log. Nothing leaves the Mac.
+    private func localMenu(_ menu: NSMenu) {
+        let today = Tracker.shared.todaySessions()
+        let dayStart = Calendar.current.startOfDay(for: Date())
+        let yStart = Calendar.current.date(byAdding: .day, value: -1, to: dayStart)!
+        let yesterday = LocalStore.shared.since(yStart).filter { $0.start >= yStart && $0.start < dayStart }
+        func total(_ l: [Session]) -> Double { l.reduce(0) { $0 + $1.seconds } }
+        func wasted(_ l: [Session]) -> Double { l.filter { Nudges.shared.isWasteful($0) }.reduce(0) { $0 + $1.seconds } }
+
+        menu.addItem(info("Today \(AppDelegate.fmt(total(today)))", bold: true))
+        menu.addItem(row("Wasted", AppDelegate.fmt(wasted(today))))
+        menu.addItem(row("Yesterday", "\(AppDelegate.fmt(total(yesterday))), wasted \(AppDelegate.fmt(wasted(yesterday)))"))
+
+        var by: [String: Double] = [:]
+        for s in today { by[s.domain ?? s.appName, default: 0] += s.seconds }
+        let top = by.sorted { $0.value > $1.value }.filter { $0.value >= 60 }.prefix(8)
+        if !top.isEmpty {
+            menu.addItem(.separator())
+            menu.addItem(info("Top today", bold: true))
+            for (name, sec) in top { menu.addItem(row(name, AppDelegate.fmt(sec))) }
+        }
+        if !AXIsProcessTrusted() {
+            menu.addItem(.separator())
+            menu.addItem(action("Fix: Accessibility is off, so window titles are missing", #selector(openSetup), key: ""))
+        }
+        menu.addItem(.separator())
+        menu.addItem(info("Kept on this Mac only"))
+        menu.addItem(action("Play a clip now", #selector(playClip), key: ""))
+    }
+
     /// A menu line with the label on the left and the value lined up on the right.
     private func row(_ left: String, _ right: String) -> NSMenuItem {
         let p = NSMutableParagraphStyle()
@@ -208,7 +242,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
-        DashboardWindow.shared.show()
+        if !Api.localOnly { DashboardWindow.shared.show() }
         completionHandler()
     }
 }

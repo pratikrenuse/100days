@@ -16,6 +16,9 @@ final class Api {
     private(set) var lastError: String?
     private lazy var macName: String = Host.current().localizedName ?? "Mac"
 
+    /// Set by the website installer on other Macs: everything stays on this Mac and nothing is ever sent anywhere.
+    static var localOnly: Bool { UserDefaults.standard.bool(forKey: "local_only") }
+
     var token: String {
         get { (UserDefaults.standard.string(forKey: "token") ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
         set { UserDefaults.standard.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: "token") }
@@ -29,6 +32,9 @@ final class Api {
     }
 
     private func request(_ action: String, query: String = "", body: [String: Any]? = nil, done: @escaping (Result<[String: Any], Error>) -> Void) {
+        if Api.localOnly {
+            return done(.failure(NSError(domain: "ScreenTime", code: 0, userInfo: [NSLocalizedDescriptionKey: "This Mac is local only."])))
+        }
         guard let url = URL(string: "\(server)?action=\(action)\(query)") else { return }
         var req = URLRequest(url: url, timeoutInterval: 30)
         req.setValue(token, forHTTPHeaderField: "x-st-token")
@@ -53,6 +59,7 @@ final class Api {
 
     /// Sends new and changed sessions plus pop-up events, then refreshes limits.
     func sync(_ done: ((String) -> Void)? = nil) {
+        guard !Api.localOnly else { done?("This Mac is local only. Nothing is uploaded."); return }
         guard !token.isEmpty else { done?("Add your device key in Setup first."); return }
         guard !syncing else { done?("A sync is already running."); return }
         syncing = true
@@ -84,7 +91,7 @@ final class Api {
     }
 
     private func rpc(_ name: String, _ body: [String: Any], done: @escaping (Any?) -> Void) {
-        guard !token.isEmpty, let url = URL(string: restBase + name) else { return done(nil) }
+        guard !Api.localOnly, !token.isEmpty, let url = URL(string: restBase + name) else { return done(nil) }
         var req = URLRequest(url: url, timeoutInterval: 30)
         req.httpMethod = "POST"
         req.setValue(publishableKey, forHTTPHeaderField: "apikey")
@@ -113,7 +120,7 @@ final class Api {
     }
 
     func refreshStatus(_ done: (() -> Void)? = nil) {
-        guard !token.isEmpty else { done?(); return }
+        guard !Api.localOnly, !token.isEmpty else { done?(); return }
         let q = "&device=" + (deviceId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")
         request("status", query: q) { r in
             if case .success(let s) = r { self.status = s }

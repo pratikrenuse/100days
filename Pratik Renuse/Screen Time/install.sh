@@ -87,6 +87,7 @@ if [ "$ONLY" = "all" ] || [ "$ONLY" = "mac" ]; then
   tccutil reset Accessibility "$LABEL" >/dev/null 2>&1
   tccutil reset AppleEvents "$LABEL" >/dev/null 2>&1
   defaults write "$LABEL" token "$TOKEN"
+  defaults write "$LABEL" local_only -bool false
 
   # Keep-alive: macOS starts the app at login and restarts it within seconds if it is ever closed or force quit.
   mkdir -p "$HOME/Library/LaunchAgents"

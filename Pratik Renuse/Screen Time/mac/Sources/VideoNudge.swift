@@ -115,7 +115,8 @@ final class VideoNudge: NSObject {
     private var triggerAt = Date()
     private var watchTimer: Timer?
     private var unlockTimer: Timer?
-    private var lastShown = Date.distantPast
+    /// When the last clip was closed. The next one can play 1 minute after this.
+    private(set) var lastClosed = Date.distantPast
     private var snoozedUntil: [String: Date] = [:]
     private var buildItem: BuildQueue.Item?
     /// The last app you were working in, so "Back to work" knows where to go. Claude until something else is seen.
@@ -131,6 +132,9 @@ final class VideoNudge: NSObject {
 
     func isSnoozed(_ target: String) -> Bool { (snoozedUntil[target] ?? .distantPast) > Date() }
 
+    func markClosed() { lastClosed = Date() }
+    var inCall: Bool { inMeeting() }
+
     /// True while you are in a call or were in one in the last 3 minutes: no video then.
     private func inMeeting() -> Bool {
         let since = Date().addingTimeInterval(-180)
@@ -142,17 +146,16 @@ final class VideoNudge: NSObject {
         }
     }
 
-    /// Plays a clip now. Returns false when it cannot (a call, no clips, one shown in the last 8 minutes),
-    /// so the caller can fall back to a plain notification.
+    /// Plays a clip now. Returns false when it cannot (a call, no clips), so the caller can fall back to a
+    /// plain notification. Never sooner than 1 minute after the last clip closed.
     @discardableResult
     func show(target: String, item: String, usedMinutes: Int, force: Bool = false) -> Bool {
         if panel != nil { return true }
         if !force {
             if inMeeting() || isSnoozed(target) { return false }
-            if Date().timeIntervalSince(lastShown) < 8 * 60 { return true }
+            if Date().timeIntervalSince(lastClosed) < Nudges.videoEvery { return true }
         }
         guard let clip = ClipLibrary.next(), let screen = NSScreen.main else { return false }
-        lastShown = Date()
         triggerAt = Date()
         record = VideoNudgeRecord(uid: "mac-v-\(Int(triggerAt.timeIntervalSince1970 * 1000))", at: triggerAt, target: target,
                                   item: item, usedMinutes: usedMinutes, clip: clip.file.lastPathComponent)
@@ -217,9 +220,9 @@ final class VideoNudge: NSObject {
             guard let self, self.panel === p else { return }
             stack.removeArrangedSubview(wait)
             wait.removeFromSuperview()
+            // No "5 more minutes": on a time waster the next clip comes 1 minute after this one closes.
             stack.addArrangedSubview(self.buttonRow([
                 Theme.button("Back to \(self.lastWork.name)", primary: true, target: self, action: #selector(VideoNudge.backFromVideo)),
-                Theme.button("5 more minutes", primary: false, target: self, action: #selector(VideoNudge.snooze)),
             ]))
         }
         RunLoop.main.add(t, forMode: .common)
@@ -353,6 +356,7 @@ final class VideoNudge: NSObject {
         NotificationCenter.default.removeObserver(self, name: .AVPlayerItemDidPlayToEndTime, object: nil)
         panel?.orderOut(nil)
         panel = nil
+        lastClosed = Date()
     }
 
     private func save() {
