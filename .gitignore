@@ -14,3 +14,7 @@ Pratik Renuse/Coaching Clips/
 # Raw photo library for the site (originals from Google Photos/phone): keep on this Mac only.
 # Web-ready copies go into /images/ when they are used on a page.
 Pratik Renuse/Photo Library/
+
+# Full-size originals of the Daily Fuel videos (backup before compression, 10 Dec 2026): keep on this Mac only.
+# The compressed copies in /daily-fuel/videos/ are what the site plays.
+Pratik Renuse/Daily Fuel/originals/
