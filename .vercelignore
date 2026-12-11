@@ -52,3 +52,9 @@ api/roast.js
 api/reframe.js
 api/voice.js
 api/log-eval.js
+
+# Removed on 11 Dec 2026 at Pratik's request: kept in git, not published.
+# Old URLs redirect to the home page (see vercel.json).
+/daily-fuel
+/safari-block
+/screen-time
