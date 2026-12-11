@@ -71,16 +71,6 @@
       "permanent": true
     },
     {
-      "source": "/daily-fuel",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/daily-fuel/:path*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
       "source": "/safari-block",
       "destination": "/",
       "permanent": false
