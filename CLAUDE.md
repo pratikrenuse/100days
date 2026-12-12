@@ -106,3 +106,13 @@ Tracing is handled by Hermes' built-in `observability/langfuse` plugin on the se
 - One folder per tool at repo root (e.g. `100days/day-01-jensen-tracker/`, `bueno-ux-dashboard/`).
 - Prefer single-file HTML tools when possible; Vercel serverless functions (`api/` folder) when a backend/LLM call is needed.
 - Apply the C.L.E.A.R. framework (see `SKILL.md` at repo root) to every UI before finishing.
+
+## Analytics on every page (non-negotiable)
+
+Every HTML page on pratikrenuse.com, existing and new, must have these in its `<head>`: Google Analytics (G-K5BP5TE71L), Microsoft Clarity (wtfjq58y0n) and Vercel Web Analytics:
+
+```html
+<script defer src="/_vercel/insights/script.js"></script>
+```
+
+Add the Vercel line by default to every new page. Never remove it from any page, for any reason, including redesigns and full rewrites. Pratik's private traffic dashboard and daily traffic email depend on it.

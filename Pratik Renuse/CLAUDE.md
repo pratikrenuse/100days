@@ -137,7 +137,9 @@ Paste this in every `<head>`, no exceptions:
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5BP5TE71L"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K5BP5TE71L');</script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","wtfjq58y0n");</script>
+<script defer src="/_vercel/insights/script.js"></script>
 ```
+The Vercel Web Analytics line is mandatory on every page and must never be removed, including in redesigns and rewrites.
 
 ---
 
